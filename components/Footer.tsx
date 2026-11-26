@@ -3,12 +3,13 @@ import Logo from "@/components/Logo";
 
 export default function Footer() {
   return (
-    <footer className="bg-green-deep text-paper mt-32">
+    <footer className="relative bg-night text-paper mt-32 border-t border-neon/15">
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-neon/60 to-transparent" />
       <div className="max-w-wrap mx-auto px-6 py-16">
         <div className="grid md:grid-cols-[1.3fr_1fr_1fr_1fr] gap-12">
           <div>
             <div className="flex items-center gap-3 mb-4">
-              <Logo size={32} variant="onDark" className="shrink-0" />
+              <Logo size={32} className="shrink-0" />
               <span className="font-display font-semibold">Dev Neon</span>
             </div>
             <p className="text-sm text-paper/65 max-w-[28ch] leading-relaxed">
@@ -17,17 +18,17 @@ export default function Footer() {
           </div>
 
           <div>
-            <p className="tag-label text-rust mb-3">&lt;sitemap&gt;</p>
+            <p className="tag-label text-neon mb-3">&lt;sitemap&gt;</p>
             <ul className="space-y-2.5 text-sm text-paper/80">
-              <li><Link href="/services" className="hover:text-paper">Services</Link></li>
-              <li><Link href="/work" className="hover:text-paper">Work</Link></li>
-              <li><Link href="/about" className="hover:text-paper">About</Link></li>
-              <li><Link href="/contact" className="hover:text-paper">Contact</Link></li>
+              <li><Link href="/services" className="hover:text-neon transition-colors">Services</Link></li>
+              <li><Link href="/work" className="hover:text-neon transition-colors">Work</Link></li>
+              <li><Link href="/about" className="hover:text-neon transition-colors">About</Link></li>
+              <li><Link href="/contact" className="hover:text-neon transition-colors">Contact</Link></li>
             </ul>
           </div>
 
           <div>
-            <p className="tag-label text-rust mb-3">&lt;contact&gt;</p>
+            <p className="tag-label text-neon mb-3">&lt;contact&gt;</p>
             <ul className="space-y-2.5 text-sm text-paper/80">
               <li>hello@devneon.com</li>
               <li>Lahore, Pakistan</li>
@@ -35,7 +36,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <p className="tag-label text-rust mb-3">&lt;stack&gt;</p>
+            <p className="tag-label text-neon mb-3">&lt;stack&gt;</p>
             <p className="text-sm text-paper/80 leading-relaxed">
               React · Next.js · Node.js · Django · React Native · PostgreSQL
             </p>

@@ -13,6 +13,8 @@ const config: Config = {
         ink: "#12211C",
         soft: "#4B5B54",
         line: "#E1E4DE",
+        night: "#08110E",
+        neon: "#3BE3B4",
         green: {
           DEFAULT: "#0E6B55",
           deep: "#0A4A3B",

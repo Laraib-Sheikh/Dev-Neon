@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import Logo from "@/components/Logo";
 
@@ -14,10 +14,27 @@ const links = [
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
 
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  // Over the dark 3D hero the bar is transparent with light text.
+  const overHero = pathname === "/" && !scrolled && !open;
+
   return (
-    <header className="border-b hairline sticky top-0 z-40 bg-paper/85 backdrop-blur-md">
+    <header
+      className={`sticky top-0 z-40 border-b transition-colors duration-300 ${
+        overHero
+          ? "border-transparent bg-transparent text-paper"
+          : "hairline bg-paper/85 backdrop-blur-md text-ink"
+      }`}
+    >
       <div className="max-w-wrap mx-auto px-6 h-16 flex items-center justify-between">
         <Link
           href="/"
@@ -42,7 +59,9 @@ export default function Navbar() {
               className={`text-[0.9rem] transition-colors relative ${
                 pathname === link.href
                   ? "text-ink font-medium after:absolute after:left-0 after:-bottom-1 after:h-0.5 after:w-full after:bg-green after:rounded-full"
-                  : "text-soft hover:text-ink"
+                  : overHero
+                    ? "text-paper/70 hover:text-paper"
+                    : "text-soft hover:text-ink"
               }`}
             >
               {link.label}
@@ -62,9 +81,9 @@ export default function Navbar() {
           aria-expanded={open}
           onClick={() => setOpen(!open)}
         >
-          <span className={`block w-5 h-[1.5px] bg-ink transition-transform ${open ? "translate-y-[6.5px] rotate-45" : ""}`} />
-          <span className={`block w-5 h-[1.5px] bg-ink transition-opacity ${open ? "opacity-0" : ""}`} />
-          <span className={`block w-5 h-[1.5px] bg-ink transition-transform ${open ? "-translate-y-[6.5px] -rotate-45" : ""}`} />
+          <span className={`block w-5 h-[1.5px] bg-current transition-transform ${open ? "translate-y-[6.5px] rotate-45" : ""}`} />
+          <span className={`block w-5 h-[1.5px] bg-current transition-opacity ${open ? "opacity-0" : ""}`} />
+          <span className={`block w-5 h-[1.5px] bg-current transition-transform ${open ? "-translate-y-[6.5px] -rotate-45" : ""}`} />
         </button>
       </div>
 

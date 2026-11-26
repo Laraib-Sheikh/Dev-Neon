@@ -23,6 +23,8 @@ const mono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
+  // Set NEXT_PUBLIC_SITE_URL on your host once the real domain is live.
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://devneon.com"),
   title: "Dev Neon — Software. Designed for Growth.",
   description:
     "Dev Neon builds SaaS platforms, web apps, mobile applications, and AI-powered solutions for startups and growing businesses.",

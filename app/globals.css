@@ -35,11 +35,14 @@ body {
   outline-offset: 3px;
 }
 
-.tag-label {
-  font-family: var(--font-mono);
-  font-size: 0.8125rem;
-  letter-spacing: 0.01em;
-  color: #0e6b55;
+/* In the components layer so text-* utilities can override the colour. */
+@layer components {
+  .tag-label {
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    letter-spacing: 0.01em;
+    color: #0e6b55;
+  }
 }
 
 .hairline {
