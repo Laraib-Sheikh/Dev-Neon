@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import TagLabel from "@/components/TagLabel";
 import ContactForm from "@/components/ContactForm";
 import Reveal from "@/components/Reveal";
+import SocialLinks from "@/components/SocialLinks";
 
 export const metadata: Metadata = {
   title: "Contact — Dev Neon",
@@ -41,6 +42,10 @@ export default function ContactPage() {
             <div>
               <dt className="tag-label mb-1">working hours</dt>
               <dd>Mon–Fri, overlapping US/UK/UAE time zones</dd>
+            </div>
+            <div>
+              <dt className="tag-label mb-2">follow</dt>
+              <dd><SocialLinks /></dd>
             </div>
           </dl>
         </div>

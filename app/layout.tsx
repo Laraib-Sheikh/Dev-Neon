@@ -3,6 +3,7 @@ import { Space_Grotesk, IBM_Plex_Sans, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import { SITE_URL, organizationJsonLd } from "@/lib/site";
 
 const display = Space_Grotesk({
   subsets: ["latin"],
@@ -24,7 +25,7 @@ const mono = IBM_Plex_Mono({
 
 export const metadata: Metadata = {
   // Set NEXT_PUBLIC_SITE_URL on your host once the real domain is live.
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://devneon.com"),
+  metadataBase: new URL(SITE_URL),
   title: "Dev Neon — Software. Designed for Growth.",
   description:
     "Dev Neon builds SaaS platforms, web apps, mobile applications, and AI-powered solutions for startups and growing businesses.",
@@ -38,6 +39,10 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${display.variable} ${body.variable} ${mono.variable}`}>
       <body className="font-body bg-paper text-ink antialiased">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
+        />
         <Navbar />
         <main>{children}</main>
         <Footer />

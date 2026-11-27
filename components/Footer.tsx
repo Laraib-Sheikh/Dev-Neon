@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Logo from "@/components/Logo";
+import SocialLinks from "@/components/SocialLinks";
 
 export default function Footer() {
   return (
@@ -15,6 +16,7 @@ export default function Footer() {
             <p className="text-sm text-paper/65 max-w-[28ch] leading-relaxed">
               Software. Designed for Growth. SaaS, web, mobile, and AI products for teams worldwide.
             </p>
+            <SocialLinks tone="dark" className="mt-6 text-paper/80" />
           </div>
 
           <div>
