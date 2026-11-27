@@ -8,6 +8,8 @@ import LogoEmblemVisual from "@/components/three/LogoEmblemVisual";
 import ServiceGrid from "@/components/ServiceGrid";
 import ProcessTimeline from "@/components/ProcessTimeline";
 import Marquee from "@/components/Marquee";
+import PostCard from "@/components/PostCard";
+import { getAllPosts } from "@/lib/blog";
 import {
   caseStudies,
   whyUs,
@@ -23,6 +25,10 @@ const stages = [
 ];
 
 export default function Home() {
+  const latestPosts = getAllPosts()
+    .slice(0, 3)
+    .map(({ html: _html, ...meta }) => meta);
+
   return (
     <>
       {/* Hero */}
@@ -281,6 +287,32 @@ export default function Home() {
           ))}
         </div>
       </section>
+
+      {/* Latest from the blog */}
+      {latestPosts.length > 0 && (
+        <section className="max-w-wrap mx-auto px-6 pb-24">
+          <Reveal>
+            <div className="flex flex-wrap items-end justify-between gap-4 mb-10">
+              <div>
+                <TagLabel>blog</TagLabel>
+                <h2 className="font-display text-3xl sm:text-4xl font-semibold max-w-[22ch]">
+                  Latest insights & tech updates.
+                </h2>
+              </div>
+              <Link href="/blog" className="text-sm font-medium text-green hover:text-green-deep">
+                View all posts →
+              </Link>
+            </div>
+          </Reveal>
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {latestPosts.map((p, i) => (
+              <Reveal key={p.slug} delay={i * 60}>
+                <PostCard post={p} />
+              </Reveal>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* CTA — dark neon panel with the 3D logo */}
       <section className="max-w-wrap mx-auto px-6 pt-8">

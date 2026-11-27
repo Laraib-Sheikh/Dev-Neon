@@ -8,6 +8,7 @@ import Logo from "@/components/Logo";
 const links = [
   { href: "/services", label: "Services" },
   { href: "/work", label: "Work" },
+  { href: "/blog", label: "Blog" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
 ];
@@ -57,7 +58,7 @@ export default function Navbar() {
               key={link.href}
               href={link.href}
               className={`text-[0.9rem] transition-colors relative ${
-                pathname === link.href
+                (pathname === link.href || pathname.startsWith(`${link.href}/`))
                   ? "text-ink font-medium after:absolute after:left-0 after:-bottom-1 after:h-0.5 after:w-full after:bg-green after:rounded-full"
                   : overHero
                     ? "text-paper/70 hover:text-paper"
