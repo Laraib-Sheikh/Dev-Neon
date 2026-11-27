@@ -1,6 +1,7 @@
 {
   "version": "0.0.1",
   "configurations": [
-    { "name": "dev-neon", "runtimeExecutable": "npm", "runtimeArgs": ["run", "start"], "port": 3000 }
+    { "name": "dev-neon", "runtimeExecutable": "npm", "runtimeArgs": ["run", "start"], "port": 3000 },
+    { "name": "dev-neon-dev", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev", "--", "-p", "3001"], "port": 3001 }
   ]
 }

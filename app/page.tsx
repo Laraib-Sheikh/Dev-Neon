@@ -4,6 +4,7 @@ import CaseStudyCard from "@/components/CaseStudyCard";
 import Reveal from "@/components/Reveal";
 import HeroVisual from "@/components/three/HeroVisual";
 import WorkReel from "@/components/WorkReel";
+import LogoEmblemVisual from "@/components/three/LogoEmblemVisual";
 import ServiceGrid from "@/components/ServiceGrid";
 import ProcessTimeline from "@/components/ProcessTimeline";
 import Marquee from "@/components/Marquee";
@@ -281,42 +282,53 @@ export default function Home() {
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="relative overflow-hidden">
-        <div
-          className="absolute inset-0 pointer-events-none"
-          style={{
-            background:
-              "radial-gradient(ellipse 60% 80% at 50% 100%, rgba(14,107,85,0.12), transparent 60%)",
-          }}
-        />
-        <div className="max-w-wrap mx-auto px-6 py-28 text-center relative">
-          <Reveal>
-            <TagLabel>let&apos;s build</TagLabel>
-            <h2 className="font-display text-3xl sm:text-4xl font-semibold max-w-[22ch] mx-auto mb-6">
-              Let&apos;s build something great.
-            </h2>
-            <p className="text-soft max-w-[46ch] mx-auto mb-10 leading-relaxed">
-              Tell us what you&apos;re building, what problem you&apos;re
-              solving, and where you want to go. We&apos;ll help you find the
-              best path forward.
-            </p>
-            <div className="flex flex-wrap items-center justify-center gap-4">
-              <Link
-                href="/contact"
-                className="inline-block bg-green text-paper px-7 py-3.5 rounded-md text-sm font-medium hover:bg-green-deep transition-all hover:shadow-lift hover:-translate-y-0.5"
-              >
-                Start your project
-              </Link>
-              <a
-                href="mailto:hello@devneon.com"
-                className="inline-block border hairline px-7 py-3.5 rounded-md text-sm font-medium hover:border-green hover:text-green transition-all bg-white/60"
-              >
-                hello@devneon.com
-              </a>
+      {/* CTA — dark neon panel with the 3D logo */}
+      <section className="max-w-wrap mx-auto px-6 pt-8">
+        <Reveal>
+          <div className="relative overflow-hidden rounded-3xl bg-night text-paper border border-neon/15">
+            <div
+              className="pointer-events-none absolute inset-0"
+              style={{
+                background:
+                  "radial-gradient(ellipse 45% 70% at 78% 50%, rgba(59,227,180,0.16), transparent 70%), radial-gradient(ellipse 40% 50% at 10% 100%, rgba(217,98,43,0.10), transparent 70%)",
+              }}
+            />
+            <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-neon/60 to-transparent" />
+
+            <div className="relative grid md:grid-cols-[1.1fr_1fr] items-center gap-6 px-8 sm:px-12 py-14 md:py-10">
+              <div>
+                <p className="font-mono text-sm text-neon mb-4">&lt;let&apos;s build&gt;</p>
+                <h2 className="font-display text-3xl sm:text-[2.6rem] leading-[1.08] font-semibold max-w-[18ch] mb-6">
+                  Let&apos;s build something{" "}
+                  <span className="bg-gradient-to-r from-neon via-[#9BF0D6] to-rust bg-clip-text text-transparent">
+                    great.
+                  </span>
+                </h2>
+                <p className="text-paper/70 max-w-[44ch] mb-10 leading-relaxed">
+                  Tell us what you&apos;re building, what problem you&apos;re
+                  solving, and where you want to go. We&apos;ll help you find
+                  the best path forward.
+                </p>
+                <div className="flex flex-wrap items-center gap-4">
+                  <Link
+                    href="/contact"
+                    className="inline-block bg-neon text-night px-7 py-3.5 rounded-md text-sm font-semibold hover:bg-paper transition-all hover:-translate-y-0.5 shadow-[0_0_32px_rgba(59,227,180,0.35)]"
+                  >
+                    Start your project
+                  </Link>
+                  <a
+                    href="mailto:hello@devneon.com"
+                    className="inline-block border border-paper/20 px-7 py-3.5 rounded-md text-sm font-medium hover:border-neon hover:text-neon transition-all bg-white/5"
+                  >
+                    hello@devneon.com
+                  </a>
+                </div>
+              </div>
+
+              <LogoEmblemVisual className="h-[260px] md:h-[420px] -mx-6 md:mx-0" />
             </div>
-          </Reveal>
-        </div>
+          </div>
+        </Reveal>
       </section>
     </>
   );

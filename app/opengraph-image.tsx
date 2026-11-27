@@ -26,10 +26,11 @@ export default function OpengraphImage() {
       >
         <div style={{ display: "flex", alignItems: "center", gap: 24 }}>
           <svg width="88" height="88" viewBox="0 0 40 40" fill="none">
-            <rect width="40" height="40" rx="10" fill="#0E6B55" />
-            <path d="M13.5 14.5L8 20l5.5 5.5" stroke="#FAFAF7" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />
-            <path d="M26.5 14.5L32 20l-5.5 5.5" stroke="#FAFAF7" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />
-            <circle cx="20" cy="20" r="2.6" fill="#D9622B" />
+            <rect width="40" height="40" rx="10" fill="#0D1D18" />
+            <rect x="0.5" y="0.5" width="39" height="39" rx="9.5" stroke="#3BE3B4" strokeOpacity="0.35" />
+            <path d="M10.5 28.5V11.5L23 28.5C32 28.5 32 11.5 23 11.5" stroke="#3BE3B4" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round" />
+            <path d="M10.5 28.5V11.5L23 28.5C32 28.5 32 11.5 23 11.5" stroke="#D8FFF2" strokeOpacity="0.7" strokeWidth="1.1" strokeLinecap="round" strokeLinejoin="round" />
+            <circle cx="16.6" cy="11.5" r="2.3" fill="#D9622B" />
           </svg>
           <div style={{ fontSize: 44, fontWeight: 700, letterSpacing: -1 }}>Dev Neon</div>
         </div>
