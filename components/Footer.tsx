@@ -24,6 +24,7 @@ export default function Footer() {
             <ul className="space-y-2.5 text-sm text-paper/80">
               <li><Link href="/services" className="hover:text-neon transition-colors">Services</Link></li>
               <li><Link href="/work" className="hover:text-neon transition-colors">Work</Link></li>
+              <li><Link href="/templates" className="hover:text-neon transition-colors">Templates</Link></li>
               <li><Link href="/blog" className="hover:text-neon transition-colors">Blog</Link></li>
               <li><Link href="/about" className="hover:text-neon transition-colors">About</Link></li>
               <li><Link href="/contact" className="hover:text-neon transition-colors">Contact</Link></li>

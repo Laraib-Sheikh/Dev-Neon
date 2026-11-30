@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { caseStudies } from "@/lib/data";
+import { templates } from "@/lib/templates";
 import { categories, getAllPosts } from "@/lib/blog";
 import { SITE_URL } from "@/lib/site";
 
@@ -7,7 +8,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const posts = getAllPosts();
   const latest = posts[0]?.updated ?? posts[0]?.date;
 
-  const pages = ["", "/services", "/work", "/about", "/contact"].map((p) => ({
+  const pages = ["", "/services", "/work", "/templates", "/about", "/contact"].map((p) => ({
     url: `${SITE_URL}${p}`,
     changeFrequency: "monthly" as const,
     priority: p === "" ? 1 : 0.8,
@@ -19,6 +20,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${SITE_URL}/work/${s.slug}`,
       changeFrequency: "yearly" as const,
       priority: 0.6,
+    })),
+    ...templates.map((t) => ({
+      url: `${SITE_URL}/templates/${t.slug}`,
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
     })),
     { url: `${SITE_URL}/blog`, lastModified: latest, changeFrequency: "weekly", priority: 0.8 },
     ...categories.map((c) => ({
