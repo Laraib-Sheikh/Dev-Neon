@@ -1,0 +1,70 @@
+import type { Metadata } from "next";
+import GamesLayout from "@/app/devsneongames/layout";
+
+export const metadata: Metadata = {
+  title: "Privacy Policy | Dev Neon Games",
+  description: "What Dev Neon Games stores on your device, how Google ads use cookies, and how to change your choices.",
+  alternates: { canonical: "/privacy" },
+};
+
+const link = "text-neon underline underline-offset-4 hover:text-paper";
+const heading = "mt-9 mb-2 font-display text-xl font-semibold text-paper";
+
+export default function PrivacyPage() {
+  return (
+    <GamesLayout>
+      <article className="max-w-[68ch] leading-relaxed text-paper/80">
+        <h1 className="font-display text-3xl font-semibold text-paper">Privacy policy</h1>
+        <p className="mt-2 text-sm text-paper/60">Last updated 22 December 2026</p>
+
+        <p className="mt-6">
+          Dev Neon runs this website and its games. You can play without an account, and we never ask for your
+          name, email address or payment details to play.
+        </p>
+
+        <h2 className={heading}>What stays on your device</h2>
+        <p>
+          The games save your best scores, current level, sound setting and recently played games in your
+          browser&apos;s local storage. This information is not sent to us. You can remove it at any time by
+          clearing the site data in your browser.
+        </p>
+
+        <h2 className={heading}>Advertising</h2>
+        <p>
+          We use Google AdSense to show ads in our games. Google and its partners may use cookies or similar
+          technology, and your IP address, to show ads, limit how often you see them and measure results. Ads may
+          be based on your earlier visits to this site or other sites.
+        </p>
+        <ul className="mt-3 list-disc space-y-2 pl-5 marker:text-neon">
+          <li>
+            Read{" "}
+            <a className={link} href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">
+              how Google uses information from sites that use its services
+            </a>
+            .
+          </li>
+          <li>
+            Turn off personalised ads in{" "}
+            <a className={link} href="https://adssettings.google.com" target="_blank" rel="noopener">
+              Google Ads Settings
+            </a>
+            .
+          </li>
+          <li>Where the law requires it, you are asked for consent before personalised ads are shown.</li>
+        </ul>
+
+        <h2 className={heading}>Hosting</h2>
+        <p>
+          The site is hosted by Vercel. Like most hosting companies, it processes technical data such as your IP
+          address and browser type to deliver pages and keep the service secure.
+        </p>
+
+        <h2 className={heading}>Changes and contact</h2>
+        <p>
+          If this policy changes, we will update this page and the date above. For questions about privacy, email{" "}
+          <a className={link} href="mailto:hello@devneon.com">hello@devneon.com</a>.
+        </p>
+      </article>
+    </GamesLayout>
+  );
+}

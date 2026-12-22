@@ -28,6 +28,9 @@ export const organizationJsonLd = {
   sameAs: socials.map((s) => s.href),
 };
 
+// Google AdSense account. Also set in public/ads.txt and public/play/shared/ads.js.
+export const ADSENSE_CLIENT = "ca-pub-6409571054352762";
+
 // Address of the games section. If you change it, also rename app/devsneongames
 // and update the redirects in next.config.mjs.
 export const GAMES_PATH = "/devsneongames";

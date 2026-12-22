@@ -14,6 +14,10 @@ const icons: Record<string, ReactNode> = {
   Arcade: <><path d="M7 8h10a4 4 0 0 1 4 4.5l-.5 3.5a2.3 2.3 0 0 1-4 1l-1.5-2H9l-1.5 2a2.3 2.3 0 0 1-4-1L3 12.5A4 4 0 0 1 7 8Z" /><path d="M8 10.5v3M6.5 12h3M16 12h.01" /></>,
   Puzzle: <path d="M5 8h4a2.5 2.5 0 1 1 5 0h4v4a2.5 2.5 0 1 0 0 4v4H5Z" />,
   Reflex: <path d="M13 3 5 14h6l-1 7 9-12h-6Z" />,
+  Racing: <><path d="M5 21V4M5 5h14l-3 4.5 3 4.500H5" /></>,
+  Word: <path d="M4 18 9 6l5 12M5.8 14h6.400M17 9v9M17 13.500a2.5 2.5 0 1 1 0 .1" />,
+  Memory: <><rect x="4" y="4" width="6.5" height="6.5" rx="1.5" /><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5" /><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5" /><path d="M14 17l2 2 4-4.5" /></>,
+  Platform: <path d="M3 20h6v-5h6v-5h6M5 11l3-4 3 3" />,
   Runner: <path d="m5 5 7 7-7 7M12 5l7 7-7 7" />,
 };
 const fallbackIcon = <circle cx="12" cy="12" r="7" />;
@@ -66,6 +70,11 @@ function MenuItems({ active, compact, onNavigate }: MenuProps & { active: string
           <span className={label}>{g}</span>
         </Link>
       ))}
+      {!compact && (
+        <Link href="/privacy" onClick={onNavigate} className="mt-4 px-3 py-2 text-sm text-paper/60 hover:text-paper focus-visible:outline-neon">
+          Privacy
+        </Link>
+      )}
     </nav>
   );
 }

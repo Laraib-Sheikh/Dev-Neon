@@ -4,7 +4,7 @@ import "./globals.css";
 // PORTFOLIO HIDDEN: uncomment these two imports, and <Navbar /> and <Footer /> below.
 // import Navbar from "@/components/Navbar";
 // import Footer from "@/components/Footer";
-import { SITE_URL, organizationJsonLd } from "@/lib/site";
+import { ADSENSE_CLIENT, SITE_URL, organizationJsonLd } from "@/lib/site";
 
 const display = Space_Grotesk({
   subsets: ["latin"],
@@ -27,6 +27,7 @@ const mono = IBM_Plex_Mono({
 export const metadata: Metadata = {
   // Set NEXT_PUBLIC_SITE_URL on your host once the real domain is live.
   metadataBase: new URL(SITE_URL),
+  other: { "google-adsense-account": ADSENSE_CLIENT }, // proves to AdSense that you own the site
   title: "Dev Neon — Software. Designed for Growth.",
   description:
     "Dev Neon builds SaaS platforms, web apps, mobile applications, and AI-powered solutions for startups and growing businesses.",
@@ -39,6 +40,14 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={`${display.variable} ${body.variable} ${mono.variable}`}>
+      <head>
+        {/* Google AdSense. A plain tag, so it is in the page source where Google looks for it. */}
+        <script
+          async
+          src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}`}
+          crossOrigin="anonymous"
+        />
+      </head>
       <body className="font-body bg-paper text-ink antialiased">
         <script
           type="application/ld+json"

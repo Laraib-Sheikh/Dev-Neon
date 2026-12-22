@@ -26,7 +26,7 @@
     const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
     const bestKey = `${game.id}:best`;
 
-    let scale = 1, dpr = 1, muted = load(MUTE_KEY) === "1", audio, endedAt = 0;
+    let scale = 1, dpr = 1, muted = load(MUTE_KEY) === "1", audio, endedAt = 0, ended = false;
     let sparks = [], labels = [];
 
     const kit = {
@@ -48,13 +48,15 @@
 
       // Ends a run: saves a new best and shows the result.
       end(score, reason) {
-        endedAt = performance.now();
+        kit.levelDone();
         const record = score > kit.best;
         if (record) { kit.best = score; save(bestKey, score); }
         kit.hud(score);
         kit.tone(240, 0.45, "sawtooth", 0.07, 60);
         kit.show(record ? `New best: ${score}` : `Score: ${score}`, reason, "Tap or press Space to play again");
       },
+      // Marks a natural break: the next tap may show an ad, then continues.
+      levelDone() { ended = true; endedAt = performance.now(); },
       // Short pause so a late tap does not skip the result.
       canRestart: () => performance.now() - endedAt > 450,
 
@@ -114,30 +116,43 @@
 
     function setMuted(value) {
       muted = value;
+      window.GameAds?.sound(!muted);
       save(MUTE_KEY, muted ? "1" : "0");
       $("mute").textContent = muted ? "Sound off" : "Sound on";
       $("mute").setAttribute("aria-pressed", String(muted));
     }
 
     /* ---------- input ---------- */
+    function press(...point) {
+      if (!ended) return game.press?.(...point);
+      if (!kit.canRestart() || window.GameAds?.waiting) return;
+      const resume = () => { ended = false; game.press?.(); };
+      if (window.GameAds) window.GameAds.between(game.id, resume);
+      else resume();
+    }
     const at = (e) => [e.clientX / scale, e.clientY / scale];
     canvas.addEventListener("pointerdown", (e) => {
       e.preventDefault();
       window.focus();
       try { canvas.setPointerCapture(e.pointerId); } catch { /* pointer already gone */ }
-      game.press?.(...at(e));
+      press(...at(e));
     });
-    canvas.addEventListener("pointermove", (e) => game.move?.(...at(e)));
+    canvas.addEventListener("pointermove", (e) => game.move?.(...at(e), e.buttons > 0));
     for (const type of ["pointerup", "pointercancel"]) canvas.addEventListener(type, () => game.release?.());
     window.addEventListener("blur", () => { game.release?.(); game.key?.("", false); });
     $("mute").addEventListener("click", () => { setMuted(!muted); $("mute").blur(); });
 
     window.addEventListener("keydown", (e) => {
+      // Games that take typed letters get them all, so M is not a shortcut there.
+      if (game.type && !e.ctrlKey && !e.metaKey && !e.altKey && (/^[a-z]$/i.test(e.key) || e.key === "Backspace")) {
+        e.preventDefault();
+        return game.type(e.key);
+      }
       if (e.code === "KeyM" && !e.repeat) return setMuted(!muted);
       if (e.target === $("mute")) return; // let Space and Enter work the button
       if (e.code === "Space" || e.code === "Enter") {
         e.preventDefault(); // stop the page from scrolling
-        if (!e.repeat) game.press?.();
+        if (!e.repeat) press();
       } else if (e.code.startsWith("Arrow")) {
         e.preventDefault();
         game.key?.(e.code, true);
@@ -173,6 +188,7 @@
         ctx.fillStyle = s.color;
         ctx.fillRect(s.x - 1.5, s.y - 1.5, 3, 3);
       }
+      ctx.textBaseline = "alphabetic";
       ctx.font = "600 14px ui-monospace, Menlo, Consolas, monospace";
       ctx.textAlign = "center";
       ctx.fillStyle = COLORS.paper;

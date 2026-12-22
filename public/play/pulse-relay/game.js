@@ -119,8 +119,10 @@
     if (state === "over") {
       // Short pause so a late tap does not skip the result.
       if (performance.now() - overAt > 450) {
-        reset();
-        showMessage("Pulse Relay", "Release the signal when the dotted line points at the next node.", "Tap or press Space to launch");
+        window.GameAds.between("pulse-relay", () => {
+          reset();
+          showMessage("Pulse Relay", "Release the signal when the dotted line points at the next node.", "Tap or press Space to launch");
+        });
       }
       return;
     }
@@ -323,6 +325,7 @@
 
   function setMuted(value) {
     muted = value;
+    window.GameAds.sound(!muted);
     save(MUTE_KEY, muted ? "1" : "0");
     ui.mute.textContent = muted ? "Sound off" : "Sound on";
     ui.mute.setAttribute("aria-pressed", String(muted));

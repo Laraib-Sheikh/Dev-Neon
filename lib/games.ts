@@ -24,6 +24,101 @@ export type Game = {
 
 export const games: Game[] = [
   {
+    slug: "apex-loop",
+    name: "Apex Loop",
+    genre: "Racing",
+    tagline: "Drift around a new track every race. Every gate you reach wins back time.",
+    description:
+      "The car accelerates by itself and you do the steering. Drive through each gate to add seconds to the clock. The gates give less time as you go, and every lap makes the car faster. Each race builds a brand new track.",
+    cover: "/play/apex-loop/cover.svg",
+    shareImage: "/play/apex-loop/share.png",
+    src: "/play/apex-loop/index.html",
+    controls: [
+      { input: "Hold left or right side", action: "Steer" },
+      { input: "Left and right arrows", action: "Steer" },
+      { input: "Space", action: "Start" },
+      { input: "M", action: "Sound on or off" },
+    ],
+    tips: [
+      "Start turning before the bend. The car slides a little before it grips.",
+      "Stay on the road. Grass cuts your speed to less than half.",
+      "Follow the green arrow in front of the car to see where the road goes.",
+    ],
+    builtWith: ["HTML5 Canvas", "JavaScript", "Web Audio"],
+    isNew: true,
+  },
+  {
+    slug: "word-unlock",
+    name: "Word Unlock",
+    genre: "Word",
+    tagline: "Unscramble the letters before the clock runs out. Every word fits the topic.",
+    description:
+      "You get a topic and a set of scrambled letters. Put them in order to unlock the word and win more time. Words start at four letters and grow to eight, with topics from animals and food to space and music.",
+    cover: "/play/word-unlock/cover.svg",
+    shareImage: "/play/word-unlock/share.png",
+    src: "/play/word-unlock/index.html",
+    controls: [
+      { input: "Tap a letter", action: "Add it to the word" },
+      { input: "Keyboard", action: "Type the word" },
+      { input: "Backspace", action: "Remove a letter" },
+      { input: "Space", action: "Start" },
+    ],
+    tips: [
+      "Longer words give more points and more time.",
+      "Look for common endings first, such as ER, ING or LE.",
+      "Stuck? Skipping costs 5 seconds, which is often cheaper than waiting.",
+    ],
+    builtWith: ["HTML5 Canvas", "JavaScript", "Web Audio"],
+    isNew: true,
+  },
+  {
+    slug: "trace-back",
+    name: "Trace Back",
+    genre: "Memory",
+    tagline: "Watch the signal cross the grid, then walk the same path from memory.",
+    description:
+      "A signal moves across the grid one tile at a time and then disappears. Repeat its path from the start. Paths get longer and faster, and the grid grows from 4 by 4 to 6 by 6. You have three lives.",
+    cover: "/play/trace-back/cover.svg",
+    shareImage: "/play/trace-back/share.png",
+    src: "/play/trace-back/index.html",
+    controls: [
+      { input: "Tap or click", action: "Choose the next tile" },
+      { input: "Arrow keys", action: "Move to the next tile" },
+      { input: "Space", action: "Start" },
+      { input: "M", action: "Sound on or off" },
+    ],
+    tips: [
+      "Remember the turns, not every single tile.",
+      "Listen as well. Each step has its own note.",
+      "The path never crosses itself, so used tiles are ruled out.",
+    ],
+    builtWith: ["HTML5 Canvas", "JavaScript", "Web Audio"],
+    isNew: true,
+  },
+  {
+    slug: "exit-node",
+    name: "Exit Node",
+    genre: "Platform",
+    tagline: "The robot walks by itself. You choose when it jumps. Collect every bit and reach the exit.",
+    description:
+      "Your robot never stops walking and turns around at every wall. Time each jump to climb the ledges, avoid the spikes and collect all the green bits. That opens the exit. There are 12 levels, and your level is saved in this browser.",
+    cover: "/play/exit-node/cover.svg",
+    shareImage: "/play/exit-node/share.png",
+    src: "/play/exit-node/index.html",
+    controls: [
+      { input: "Tap or click", action: "Jump" },
+      { input: "Space or up arrow", action: "Jump" },
+      { input: "M", action: "Sound on or off" },
+    ],
+    tips: [
+      "Use the walls to turn around before a hard jump.",
+      "You can tap just before landing and the robot will still jump.",
+      "There is no timer, so wait for a better moment if you need one.",
+    ],
+    builtWith: ["HTML5 Canvas", "JavaScript", "Web Audio"],
+    isNew: true,
+  },
+  {
     slug: "pulse-relay",
     name: "Pulse Relay",
     genre: "Arcade",
@@ -67,7 +162,6 @@ export const games: Game[] = [
       "The counter shows how many tiles have power.",
     ],
     builtWith: ["HTML5 Canvas", "JavaScript", "Web Audio"],
-    isNew: true,
   },
   {
     slug: "core-guard",
@@ -91,7 +185,6 @@ export const games: Game[] = [
       "Watch the dotted lines. They show where each object will arrive.",
     ],
     builtWith: ["HTML5 Canvas", "JavaScript", "Web Audio"],
-    isNew: true,
   },
   {
     slug: "split-signal",
@@ -115,7 +208,6 @@ export const games: Game[] = [
       "Skip a diamond if it leaves you in the wrong place for the next block.",
     ],
     builtWith: ["HTML5 Canvas", "JavaScript", "Web Audio"],
-    isNew: true,
   },
 ];
 

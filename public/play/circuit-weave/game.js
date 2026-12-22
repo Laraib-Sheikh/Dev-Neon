@@ -93,7 +93,7 @@
 
   function press(px, py) {
     if (state === "won") {
-      if (performance.now() - wonAt > 450) newLevel(level + 1);
+      newLevel(level + 1);
       return;
     }
     let cell = cursor;
@@ -116,10 +116,9 @@
     status();
   }
 
-  let wonAt = 0;
   function win() {
     state = "won";
-    wonAt = performance.now();
+    kit.levelDone();
     kit.save(LEVEL_KEY, level + 1);
     [523, 659, 784].forEach((f, i) => setTimeout(() => kit.tone(f, 0.3, "sine", 0.12), i * 110));
     for (const c of cells) kit.burst(...centre(c), kit.neon, 3);
