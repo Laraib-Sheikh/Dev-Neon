@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- The /games/pulse-relay page is the one search engines should list. -->
+<meta name="robots" content="noindex">
+<title>Pulse Relay — Dev Neon</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="game" role="img" aria-label="Pulse Relay game. Tap or press Space to launch the signal to the next node."></canvas>
+
+<div id="hud">
+  <div>
+    <div id="score" aria-hidden="true">0</div>
+    <div id="best">Best 0</div>
+  </div>
+  <button id="mute" type="button" aria-pressed="false">Sound on</button>
+</div>
+
+<div id="message" aria-live="polite">
+  <p id="title">Pulse Relay</p>
+  <p id="detail">Release the signal when the dotted line points at the next node.</p>
+  <p id="action">Tap or press Space to launch</p>
+</div>
+
+<script src="game.js"></script>
+</body>
+</html>

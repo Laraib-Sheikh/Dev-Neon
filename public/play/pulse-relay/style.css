@@ -1,0 +1,69 @@
+* { box-sizing: border-box; margin: 0; }
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+  background: #08110e;
+  color: #fafaf7;
+  font-family: ui-monospace, "IBM Plex Mono", Menlo, Consolas, monospace;
+  overscroll-behavior: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: pointer;
+}
+
+#hud {
+  position: fixed;
+  inset: 0 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: max(16px, env(safe-area-inset-top)) 18px 0;
+  pointer-events: none;
+}
+
+#score {
+  font-size: 40px;
+  line-height: 1;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+#best { margin-top: 6px; font-size: 13px; color: #9db3aa; }
+
+#mute {
+  pointer-events: auto;
+  min-height: 40px;
+  padding: 0 14px;
+  font: inherit;
+  font-size: 13px;
+  color: #c9d8d1;
+  background: rgba(8, 17, 14, 0.7);
+  border: 1px solid rgba(250, 250, 247, 0.2);
+  border-radius: 6px;
+  cursor: pointer;
+}
+#mute:hover { border-color: #3be3b4; color: #3be3b4; }
+#mute:focus-visible { outline: 2px solid #3be3b4; outline-offset: 2px; }
+
+#message {
+  position: fixed;
+  inset: auto 0 0;
+  padding: 0 20px max(20px, env(safe-area-inset-bottom));
+  text-align: center;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+#message[hidden] { display: block; opacity: 0; visibility: hidden; }
+
+#title { font-size: 20px; font-weight: 600; }
+#detail { margin: 6px auto 0; max-width: 42ch; font-size: 13px; line-height: 1.5; color: #b4c6be; }
+#action { margin-top: 8px; font-size: 14px; color: #3be3b4; }

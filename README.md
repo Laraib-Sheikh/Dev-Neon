@@ -8,6 +8,8 @@ A Next.js 14 (App Router) + TypeScript + Tailwind CSS marketing site for Dev Neo
 - `/services` — services + pricing packages
 - `/work` — case study grid
 - `/work/[slug]` — individual case study
+- `/games` — HTML5 games grid
+- `/games/[slug]` — play page (add games in `lib/games.ts`, files in `public/play/`)
 - `/about`
 - `/contact` — contact form (UI only, see below)
 

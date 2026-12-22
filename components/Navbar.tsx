@@ -9,6 +9,7 @@ const links = [
   { href: "/services", label: "Services" },
   { href: "/work", label: "Work" },
   { href: "/templates", label: "Templates" },
+  { href: "/games", label: "Games" },
   { href: "/blog", label: "Blog" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
@@ -53,7 +54,7 @@ export default function Navbar() {
           </span>
         </Link>
 
-        <nav className="hidden md:flex items-center gap-8">
+        <nav className="hidden md:flex items-center gap-5 lg:gap-8">
           {links.map((link) => (
             <Link
               key={link.href}
@@ -71,7 +72,7 @@ export default function Navbar() {
           ))}
           <Link
             href="/contact"
-            className="text-[0.875rem] font-medium bg-green text-paper px-4 py-2 rounded-md hover:bg-green-deep transition-all hover:shadow-lift hover:-translate-y-0.5"
+            className="hidden lg:inline-block text-[0.875rem] font-medium bg-green text-paper px-4 py-2 rounded-md hover:bg-green-deep transition-all hover:shadow-lift hover:-translate-y-0.5"
           >
             Start a project
           </Link>
