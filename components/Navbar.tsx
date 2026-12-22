@@ -6,15 +6,18 @@ import { usePathname } from "next/navigation";
 import Logo from "@/components/Logo";
 import { GAMES_PATH } from "@/lib/site";
 
-const links = [
-  { href: "/services", label: "Services" },
-  { href: "/work", label: "Work" },
-  { href: "/templates", label: "Templates" },
-  { href: GAMES_PATH, label: "Games" },
-  { href: "/blog", label: "Blog" },
-  { href: "/about", label: "About" },
-  { href: "/contact", label: "Contact" },
-];
+// PORTFOLIO HIDDEN: remove this list and uncomment the full menu below.
+const links = [{ href: "/", label: "Games" }];
+
+// const links = [
+//   { href: "/services", label: "Services" },
+//   { href: "/work", label: "Work" },
+//   { href: "/templates", label: "Templates" },
+//   { href: GAMES_PATH, label: "Games" },
+//   { href: "/blog", label: "Blog" },
+//   { href: "/about", label: "About" },
+//   { href: "/contact", label: "Contact" },
+// ];
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
@@ -29,9 +32,13 @@ export default function Navbar() {
   }, []);
 
   // Over the dark 3D hero the bar is transparent with light text.
-  const overHero = pathname === "/" && !scrolled && !open;
+  // PORTFOLIO HIDDEN: uncomment this line and remove the next one.
+  // const overHero = pathname === "/" && !scrolled && !open;
+  const overHero = false;
   // The games section is dark all the way up.
-  const onGames = pathname.startsWith(GAMES_PATH) && !open;
+  // PORTFOLIO HIDDEN: remove `pathname === "/" ||`.
+  const inGames = pathname === "/" || pathname.startsWith(GAMES_PATH);
+  const onGames = inGames && !open;
 
   return (
     <header
@@ -65,7 +72,7 @@ export default function Navbar() {
               key={link.href}
               href={link.href}
               className={`text-[0.9rem] transition-colors relative ${
-                (pathname === link.href || pathname.startsWith(`${link.href}/`))
+                (pathname === link.href || pathname.startsWith(`${link.href}/`) || (link.label === "Games" && inGames))
                   ? `${onGames ? "text-paper after:bg-neon" : "text-ink after:bg-green"} font-medium after:absolute after:left-0 after:-bottom-1 after:h-0.5 after:w-full after:rounded-full`
                   : overHero || onGames
                     ? "text-paper/70 hover:text-paper"
@@ -75,12 +82,14 @@ export default function Navbar() {
               {link.label}
             </Link>
           ))}
+          {/* PORTFOLIO HIDDEN
           <Link
             href="/contact"
             className="hidden lg:inline-block text-[0.875rem] font-medium bg-green text-paper px-4 py-2 rounded-md hover:bg-green-deep transition-all hover:shadow-lift hover:-translate-y-0.5"
           >
             Start a project
           </Link>
+          */}
         </nav>
 
         <button
@@ -107,6 +116,7 @@ export default function Navbar() {
               {link.label}
             </Link>
           ))}
+          {/* PORTFOLIO HIDDEN
           <Link
             href="/contact"
             onClick={() => setOpen(false)}
@@ -114,6 +124,7 @@ export default function Navbar() {
           >
             Start a project
           </Link>
+          */}
         </nav>
       )}
     </header>

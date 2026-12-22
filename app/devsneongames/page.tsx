@@ -12,8 +12,10 @@ const description =
 export const metadata: Metadata = {
   title,
   description,
-  alternates: { canonical: GAMES_PATH },
-  openGraph: { title, description, url: GAMES_PATH, type: "website", siteName: "Dev Neon", images: [games[0].shareImage] },
+  // PORTFOLIO HIDDEN: "/" shows this same page, so it is the main address for Google.
+  // alternates: { canonical: GAMES_PATH },
+  alternates: { canonical: "/" },
+  openGraph: { title, description, url: "/", type: "website", siteName: "Dev Neon", images: [games[0].shareImage] },
   twitter: { card: "summary_large_image" },
 };
 
@@ -76,8 +78,9 @@ export default function GamesPage() {
         </p>
         <p className="mt-4">
           Want a game for your own brand or product?{" "}
-          <Link href="/contact" className="text-neon underline underline-offset-4 hover:text-paper">
-            Talk to us about your project
+          {/* PORTFOLIO HIDDEN: change the address back to "/contact". */}
+          <Link href="mailto:hello@devneon.com" className="text-neon underline underline-offset-4 hover:text-paper">
+            Email us about your project
           </Link>
           .
         </p>

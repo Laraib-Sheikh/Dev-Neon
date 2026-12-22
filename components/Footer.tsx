@@ -15,7 +15,8 @@ export default function Footer() {
               <span className="font-display font-semibold">Dev Neon</span>
             </div>
             <p className="text-sm text-paper/65 max-w-[28ch] leading-relaxed">
-              Software. Designed for Growth. SaaS, web, mobile, and AI products for teams worldwide.
+              {/* PORTFOLIO HIDDEN: Software. Designed for Growth. SaaS, web, mobile, and AI products for teams worldwide. */}
+              Original games you can play free in your browser.
             </p>
             <SocialLinks tone="dark" className="mt-6 text-paper/80" />
           </div>
@@ -23,13 +24,14 @@ export default function Footer() {
           <div>
             <p className="tag-label text-neon mb-3">&lt;sitemap&gt;</p>
             <ul className="space-y-2.5 text-sm text-paper/80">
-              <li><Link href="/services" className="hover:text-neon transition-colors">Services</Link></li>
-              <li><Link href="/work" className="hover:text-neon transition-colors">Work</Link></li>
-              <li><Link href="/templates" className="hover:text-neon transition-colors">Templates</Link></li>
+              {/* <li><Link href="/services" className="hover:text-neon transition-colors">Services</Link></li> */}
+              {/* <li><Link href="/work" className="hover:text-neon transition-colors">Work</Link></li> */}
+              {/* <li><Link href="/templates" className="hover:text-neon transition-colors">Templates</Link></li> */}
+              {/* PORTFOLIO HIDDEN: uncomment the links around this one. */}
               <li><Link href={GAMES_PATH} className="hover:text-neon transition-colors">Games</Link></li>
-              <li><Link href="/blog" className="hover:text-neon transition-colors">Blog</Link></li>
-              <li><Link href="/about" className="hover:text-neon transition-colors">About</Link></li>
-              <li><Link href="/contact" className="hover:text-neon transition-colors">Contact</Link></li>
+              {/* <li><Link href="/blog" className="hover:text-neon transition-colors">Blog</Link></li> */}
+              {/* <li><Link href="/about" className="hover:text-neon transition-colors">About</Link></li> */}
+              {/* <li><Link href="/contact" className="hover:text-neon transition-colors">Contact</Link></li> */}
             </ul>
           </div>
 
@@ -41,12 +43,14 @@ export default function Footer() {
             </ul>
           </div>
 
+          {/* PORTFOLIO HIDDEN
           <div>
             <p className="tag-label text-neon mb-3">&lt;stack&gt;</p>
             <p className="text-sm text-paper/80 leading-relaxed">
               React · Next.js · Node.js · Django · React Native · PostgreSQL
             </p>
           </div>
+          */}
         </div>
 
         <div className="mt-16 pt-6 border-t border-paper/15 flex flex-col sm:flex-row gap-3 justify-between text-xs text-paper/55">

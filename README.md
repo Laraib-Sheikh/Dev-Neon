@@ -13,6 +13,9 @@ A Next.js 14 (App Router) + TypeScript + Tailwind CSS marketing site for Dev Neo
 - `/about`
 - `/contact` — contact form (UI only, see below)
 
+> The games section is currently the landing page and the portfolio pages are hidden.
+> Search the code for `PORTFOLIO HIDDEN` to see how to bring them back.
+
 ## Run locally
 
 ```bash

@@ -1,48 +1,67 @@
+// PORTFOLIO HIDDEN: only the games are listed. To restore every page, delete this
+// block and uncomment the original below.
 import type { MetadataRoute } from "next";
-import { caseStudies } from "@/lib/data";
-import { templates } from "@/lib/templates";
 import { games } from "@/lib/games";
-import { categories, getAllPosts } from "@/lib/blog";
 import { GAMES_PATH, SITE_URL } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const posts = getAllPosts();
-  const latest = posts[0]?.updated ?? posts[0]?.date;
-
-  const pages = ["", "/services", "/work", "/templates", GAMES_PATH, "/about", "/contact"].map((p) => ({
-    url: `${SITE_URL}${p}`,
-    changeFrequency: "monthly" as const,
-    priority: p === "" ? 1 : 0.8,
-  }));
-
   return [
-    ...pages,
-    ...caseStudies.map((s) => ({
-      url: `${SITE_URL}/work/${s.slug}`,
-      changeFrequency: "yearly" as const,
-      priority: 0.6,
-    })),
-    ...templates.map((t) => ({
-      url: `${SITE_URL}/templates/${t.slug}`,
-      changeFrequency: "monthly" as const,
-      priority: 0.7,
-    })),
+    { url: SITE_URL, changeFrequency: "weekly", priority: 1 },
     ...games.map((g) => ({
       url: `${SITE_URL}${GAMES_PATH}/${g.slug}`,
       changeFrequency: "monthly" as const,
-      priority: 0.6,
-    })),
-    { url: `${SITE_URL}/blog`, lastModified: latest, changeFrequency: "weekly", priority: 0.8 },
-    ...categories.map((c) => ({
-      url: `${SITE_URL}/blog/category/${c.id}`,
-      changeFrequency: "weekly" as const,
-      priority: 0.5,
-    })),
-    ...posts.map((p) => ({
-      url: `${SITE_URL}/blog/${p.slug}`,
-      lastModified: p.updated ?? p.date,
-      changeFrequency: "monthly" as const,
-      priority: 0.7,
+      priority: 0.8,
     })),
   ];
 }
+
+/* ---------- Original sitemap ---------- */
+
+// import type { MetadataRoute } from "next";
+// import { caseStudies } from "@/lib/data";
+// import { templates } from "@/lib/templates";
+// import { games } from "@/lib/games";
+// import { categories, getAllPosts } from "@/lib/blog";
+// import { GAMES_PATH, SITE_URL } from "@/lib/site";
+//
+// export default function sitemap(): MetadataRoute.Sitemap {
+//   const posts = getAllPosts();
+//   const latest = posts[0]?.updated ?? posts[0]?.date;
+//
+//   const pages = ["", "/services", "/work", "/templates", GAMES_PATH, "/about", "/contact"].map((p) => ({
+//     url: `${SITE_URL}${p}`,
+//     changeFrequency: "monthly" as const,
+//     priority: p === "" ? 1 : 0.8,
+//   }));
+//
+//   return [
+//     ...pages,
+//     ...caseStudies.map((s) => ({
+//       url: `${SITE_URL}/work/${s.slug}`,
+//       changeFrequency: "yearly" as const,
+//       priority: 0.6,
+//     })),
+//     ...templates.map((t) => ({
+//       url: `${SITE_URL}/templates/${t.slug}`,
+//       changeFrequency: "monthly" as const,
+//       priority: 0.7,
+//     })),
+//     ...games.map((g) => ({
+//       url: `${SITE_URL}${GAMES_PATH}/${g.slug}`,
+//       changeFrequency: "monthly" as const,
+//       priority: 0.6,
+//     })),
+//     { url: `${SITE_URL}/blog`, lastModified: latest, changeFrequency: "weekly", priority: 0.8 },
+//     ...categories.map((c) => ({
+//       url: `${SITE_URL}/blog/category/${c.id}`,
+//       changeFrequency: "weekly" as const,
+//       priority: 0.5,
+//     })),
+//     ...posts.map((p) => ({
+//       url: `${SITE_URL}/blog/${p.slug}`,
+//       lastModified: p.updated ?? p.date,
+//       changeFrequency: "monthly" as const,
+//       priority: 0.7,
+//     })),
+//   ];
+// }
