@@ -60,6 +60,13 @@ export default function PrivacyPage() {
           totals, not who you are.
         </p>
 
+        <h2 className={heading}>Feedback</h2>
+        <p>
+          If you send feedback about a game, we receive your message, your rating and the name of the game by
+          email, delivered by Resend. Your IP address is used for a short time to stop spam and is not included
+          in the email. Please do not write private details in your message.
+        </p>
+
         <h2 className={heading}>Hosting</h2>
         <p>
           The site is hosted by Vercel. Like most hosting companies, it processes technical data such as your IP

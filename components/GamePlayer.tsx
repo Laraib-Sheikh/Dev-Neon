@@ -2,17 +2,18 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
+import FeedbackDialog from "@/components/FeedbackDialog";
 import type { Game } from "@/lib/games";
 import { rememberGame } from "@/lib/recentGames";
 
-type Props = Pick<Game, "slug" | "name" | "genre" | "src" | "cover">;
+type Props = Pick<Game, "slug" | "name" | "genre" | "src" | "cover"> & { feedback: boolean };
 
 const barButton =
   "text-sm font-medium px-3.5 py-2.5 rounded-md bg-white/10 text-paper hover:bg-neon hover:text-night transition-colors focus-visible:outline-neon";
 
 // The game only downloads once the visitor presses Play, so the page stays fast
 // even for large games.
-export default function GamePlayer({ slug, name, genre, src, cover }: Props) {
+export default function GamePlayer({ slug, name, genre, src, cover, feedback }: Props) {
   const [playing, setPlaying] = useState(false);
   const [canFullscreen, setCanFullscreen] = useState(false);
   const frame = useRef<HTMLIFrameElement>(null);
@@ -86,6 +87,7 @@ export default function GamePlayer({ slug, name, genre, src, cover }: Props) {
               Fullscreen
             </button>
           )}
+          {feedback && <FeedbackDialog slug={slug} name={name} className={barButton} onClose={focusGame} />}
           <a href={src} target="_blank" rel="noopener" className={barButton}>
             Open in new tab ↗
           </a>

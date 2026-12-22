@@ -34,3 +34,6 @@ export const ADSENSE_CLIENT = "ca-pub-6409571054352762";
 // Address of the games section. If you change it, also rename app/devsneongames
 // and update the redirects in next.config.mjs.
 export const GAMES_PATH = "/devsneongames";
+
+// Longest feedback message a player can send.
+export const MAX_FEEDBACK = 1000;
