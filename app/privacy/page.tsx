@@ -53,6 +53,13 @@ export default function PrivacyPage() {
           <li>Where the law requires it, you are asked for consent before personalised ads are shown.</li>
         </ul>
 
+        <h2 className={heading}>Visitor statistics</h2>
+        <p>
+          We use Vercel Web Analytics to count visits. It records the page viewed, the site you came from, and
+          your approximate location, device type and browser. It does not use cookies, and we only see combined
+          totals, not who you are.
+        </p>
+
         <h2 className={heading}>Hosting</h2>
         <p>
           The site is hosted by Vercel. Like most hosting companies, it processes technical data such as your IP

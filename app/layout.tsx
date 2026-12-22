@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Space_Grotesk, IBM_Plex_Sans, IBM_Plex_Mono } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 // PORTFOLIO HIDDEN: uncomment these two imports, and <Navbar /> and <Footer /> below.
 // import Navbar from "@/components/Navbar";
@@ -56,6 +57,8 @@ export default function RootLayout({
         {/* <Navbar /> */}
         <main>{children}</main>
         {/* <Footer /> */}
+        {/* Visitor counts. See them under Analytics in the Vercel dashboard. */}
+        <Analytics />
       </body>
     </html>
   );
