@@ -24,6 +24,77 @@ export type Game = {
 
 export const games: Game[] = [
   {
+    slug: "bank-shot",
+    name: "Bank Shot",
+    genre: "Aiming",
+    tagline: "Bounce one shot off the walls and hit every target.",
+    description:
+      "Aim, let go and watch the shot bounce around the room. You have three shots to hit every target on a level, and you score more when you need fewer. Later levels add walls and more targets, but every level can be cleared with a single shot.",
+    cover: "/play/bank-shot/cover.svg",
+    shareImage: "/play/bank-shot/share.png",
+    src: "/play/bank-shot/index.html",
+    controls: [
+      { input: "Drag and let go", action: "Aim and shoot" },
+      { input: "Left and right arrows", action: "Aim" },
+      { input: "Space", action: "Shoot" },
+      { input: "M", action: "Sound on or off" },
+    ],
+    tips: [
+      "The dotted line shows the first bounce. Picture the rest from there.",
+      "Clear a level with one shot for 3 points, two shots for 2 and three shots for 1.",
+      "Targets you hit stay hit, so use the last shots for what is left.",
+    ],
+    builtWith: ["HTML5 Canvas", "JavaScript", "Web Audio"],
+    isNew: true,
+  },
+  {
+    slug: "beat-circle",
+    name: "Beat Circle",
+    genre: "Music",
+    tagline: "Tap the notes in time. Every ring you finish keeps playing, so you build a song.",
+    description:
+      "Listen to a ring of notes once, then tap each note as the turning line reaches it. A finished ring keeps playing while you add the next one, from drums and bass to keys and bells. The music speeds up and the timing gets stricter. You have five lives.",
+    cover: "/play/beat-circle/cover.svg",
+    shareImage: "/play/beat-circle/share.png",
+    src: "/play/beat-circle/index.html",
+    controls: [
+      { input: "Tap or click", action: "Play the note" },
+      { input: "Space or up arrow", action: "Play the note" },
+      { input: "M", action: "Sound on or off" },
+    ],
+    tips: [
+      "Turn the sound on. The rhythm is easier to hear than to see.",
+      "Finish a ring with no mistakes to win back a life and 2 extra points.",
+      "Don't tap too often. A tap with no note costs a life.",
+    ],
+    builtWith: ["HTML5 Canvas", "JavaScript", "Web Audio"],
+    isNew: true,
+  },
+  {
+    slug: "sum-path",
+    name: "Sum Path",
+    genre: "Number",
+    tagline: "Link neighbouring numbers that add up to the target before time runs out.",
+    description:
+      "You get a target number and a grid of digits. Drag across neighbouring tiles, diagonals included, until they add up to exactly the target. Each sum wins back time, and the time you win gets smaller as you go. The target can always be made.",
+    cover: "/play/sum-path/cover.svg",
+    shareImage: "/play/sum-path/share.png",
+    src: "/play/sum-path/index.html",
+    controls: [
+      { input: "Drag across numbers", action: "Add them up" },
+      { input: "Tap numbers one by one", action: "Add them up" },
+      { input: "Arrow keys and Space", action: "Move and pick" },
+      { input: "M", action: "Sound on or off" },
+    ],
+    tips: [
+      "Longer paths give more points and more time.",
+      "Look for a big number first, then fill the gap with small ones.",
+      "Go back one tile to take back the last number.",
+    ],
+    builtWith: ["HTML5 Canvas", "JavaScript", "Web Audio"],
+    isNew: true,
+  },
+  {
     slug: "apex-loop",
     name: "Apex Loop",
     genre: "Racing",
@@ -45,7 +116,6 @@ export const games: Game[] = [
       "Follow the green arrow in front of the car to see where the road goes.",
     ],
     builtWith: ["HTML5 Canvas", "JavaScript", "Web Audio"],
-    isNew: true,
   },
   {
     slug: "word-unlock",
@@ -69,7 +139,6 @@ export const games: Game[] = [
       "Stuck? Skipping costs 5 seconds, which is often cheaper than waiting.",
     ],
     builtWith: ["HTML5 Canvas", "JavaScript", "Web Audio"],
-    isNew: true,
   },
   {
     slug: "trace-back",
@@ -93,7 +162,6 @@ export const games: Game[] = [
       "The path never crosses itself, so used tiles are ruled out.",
     ],
     builtWith: ["HTML5 Canvas", "JavaScript", "Web Audio"],
-    isNew: true,
   },
   {
     slug: "exit-node",
@@ -116,7 +184,6 @@ export const games: Game[] = [
       "There is no timer, so wait for a better moment if you need one.",
     ],
     builtWith: ["HTML5 Canvas", "JavaScript", "Web Audio"],
-    isNew: true,
   },
   {
     slug: "pulse-relay",

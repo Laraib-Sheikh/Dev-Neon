@@ -67,3 +67,6 @@ canvas {
 #title { font-size: 20px; font-weight: 600; }
 #detail { margin: 6px auto 0; max-width: 42ch; font-size: 13px; line-height: 1.5; color: #b4c6be; }
 #action { margin-top: 8px; font-size: 14px; color: #3be3b4; }
+
+/* For games whose board reaches the bottom of the screen: keeps the text readable. */
+.shade #message { padding-top: 70px; background: linear-gradient(transparent, #08110ef2 45%); }
