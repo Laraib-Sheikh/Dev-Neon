@@ -19,6 +19,7 @@ const icons: Record<string, ReactNode> = {
   Memory: <><rect x="4" y="4" width="6.5" height="6.5" rx="1.5" /><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5" /><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5" /><path d="M14 17l2 2 4-4.5" /></>,
   Platform: <path d="M3 20h6v-5h6v-5h6M5 11l3-4 3 3" />,
   Adventure: <><circle cx="12" cy="12" r="8.5" /><path d="m15.5 8.5-2 5-5 2 2-5Z" /></>,
+  Flying: <path d="M21 3 3 10.5l6.5 3L21 3l-7.5 17.5-4-7M9.5 13.5V20l2.6-3" />,
   Aiming: <><circle cx="12" cy="12" r="7" /><path d="M12 2.5v5M12 16.5v5M2.5 12h5M16.5 12h5" /></>,
   Music: <><path d="M9 18V6l10-2v12" /><circle cx="6.5" cy="18" r="2.5" /><circle cx="16.5" cy="16" r="2.5" /></>,
   Number: <path d="M9.5 4 7.5 20M16.5 4l-2 16M4.5 9h16M3.5 15h16" />,
@@ -206,7 +207,7 @@ export default function GamesShell({ children }: { children: ReactNode }) {
       </header>
 
       <div className="flex">
-        <aside className={`sticky top-16 hidden h-[calc(100svh-4rem)] shrink-0 overflow-y-auto border-r border-white/10 p-2.5 lg:block ${compact ? "no-scrollbar w-[68px]" : "w-[208px]"}`}>
+        <aside className={`sticky top-16 hidden h-[calc(100svh-4rem)] shrink-0 overflow-y-auto border-r border-white/10 p-2.5 lg:block ${compact ? "no-scrollbar w-[68px]" : "menu-scroll w-[208px]"}`}>
           <Menu compact={compact} />
         </aside>
 

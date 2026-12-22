@@ -28,6 +28,7 @@ body {
 /* Dark scrollbars for the games pages. The portfolio pages keep the browser default. */
 html:has(.games-shell) {
   background-color: #08110e;
+  color-scheme: dark; /* any bar the rules below miss is dark too */
 }
 
 html:has(.games-shell)::-webkit-scrollbar,
@@ -54,6 +55,15 @@ html:has(.games-shell)::-webkit-scrollbar-thumb,
 html:has(.games-shell)::-webkit-scrollbar-thumb:hover,
 .games-shell ::-webkit-scrollbar-thumb:hover {
   background-color: #3be3b4;
+}
+
+/* The side menu has a slimmer bar. */
+.games-shell .menu-scroll::-webkit-scrollbar {
+  width: 8px;
+}
+
+.games-shell .menu-scroll::-webkit-scrollbar-thumb {
+  border-width: 2px;
 }
 
 /* The icon menu is too narrow for a bar. It still scrolls. */

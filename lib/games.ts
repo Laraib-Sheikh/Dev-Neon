@@ -24,6 +24,32 @@ export type Game = {
 
 export const games: Game[] = [
   {
+    slug: "canyon-post",
+    name: "Canyon Post",
+    genre: "Flying",
+    tagline: "Fly a mail plane through a 3D canyon and drop a parcel on every dock.",
+    description:
+      "Steer your mail plane down a river canyon that is different on every flight. Fly through the rings, dodge rocks, rope bridges and hot-air balloons, and drop parcels on the docks below. A white circle on the water shows where a parcel will land. The plane gets faster as you go, and the light changes from morning to night. You have three lives.",
+    cover: "/play/canyon-post/cover.jpg",
+    shareImage: "/play/canyon-post/share.png",
+    src: "/play/canyon-post/index.html",
+    controls: [
+      { input: "Move the mouse", action: "Steer" },
+      { input: "W A S D or arrow keys", action: "Steer" },
+      { input: "Space, or click", action: "Drop a parcel" },
+      { input: "Touch: drag", action: "Steer" },
+      { input: "Touch: Drop button", action: "Drop a parcel" },
+      { input: "M", action: "Sound on or off" },
+    ],
+    tips: [
+      "Drop when the white circle turns green. The middle of the dock is worth 5 points instead of 3.",
+      "Deliver three parcels in a row to win back a life, or 5 extra points if you have all three.",
+      "Every obstacle has a ring in the open space next to it, so follow the rings to stay safe.",
+    ],
+    builtWith: ["Three.js", "WebGL", "Web Audio"],
+    isNew: true,
+  },
+  {
     slug: "lantern-isle",
     name: "Lantern Isle",
     genre: "Adventure",

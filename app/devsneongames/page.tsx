@@ -7,7 +7,7 @@ import { GAMES_PATH, SITE_URL } from "@/lib/site";
 
 const title = "Free Online Games: Play in Your Browser | Dev Neon";
 const description =
-  "Play free online games by Dev Neon: 3D adventure, racing, puzzle, word, number, music and arcade games. No download and no sign-up, on phone, tablet or computer.";
+  "Play free online games by Dev Neon: 3D adventure, flying, racing, puzzle, word, number, music and arcade games. No download and no sign-up, on phone, tablet or computer.";
 
 export const metadata: Metadata = {
   title,

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<!-- The /devsneongames/canyon-post page is the one search engines should list. -->
+<meta name="robots" content="noindex">
+<title>Canyon Post — Dev Neon</title>
+<link rel="stylesheet" href="style.css">
+<link rel="modulepreload" href="../shared/three.min.js">
+</head>
+<body>
+<canvas id="view" aria-label="Canyon Post, a 3D flying game. Steer with the mouse, W A S D or the arrow keys, and drop mail with Space."></canvas>
+
+<div id="hud" hidden>
+  <p id="score">0</p>
+  <p id="best"></p>
+  <p id="lives" role="img"></p>
+  <p id="streak" role="img"></p>
+  <p id="pop" aria-hidden="true"></p>
+  <p id="toast" aria-live="polite"></p>
+</div>
+<button id="drop" type="button" hidden>Drop</button>
+<button id="mute" type="button">Sound on</button>
+
+<div id="menu">
+  <h1 id="menuTitle">Canyon Post</h1>
+  <p id="menuText">Fly the mail plane down the canyon. Go through the rings, stay clear of rocks and bridges, and drop a parcel on every dock.</p>
+  <button id="play" type="button" disabled>Loading</button>
+  <p id="controls"></p>
+</div>
+
+<script src="../shared/ads.js"></script>
+<script type="module" src="game.js"></script>
+</body>
+</html>
