@@ -27,7 +27,7 @@ export function GameWall() {
         <button
           type="button"
           onClick={() => router.push(`${GAMES_PATH}/${randomGame().slug}`)}
-          className="col-span-full flex min-h-24 flex-col justify-end rounded-xl bg-neon p-3 text-left text-night transition-colors hover:bg-paper focus-visible:outline-neon"
+          className="flex min-h-24 flex-col sm:col-span-2 lg:col-span-3 justify-end rounded-xl bg-neon p-3 text-left text-night transition-colors hover:bg-paper focus-visible:outline-neon"
         >
           <span className="font-display text-lg font-semibold leading-tight sm:text-xl">Random game</span>
           <span className="text-sm">Pick one for me</span>
