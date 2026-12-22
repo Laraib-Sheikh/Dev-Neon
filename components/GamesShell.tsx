@@ -185,7 +185,7 @@ export default function GamesShell({ children }: { children: ReactNode }) {
   }, [drawer]);
 
   return (
-    <div className="min-h-[100svh] bg-night text-paper">
+    <div className="games-shell min-h-[100svh] bg-night text-paper">
       <header className="sticky top-0 z-40 flex h-16 items-center gap-3 border-b border-white/10 bg-night px-3 sm:gap-5 sm:px-4">
         <button
           type="button"
@@ -206,7 +206,7 @@ export default function GamesShell({ children }: { children: ReactNode }) {
       </header>
 
       <div className="flex">
-        <aside className={`sticky top-16 hidden h-[calc(100svh-4rem)] shrink-0 overflow-y-auto border-r border-white/10 p-2.5 lg:block ${compact ? "w-[68px]" : "w-[208px]"}`}>
+        <aside className={`sticky top-16 hidden h-[calc(100svh-4rem)] shrink-0 overflow-y-auto border-r border-white/10 p-2.5 lg:block ${compact ? "no-scrollbar w-[68px]" : "w-[208px]"}`}>
           <Menu compact={compact} />
         </aside>
 
