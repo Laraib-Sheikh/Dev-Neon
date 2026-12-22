@@ -18,6 +18,7 @@ const icons: Record<string, ReactNode> = {
   Word: <path d="M4 18 9 6l5 12M5.8 14h6.400M17 9v9M17 13.500a2.5 2.5 0 1 1 0 .1" />,
   Memory: <><rect x="4" y="4" width="6.5" height="6.5" rx="1.5" /><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5" /><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5" /><path d="M14 17l2 2 4-4.5" /></>,
   Platform: <path d="M3 20h6v-5h6v-5h6M5 11l3-4 3 3" />,
+  Adventure: <><circle cx="12" cy="12" r="8.5" /><path d="m15.5 8.5-2 5-5 2 2-5Z" /></>,
   Aiming: <><circle cx="12" cy="12" r="7" /><path d="M12 2.5v5M12 16.5v5M2.5 12h5M16.5 12h5" /></>,
   Music: <><path d="M9 18V6l10-2v12" /><circle cx="6.5" cy="18" r="2.5" /><circle cx="16.5" cy="16" r="2.5" /></>,
   Number: <path d="M9.5 4 7.5 20M16.5 4l-2 16M4.5 9h16M3.5 15h16" />,

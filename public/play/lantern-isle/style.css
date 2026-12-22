@@ -1,0 +1,69 @@
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+html, body { height: 100%; overflow: hidden; background: #0d2b33; }
+body {
+  font: 500 15px/1.4 "Trebuchet MS", "Avenir Next", system-ui, sans-serif;
+  color: #fffdf4; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; touch-action: none;
+}
+canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+button { font: inherit; color: inherit; border: 0; cursor: pointer; }
+button:focus-visible { outline: 3px solid #fffdf4; outline-offset: 2px; }
+
+#goal {
+  position: fixed; left: max(14px, env(safe-area-inset-left)); top: 14px; max-width: min(300px, calc(100vw - 130px));
+  display: flex; gap: 11px; align-items: center; padding: 10px 14px 11px 11px; border-radius: 14px; background: #0b2229c9;
+}
+#arrow { width: 26px; height: 26px; flex: none; fill: #ffc861; }
+#goalName { font-weight: 700; font-size: 16px; line-height: 1.2; }
+#goalHint { font-size: 13px; color: #cfe3de; margin-top: 2px; }
+
+#items { position: fixed; left: max(14px, env(safe-area-inset-left)); top: 86px; display: flex; gap: 6px; list-style: none; padding: 0; }
+#items li { display: flex; align-items: center; gap: 7px; padding: 5px 11px 5px 9px; border-radius: 10px; background: #0b2229c9; font-variant-numeric: tabular-nums; }
+#items li.got { animation: got 0.3s; }
+@keyframes got { 40% { transform: scale(1.18); background: #1d5a4c; } }
+#items i { width: 14px; height: 14px; }
+.wood { background: #b87a45; border-radius: 3px; }
+.stone { background: #a9b4b8; border-radius: 6px 4px 7px 3px; }
+.crystal { background: #4ff0c4; transform: rotate(45deg) scale(0.82); border-radius: 2px; }
+.shell { background: #ffd3dc; border-radius: 50% 50% 45% 45%; }
+
+#prompt, #toast { position: fixed; left: 50%; transform: translateX(-50%); text-align: center; border-radius: 12px; white-space: nowrap; }
+#prompt { bottom: 12%; padding: 9px 16px; background: #0b2229d9; font-weight: 700; }
+#prompt kbd { font: inherit; background: #ffc861; color: #2b1c02; border-radius: 6px; padding: 1px 9px; margin-right: 8px; }
+#toast { top: 24%; font-size: 24px; font-weight: 700; text-shadow: 0 2px 12px #04161bcc; opacity: 0; transition: opacity 0.4s; }
+#toast.on { opacity: 1; }
+
+#mute { position: fixed; right: max(14px, env(safe-area-inset-right)); top: 14px; min-height: 40px; padding: 0 13px; border-radius: 12px; background: #0b2229c9; font-size: 13px; }
+
+#touch button { position: fixed; border-radius: 50%; background: #0b2229b8; font-weight: 700; font-size: 14px; touch-action: none; }
+#act { width: 88px; height: 88px; right: 22px; bottom: 96px; background: #ffc861e6 !important; color: #2b1c02; }
+#jump { width: 68px; height: 68px; right: 108px; bottom: 34px; }
+#touch button.down { transform: scale(0.92); }
+#stick { position: fixed; left: 26px; bottom: 34px; width: 120px; height: 120px; border-radius: 50%; background: #0b222966; border: 2px solid #fffdf455; pointer-events: none; }
+#stick i { position: absolute; left: 34px; top: 34px; width: 48px; height: 48px; border-radius: 50%; background: #fffdf4cc; }
+body.touch #prompt { bottom: 200px; }
+body.ending :is(#goal, #items, #prompt, #touch) { display: none; }
+
+#menu {
+  position: fixed; inset: auto 0 0 0; padding: 90px 28px max(30px, env(safe-area-inset-bottom)) clamp(28px, 6vw, 80px);
+  background: linear-gradient(transparent, #061a20d9 45%); pointer-events: none;
+}
+#menu button { pointer-events: auto; }
+#menu h1 { font-size: clamp(38px, 8vw, 76px); line-height: 1; letter-spacing: -0.02em; font-weight: 700; }
+#menu p { max-width: 52ch; margin-top: 10px; color: #dcebe6; }
+#menuButtons { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+#menu button { min-height: 50px; padding: 0 26px; border-radius: 14px; font-weight: 700; font-size: 17px; background: #ffc861; color: #2b1c02; }
+#menu button:hover { background: #ffdb94; }
+#menu button:disabled { background: #55706f; color: #dcebe6; cursor: default; }
+#menu #again { background: #fffdf426; color: #fffdf4; }
+#menu #again:hover { background: #fffdf440; }
+#menu #controls { font-size: 13px; color: #b5cdc7; }
+
+/* Short frames, such as the player on a laptop or a phone held sideways */
+@media (max-height: 460px) {
+  #menu h1 { font-size: 38px; }
+  #menuButtons { margin-top: 12px; }
+  #act { bottom: 76px; } #jump { bottom: 20px; } #stick { bottom: 18px; }
+  body.touch #prompt { bottom: 22px; }
+}

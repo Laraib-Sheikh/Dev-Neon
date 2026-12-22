@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<!-- The /devsneongames/lantern-isle page is the one search engines should list. -->
+<meta name="robots" content="noindex">
+<title>Lantern Isle — Dev Neon</title>
+<link rel="stylesheet" href="style.css">
+<link rel="modulepreload" href="../shared/three.min.js">
+</head>
+<body>
+<canvas id="view" aria-label="Lantern Isle, a 3D island adventure game. Move with W A S D or the arrow keys, jump with Space, gather and build with E."></canvas>
+
+<div id="hud" hidden>
+  <div id="goal">
+    <svg id="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 20 21 12 16.5 4 21Z" /></svg>
+    <div><p id="goalName"></p><p id="goalHint"></p></div>
+  </div>
+  <ul id="items">
+    <li><i class="wood"></i><b id="wood">0</b><span class="sr">wood</span></li>
+    <li><i class="stone"></i><b id="stone">0</b><span class="sr">stone</span></li>
+    <li><i class="crystal"></i><b id="crystal">0</b><span class="sr">crystals</span></li>
+    <li><i class="shell"></i><b id="shell">0</b><span class="sr">shells</span></li>
+  </ul>
+  <p id="prompt" hidden></p>
+  <p id="toast" aria-live="polite"></p>
+</div>
+
+<div id="touch" hidden>
+  <div id="stick"><i></i></div>
+  <button id="jump" type="button">Jump</button>
+  <button id="act" type="button">Gather</button>
+</div>
+
+<button id="mute" type="button">Sound on</button>
+
+<div id="menu">
+  <h1 id="menuTitle">Lantern Isle</h1>
+  <p id="menuText">The old lighthouse has gone dark. Gather wood, stone and crystals, build bridges to new islands, and light it again.</p>
+  <div id="menuButtons">
+    <button id="play" type="button" disabled>Loading</button>
+    <button id="again" type="button" hidden>New game</button>
+  </div>
+  <p id="controls"></p>
+</div>
+
+<script src="../shared/ads.js"></script>
+<script type="module" src="game.js"></script>
+</body>
+</html>

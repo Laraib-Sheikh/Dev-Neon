@@ -24,6 +24,33 @@ export type Game = {
 
 export const games: Game[] = [
   {
+    slug: "lantern-isle",
+    name: "Lantern Isle",
+    genre: "Adventure",
+    tagline: "Explore a 3D island, gather and build, and light the old lighthouse again.",
+    description:
+      "The lighthouse has gone dark and it is up to you to light it. Chop trees, mine stone and collect crystals, then use them to build a campfire, a workshop and bridges to two new islands. Day turns to night while you explore, and ten shells are hidden along the beaches. The game is saved in this browser, so you can continue later.",
+    cover: "/play/lantern-isle/cover.jpg",
+    shareImage: "/play/lantern-isle/share.png",
+    src: "/play/lantern-isle/index.html",
+    controls: [
+      { input: "W A S D or arrow keys", action: "Walk" },
+      { input: "Hold E, or click", action: "Gather and build" },
+      { input: "Drag the mouse", action: "Look around" },
+      { input: "Space", action: "Jump" },
+      { input: "Touch: left side", action: "Walk" },
+      { input: "Touch: right side", action: "Look around" },
+      { input: "M", action: "Sound on or off" },
+    ],
+    tips: [
+      "Follow the yellow arrow. It points to what you need next, even across a bridge.",
+      "Build the workshop as soon as you can. Better tools make gathering twice as fast.",
+      "Trees, rocks and crystals grow back after a while, so you can never run out.",
+    ],
+    builtWith: ["Three.js", "WebGL", "Web Audio"],
+    isNew: true,
+  },
+  {
     slug: "bank-shot",
     name: "Bank Shot",
     genre: "Aiming",
