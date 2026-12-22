@@ -5,7 +5,7 @@
     <radialGradient id="wash" cx=".62" cy=".4" r=".6"><stop stop-color="#3be3b4" stop-opacity=".16"/><stop offset="1" stop-color="#3be3b4" stop-opacity="0"/></radialGradient>
     <linearGradient id="trail" gradientUnits="userSpaceOnUse" x1="418" y1="500" x2="690" y2="359"><stop stop-color="#ff8a4c" stop-opacity="0"/><stop offset="1" stop-color="#ff8a4c"/></linearGradient>
   </defs>
-  <rect width="1280" height="800" fill="#08110e"/>
+  <rect width="1280" height="800" fill="#0b5746"/>
   <rect width="1280" height="800" fill="url(#dots)"/>
   <rect width="1280" height="800" fill="url(#wash)"/>
   <path d="M370 610 860 270 1130 560" fill="none" stroke="#3be3b4" stroke-opacity=".2" stroke-width="2"/>

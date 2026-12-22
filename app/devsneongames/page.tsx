@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
-import GameCard from "@/components/GameCard";
+import { Suspense } from "react";
+import GameBrowser, { GameWall } from "@/components/GameBrowser";
 import { games } from "@/lib/games";
 import { GAMES_PATH, SITE_URL } from "@/lib/site";
 
@@ -31,45 +31,15 @@ const listJsonLd = {
 };
 
 export default function GamesPage() {
-  const [featured, ...rest] = games;
-
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(listJsonLd) }} />
 
-      <h1 className="font-display text-2xl sm:text-3xl font-semibold mb-5">Free online games</h1>
+      <Suspense fallback={<GameWall />}>
+        <GameBrowser />
+      </Suspense>
 
-      <Link
-        href={`${GAMES_PATH}/${featured.slug}`}
-        className="group relative flex min-h-[340px] sm:min-h-[420px] items-end overflow-hidden rounded-xl ring-1 ring-white/10 hover:ring-2 hover:ring-neon focus-visible:outline-neon"
-      >
-        <Image
-          src={featured.cover}
-          alt={`${featured.name}, a free online ${featured.genre.toLowerCase()} game`}
-          fill
-          priority
-          unoptimized={featured.cover.endsWith(".svg")}
-          className="object-cover"
-          sizes="(max-width: 1440px) 100vw, 1440px"
-        />
-        <span className="absolute inset-0 bg-gradient-to-t from-night via-night/60 to-transparent" />
-        <span className="relative block p-6 sm:p-8">
-          <span className="block font-display text-3xl sm:text-4xl font-semibold">{featured.name}</span>
-          <span className="mt-2 mb-5 block max-w-[48ch] text-paper/80 leading-relaxed">{featured.tagline}</span>
-          <span className="inline-block bg-neon text-night px-7 py-3 rounded-md font-semibold transition-colors group-hover:bg-paper">
-            Play now
-          </span>
-        </span>
-      </Link>
-
-      <h2 className="font-display text-xl font-semibold mt-12 mb-5">More games</h2>
-      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-        {rest.map((g) => (
-          <GameCard key={g.slug} game={g} />
-        ))}
-      </div>
-
-      <section className="mt-16 max-w-[68ch] text-paper/75 leading-relaxed">
+      <section className="mt-12 max-w-[68ch] text-paper/75 leading-relaxed">
         <h2 className="font-display text-xl font-semibold text-paper mb-3">Games made by Dev Neon</h2>
         <p>
           Every game here is original, designed and built by our studio. They run in your browser on a

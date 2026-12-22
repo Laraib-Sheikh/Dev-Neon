@@ -70,7 +70,7 @@ export default function GamePage({ params }: { params: { slug: string } }) {
 
       <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_260px]">
         <div className="min-w-0">
-          <GamePlayer name={g.name} genre={g.genre} src={g.src} cover={g.cover} />
+          <GamePlayer slug={g.slug} name={g.name} genre={g.genre} src={g.src} cover={g.cover} />
 
           <div className="mt-8 grid gap-10 rounded-xl bg-[#10201a] p-6 sm:p-8 md:grid-cols-2">
             <section className="md:col-span-2 max-w-[68ch]">

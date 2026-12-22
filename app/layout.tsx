@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { Space_Grotesk, IBM_Plex_Sans, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
+// PORTFOLIO HIDDEN: uncomment these two imports, and <Navbar /> and <Footer /> below.
+// import Navbar from "@/components/Navbar";
+// import Footer from "@/components/Footer";
 import { SITE_URL, organizationJsonLd } from "@/lib/site";
 
 const display = Space_Grotesk({
@@ -43,9 +44,9 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
         />
-        <Navbar />
+        {/* <Navbar /> */}
         <main>{children}</main>
-        <Footer />
+        {/* <Footer /> */}
       </body>
     </html>
   );

@@ -3,15 +3,16 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import type { Game } from "@/lib/games";
+import { rememberGame } from "@/lib/recentGames";
 
-type Props = Pick<Game, "name" | "genre" | "src" | "cover">;
+type Props = Pick<Game, "slug" | "name" | "genre" | "src" | "cover">;
 
 const barButton =
   "text-sm font-medium px-3.5 py-2.5 rounded-md bg-white/10 text-paper hover:bg-neon hover:text-night transition-colors focus-visible:outline-neon";
 
 // The game only downloads once the visitor presses Play, so the page stays fast
 // even for large games.
-export default function GamePlayer({ name, genre, src, cover }: Props) {
+export default function GamePlayer({ slug, name, genre, src, cover }: Props) {
   const [playing, setPlaying] = useState(false);
   const [canFullscreen, setCanFullscreen] = useState(false);
   const frame = useRef<HTMLIFrameElement>(null);
@@ -45,7 +46,10 @@ export default function GamePlayer({ name, genre, src, cover }: Props) {
         ) : (
           <button
             type="button"
-            onClick={() => setPlaying(true)}
+            onClick={() => {
+              rememberGame(slug);
+              setPlaying(true);
+            }}
             aria-label={`Play ${name}`}
             className="group absolute inset-0 h-full w-full overflow-hidden focus-visible:outline-neon"
           >

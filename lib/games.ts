@@ -118,3 +118,12 @@ export const games: Game[] = [
     isNew: true,
   },
 ];
+
+export function randomGame(exceptPath = ""): Game {
+  const others = games.filter((g) => !exceptPath.endsWith(`/${g.slug}`));
+  const pool = others.length ? others : games;
+  return pool[Math.floor(Math.random() * pool.length)];
+}
+
+// Categories in the side menu, taken from the games above.
+export const genres = Array.from(new Set(games.map((g) => g.genre)));
