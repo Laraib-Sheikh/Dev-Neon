@@ -1,40 +1,30 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Game } from "@/lib/games";
+import { GAMES_PATH } from "@/lib/site";
 
-export default function GameCard({ game }: { game: Game }) {
+// Cover-first tile used on the dark games pages.
+export default function GameCard({ game, sizes }: { game: Game; sizes?: string }) {
   return (
-    <Link
-      href={`/games/${game.slug}`}
-      className="group card-interactive flex h-full flex-col border hairline rounded-xl overflow-hidden bg-white/80 backdrop-blur-sm hover:border-green"
-    >
-      <div className="relative aspect-[16/10] bg-night overflow-hidden border-b hairline">
+    <Link href={`${GAMES_PATH}/${game.slug}`} className="group block rounded-xl focus-visible:outline-neon">
+      <div className="relative aspect-[16/10] overflow-hidden rounded-xl bg-[#10201a] ring-1 ring-white/10 transition-shadow duration-300 group-hover:ring-2 group-hover:ring-neon">
         <Image
           src={game.cover}
-          alt=""
+          alt={`${game.name}, a free online ${game.genre.toLowerCase()} game`}
           fill
           unoptimized={game.cover.endsWith(".svg")}
-          className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-          sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+          className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+          sizes={sizes ?? "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"}
         />
-        <span className="absolute left-3 top-3 font-mono text-[0.7rem] text-paper bg-night/80 backdrop-blur px-2 py-1 rounded">
-          {game.genre}
-        </span>
         {game.isNew && (
-          <span className="absolute right-3 top-3 font-mono text-[0.7rem] text-night bg-neon px-2 py-1 rounded">
-            new
+          <span className="absolute left-2.5 top-2.5 text-xs font-medium text-night bg-neon px-2 py-0.5 rounded">
+            New
           </span>
         )}
       </div>
-
-      <div className="flex flex-1 flex-col p-6">
-        <h2 className="font-display text-xl font-semibold mb-2 group-hover:text-green transition-colors">
-          {game.name}
-        </h2>
-        <p className="text-[0.925rem] text-soft leading-relaxed mb-5 flex-1">{game.tagline}</p>
-        <span className="text-sm text-green font-medium transition-transform duration-300 group-hover:translate-x-1">
-          Play now →
-        </span>
+      <div className="mt-2.5 flex items-baseline justify-between gap-3">
+        <span className="font-display font-semibold text-paper group-hover:text-neon transition-colors">{game.name}</span>
+        <span className="text-sm text-paper/60">{game.genre}</span>
       </div>
     </Link>
   );

@@ -27,3 +27,7 @@ export const organizationJsonLd = {
   },
   sameAs: socials.map((s) => s.href),
 };
+
+// Address of the games section. If you change it, also rename app/devsneongames
+// and update the redirects in next.config.mjs.
+export const GAMES_PATH = "/devsneongames";

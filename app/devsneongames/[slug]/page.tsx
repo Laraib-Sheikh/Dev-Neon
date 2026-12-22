@@ -1,0 +1,118 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import GameCard from "@/components/GameCard";
+import GamePlayer from "@/components/GamePlayer";
+import { games } from "@/lib/games";
+import { GAMES_PATH, SITE_URL } from "@/lib/site";
+
+export function generateStaticParams() {
+  return games.map((g) => ({ slug: g.slug }));
+}
+
+export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
+  const g = games.find((x) => x.slug === params.slug);
+  if (!g) return {};
+  const title = `${g.name}: Play Free Online ${g.genre} Game | Dev Neon`;
+  const description = `${g.tagline} Play ${g.name} free in your browser, with no download.`;
+  const url = `${GAMES_PATH}/${g.slug}`;
+  return {
+    title,
+    description,
+    alternates: { canonical: url },
+    openGraph: { title, description, url, type: "website", siteName: "Dev Neon", images: [g.shareImage] },
+    twitter: { card: "summary_large_image" },
+  };
+}
+
+export default function GamePage({ params }: { params: { slug: string } }) {
+  const g = games.find((x) => x.slug === params.slug);
+  if (!g) notFound();
+
+  // Start after the current game, so every game gets linked from the others.
+  const at = games.indexOf(g);
+  const next = [...games.slice(at + 1), ...games.slice(0, at)].slice(0, 6);
+  const url = `${SITE_URL}${GAMES_PATH}/${g.slug}`;
+
+  const jsonLd = [
+    {
+      "@context": "https://schema.org",
+      "@type": "VideoGame",
+      name: g.name,
+      description: g.description,
+      url,
+      image: `${SITE_URL}${g.shareImage}`,
+      genre: g.genre,
+      gamePlatform: "Web browser",
+      playMode: "SinglePlayer",
+      isAccessibleForFree: true,
+      author: { "@id": `${SITE_URL}/#organization` },
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Games", item: `${SITE_URL}${GAMES_PATH}` },
+        { "@type": "ListItem", position: 2, name: g.name, item: url },
+      ],
+    },
+  ];
+
+  return (
+    <article>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+
+      <nav aria-label="Breadcrumb" className="mb-4 text-sm text-paper/60">
+        <Link href={GAMES_PATH} className="hover:text-neon">Games</Link>
+        <span aria-hidden="true" className="mx-2">/</span>
+        <span className="text-paper">{g.name}</span>
+      </nav>
+
+      <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_260px]">
+        <div className="min-w-0">
+          <GamePlayer name={g.name} genre={g.genre} src={g.src} cover={g.cover} />
+
+          <div className="mt-8 grid gap-10 rounded-xl bg-[#10201a] p-6 sm:p-8 md:grid-cols-2">
+            <section className="md:col-span-2 max-w-[68ch]">
+              <h2 className="font-display text-xl font-semibold mb-3">About {g.name}</h2>
+              <p className="text-paper/75 leading-relaxed">{g.description}</p>
+              <p className="mt-3 text-paper/75 leading-relaxed">
+                {g.name} is free and runs in your browser on a phone, tablet or computer. There is nothing to
+                download.
+              </p>
+            </section>
+            <section>
+              <h2 className="font-display text-lg font-semibold mb-3">Controls</h2>
+              <dl className="text-[0.95rem]">
+                {g.controls.map((c) => (
+                  <div key={c.input} className="flex justify-between gap-4 border-b border-white/10 py-2.5">
+                    <dt className="font-medium">{c.input}</dt>
+                    <dd className="text-paper/70 text-right">{c.action}</dd>
+                  </div>
+                ))}
+              </dl>
+            </section>
+            <section>
+              <h2 className="font-display text-lg font-semibold mb-3">Tips</h2>
+              <ul className="space-y-3 text-[0.95rem] text-paper/75 leading-relaxed list-disc pl-5 marker:text-neon">
+                {g.tips.map((t) => (
+                  <li key={t}>{t}</li>
+                ))}
+              </ul>
+            </section>
+            <p className="md:col-span-2 text-sm text-paper/60">Built with {g.builtWith.join(", ")}</p>
+          </div>
+        </div>
+
+        <aside aria-label="Play next">
+          <h2 className="font-display text-lg font-semibold mb-4">Play next</h2>
+          <div className="grid grid-cols-2 lg:grid-cols-1 gap-5">
+            {next.map((x) => (
+              <GameCard key={x.slug} game={x} sizes="(max-width: 1024px) 50vw, 260px" />
+            ))}
+          </div>
+        </aside>
+      </div>
+    </article>
+  );
+}

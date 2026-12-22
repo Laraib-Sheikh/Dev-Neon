@@ -4,12 +4,13 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import Logo from "@/components/Logo";
+import { GAMES_PATH } from "@/lib/site";
 
 const links = [
   { href: "/services", label: "Services" },
   { href: "/work", label: "Work" },
   { href: "/templates", label: "Templates" },
-  { href: "/games", label: "Games" },
+  { href: GAMES_PATH, label: "Games" },
   { href: "/blog", label: "Blog" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
@@ -29,13 +30,17 @@ export default function Navbar() {
 
   // Over the dark 3D hero the bar is transparent with light text.
   const overHero = pathname === "/" && !scrolled && !open;
+  // The games section is dark all the way up.
+  const onGames = pathname.startsWith(GAMES_PATH) && !open;
 
   return (
     <header
       className={`sticky top-0 z-40 border-b transition-colors duration-300 ${
         overHero
           ? "border-transparent bg-transparent text-paper"
-          : "hairline bg-paper/85 backdrop-blur-md text-ink"
+          : onGames
+            ? "border-white/10 bg-night/90 backdrop-blur-md text-paper"
+            : "hairline bg-paper/85 backdrop-blur-md text-ink"
       }`}
     >
       <div className="max-w-wrap mx-auto px-6 h-16 flex items-center justify-between">
@@ -61,8 +66,8 @@ export default function Navbar() {
               href={link.href}
               className={`text-[0.9rem] transition-colors relative ${
                 (pathname === link.href || pathname.startsWith(`${link.href}/`))
-                  ? "text-ink font-medium after:absolute after:left-0 after:-bottom-1 after:h-0.5 after:w-full after:bg-green after:rounded-full"
-                  : overHero
+                  ? `${onGames ? "text-paper after:bg-neon" : "text-ink after:bg-green"} font-medium after:absolute after:left-0 after:-bottom-1 after:h-0.5 after:w-full after:rounded-full`
+                  : overHero || onGames
                     ? "text-paper/70 hover:text-paper"
                     : "text-soft hover:text-ink"
               }`}
