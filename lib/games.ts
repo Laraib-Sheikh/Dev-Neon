@@ -25,6 +25,79 @@ export type Game = {
 
 export const games: Game[] = [
   {
+    slug: "duck-parade",
+    name: "Duck Parade",
+    genre: "Crossing",
+    tagline: "Lead a line of lost ducklings across busy 3D roads to the pond.",
+    description:
+      "Hop between cars, buses and trucks and pick up the ducklings waiting on the grass. They follow you in a line, so the whole line has to get across. Bring them to a pond to score. A longer line is worth much more, but it is harder to keep safe. You have three lives.",
+    cover: "/play/duck-parade/cover.jpg",
+    shareImage: "/play/duck-parade/share.png",
+    src: "/play/duck-parade/index.html",
+    controls: [
+      { input: "Arrow keys or W A S D", action: "Hop" },
+      { input: "Space", action: "Hop forward" },
+      { input: "Touch: tap", action: "Hop forward" },
+      { input: "Touch: swipe", action: "Hop any way" },
+      { input: "M", action: "Sound on or off" },
+    ],
+    tips: [
+      "Five ducklings at once are worth 15 points. Five one by one are worth only 5.",
+      "When a car reaches the line, every duckling behind that spot flies off too.",
+      "Bring four or more home together to win back a lost life.",
+    ],
+    builtWith: ["Three.js", "WebGL", "Web Audio"],
+    isNew: true,
+  },
+  {
+    slug: "marble-tilt",
+    name: "Marble Tilt",
+    genre: "Balance",
+    tagline: "Tip a wooden 3D maze and roll the marble to the flag without losing it.",
+    description:
+      "Tilt the board and the marble starts to roll. Steer it through the maze, past the holes and over the stars to the flag before the time runs out. Every board is new and can always be solved, and they get larger with more holes. You have three lives.",
+    cover: "/play/marble-tilt/cover.jpg",
+    shareImage: "/play/marble-tilt/share.png",
+    src: "/play/marble-tilt/index.html",
+    controls: [
+      { input: "Arrow keys or W A S D", action: "Tip the board" },
+      { input: "Touch: drag", action: "Tip the board" },
+      { input: "M", action: "Sound on or off" },
+    ],
+    tips: [
+      "Tip the other way to brake before a bend.",
+      "The holes wait on the outside of the bends, so stay on the inside.",
+      "Time you have left becomes extra points.",
+    ],
+    builtWith: ["Three.js", "WebGL", "Web Audio"],
+    isNew: true,
+  },
+  {
+    slug: "penguin-slide",
+    name: "Penguin Slide",
+    genre: "Sport",
+    tagline: "Curling with penguins: slide them down the ice and stop on the target.",
+    description:
+      "You have four penguins and a target far down the ice. Choose the direction, hold for power and let go at the right moment. Penguins can push each other into the middle or out of it, and snowmen get in the way. Score enough points to reach the next stage. You have three lives.",
+    cover: "/play/penguin-slide/cover.jpg",
+    shareImage: "/play/penguin-slide/share.png",
+    src: "/play/penguin-slide/index.html",
+    controls: [
+      { input: "Move the mouse", action: "Aim" },
+      { input: "Left and right arrows", action: "Aim" },
+      { input: "Hold click or Space, then let go", action: "Choose the power and slide" },
+      { input: "Touch: drag, hold and let go", action: "Aim and slide" },
+      { input: "M", action: "Sound on or off" },
+    ],
+    tips: [
+      "The middle is worth 5 points, white 3 and blue 1.",
+      "Only the places at the end count, so you can still push a penguin into the middle.",
+      "Slide over a fish for an extra point.",
+    ],
+    builtWith: ["Three.js", "WebGL", "Web Audio"],
+    isNew: true,
+  },
+  {
     slug: "canyon-post",
     name: "Canyon Post",
     genre: "Flying",
