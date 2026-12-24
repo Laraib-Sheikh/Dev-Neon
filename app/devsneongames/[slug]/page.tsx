@@ -5,8 +5,9 @@ import GameCard from "@/components/GameCard";
 import GamePlayer from "@/components/GamePlayer";
 import { games } from "@/lib/games";
 import { GAMES_PATH, SITE_URL } from "@/lib/site";
+import { statsReady } from "@/lib/statsStore";
 
-// The button only shows once the private email settings exist. After changing them
+// The feedback form only opens once the private email settings exist. After changing them
 // in Vercel, redeploy the site.
 const feedback = !!process.env.RESEND_API_KEY && !!process.env.FEEDBACK_TO;
 
@@ -74,7 +75,7 @@ export default function GamePage({ params }: { params: { slug: string } }) {
 
       <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_260px]">
         <div className="min-w-0">
-          <GamePlayer slug={g.slug} name={g.name} genre={g.genre} src={g.src} cover={g.cover} feedback={feedback} />
+          <GamePlayer slug={g.slug} name={g.name} genre={g.genre} src={g.src} cover={g.cover} controls={g.controls} feedback={feedback} counts={statsReady} />
 
           <div className="mt-8 grid gap-10 rounded-xl bg-[#10201a] p-6 sm:p-8 md:grid-cols-2">
             <section className="md:col-span-2 max-w-[68ch]">

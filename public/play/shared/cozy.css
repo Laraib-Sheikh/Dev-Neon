@@ -1,0 +1,15 @@
+/* Bright, rounded look for the storybook puzzle games. Loads after kit.css. */
+html, body { font-family: "Trebuchet MS", "Avenir Next", system-ui, sans-serif; }
+#score { font-weight: 700; color: var(--text, #fff); text-shadow: 0 2px 0 var(--edge, #0003); }
+#best { font-size: 14px; font-weight: 700; color: var(--text, #fff); }
+#mute { font-size: 14px; font-weight: 700; color: #fff; background: var(--dark, #243); border: 0; border-radius: 20px; }
+#mute:hover { color: #fff; filter: brightness(1.2); }
+#mute:focus-visible { outline-color: #fff; }
+#message {
+  inset: auto auto max(18px, env(safe-area-inset-bottom)) 50%; transform: translateX(-50%);
+  width: min(92vw, 400px); padding: 16px 20px; border-radius: 20px; background: var(--dark, #243); color: #fff;
+}
+#title { font-size: 23px; font-weight: 700; }
+#title:empty { display: none; }
+#detail { font-size: 15px; color: #fff; }
+#action { font-size: 15px; font-weight: 700; color: var(--key, #ffd45e); }

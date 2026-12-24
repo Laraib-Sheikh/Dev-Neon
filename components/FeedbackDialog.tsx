@@ -1,11 +1,11 @@
 "use client";
 
-import { FormEvent, useRef, useState } from "react";
+import { useRef, useState, type FormEvent, type ReactNode } from "react";
 import { MAX_FEEDBACK } from "@/lib/site";
 
-type Props = { slug: string; name: string; className: string; onClose?: () => void };
+type Props = { slug: string; name: string; className: string; onClose?: () => void; children: ReactNode };
 
-export default function FeedbackDialog({ slug, name, className, onClose }: Props) {
+export default function FeedbackDialog({ slug, name, className, onClose, children }: Props) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [status, setStatus] = useState<"idle" | "sending" | "sent">("idle");
   const [error, setError] = useState("");
@@ -48,8 +48,8 @@ export default function FeedbackDialog({ slug, name, className, onClose }: Props
 
   return (
     <>
-      <button type="button" onClick={open} className={className}>
-        Feedback
+      <button type="button" onClick={open} title="Report or send feedback" aria-label="Report a problem or send feedback" className={className}>
+        {children}
       </button>
       <dialog
         ref={dialog}

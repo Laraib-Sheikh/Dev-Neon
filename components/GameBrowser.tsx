@@ -4,7 +4,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import GameCard from "@/components/GameCard";
 import { games, genres, randomGame, type Game } from "@/lib/games";
-import { recentGames } from "@/lib/recentGames";
+import { recentGames, savedGames } from "@/lib/deviceList";
 import { GAMES_PATH } from "@/lib/site";
 
 const grid = "grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4";
@@ -40,10 +40,14 @@ export function GameWall() {
 export default function GameBrowser() {
   const wanted = useSearchParams().get("genre");
   const genre = genres.find((g) => g.toLowerCase() === wanted);
-  const [recent, setRecent] = useState<Game[]>([]);
+  const [mine, setMine] = useState<{ title: string; list: Game[] }[]>([]);
 
   useEffect(() => {
-    setRecent(recentGames().flatMap((slug) => games.find((g) => g.slug === slug) ?? []));
+    const find = (slugs: string[]) => slugs.flatMap((slug) => games.find((g) => g.slug === slug) ?? []);
+    setMine([
+      { title: "Saved games", list: find(savedGames()) },
+      { title: "Continue playing", list: find(recentGames()).slice(0, 4) },
+    ]);
   }, []);
 
   if (genre)
@@ -67,16 +71,16 @@ export default function GameBrowser() {
   return (
     <>
       <GameWall />
-      {recent.length > 0 && (
-        <section className="mt-10">
-          <h2 className="mb-3 font-display text-xl font-semibold">Continue playing</h2>
+      {mine.filter((row) => row.list.length > 0).map((row) => (
+        <section key={row.title} className="mt-10">
+          <h2 className="mb-3 font-display text-xl font-semibold">{row.title}</h2>
           <div className={grid}>
-            {recent.slice(0, 4).map((g) => (
+            {row.list.map((g) => (
               <GameCard key={g.slug} game={g} />
             ))}
           </div>
         </section>
-      )}
+      ))}
     </>
   );
 }

@@ -15,7 +15,7 @@ export default function PrivacyPage() {
     <GamesLayout>
       <article className="max-w-[68ch] leading-relaxed text-paper/80">
         <h1 className="font-display text-3xl font-semibold text-paper">Privacy policy</h1>
-        <p className="mt-2 text-sm text-paper/60">Last updated 22 December 2026</p>
+        <p className="mt-2 text-sm text-paper/60">Last updated 24 December 2026</p>
 
         <p className="mt-6">
           Dev Neon runs this website and its games. You can play without an account, and we never ask for your
@@ -24,8 +24,8 @@ export default function PrivacyPage() {
 
         <h2 className={heading}>What stays on your device</h2>
         <p>
-          The games save your best scores, current level, sound setting and recently played games in your
-          browser&apos;s local storage. This information is not sent to us. You can remove it at any time by
+          The games save your best scores, current level, sound setting, saved games, likes and recently played games in your
+          browser&apos;s local storage. Only likes and play counts are sent to us, as described below. You can remove it at any time by
           clearing the site data in your browser.
         </p>
 
@@ -58,6 +58,14 @@ export default function PrivacyPage() {
           We use Vercel Web Analytics to count visits. It records the page viewed, the site you came from, and
           your approximate location, device type and browser. It does not use cookies, and we only see combined
           totals, not who you are.
+        </p>
+
+        <h2 className={heading}>Likes and play counts</h2>
+        <p>
+          We count how often each game is played. If you like or dislike a game, we store your vote with a random
+          number made by your browser, so that it counts only once. The number does not contain your name or
+          tell us who you are. The counts are stored in a database run by Upstash. Your IP address is used for a
+          short time to stop spam and is not stored with your vote.
         </p>
 
         <h2 className={heading}>Feedback</h2>

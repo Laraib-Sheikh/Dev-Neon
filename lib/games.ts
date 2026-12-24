@@ -25,6 +25,78 @@ export type Game = {
 
 export const games: Game[] = [
   {
+    slug: "hedgehog-hearts",
+    name: "Hedgehog Hearts",
+    genre: "Puzzle",
+    tagline: "Pull the pins in the right order and bring two hedgehogs together.",
+    description:
+      "Two hedgehogs are stuck in different parts of the burrow. Pull out the golden pins to let things fall and roll, and open a safe way between them. Water cools hot embers into stones, but embers and falling boulders end the try. There are 30 puzzles, and each one can be solved.",
+    cover: "/play/hedgehog-hearts/cover.jpg",
+    shareImage: "/play/hedgehog-hearts/share.png",
+    src: "/play/hedgehog-hearts/index.html",
+    controls: [
+      { input: "Mouse or touch", action: "Tap a pin to pull it out" },
+      { input: "Arrow keys", action: "Choose a pin" },
+      { input: "Space", action: "Pull the chosen pin" },
+      { input: "M", action: "Sound on or off" },
+    ],
+    tips: [
+      "You do not have to pull every pin. Some are only there to trick you.",
+      "Let water reach the embers before a hedgehog does.",
+      "Wait until everything has stopped moving before you pull the next pin.",
+    ],
+    builtWith: ["JavaScript", "Canvas", "Web Audio"],
+    isNew: true,
+  },
+  {
+    slug: "thirsty-sprout",
+    name: "Thirsty Sprout",
+    genre: "Puzzle",
+    tagline: "Draw one line to lead the water into the pot and make the flower bloom.",
+    description:
+      "The tap is about to run and the sprout needs a drink. Draw one line to catch the water and lead it into the pot, around wooden beams and away from hot stones that turn it to steam. You only have a little ink, so every bit of the line counts. There are 20 levels, and each one can be solved.",
+    cover: "/play/thirsty-sprout/cover.jpg",
+    shareImage: "/play/thirsty-sprout/share.png",
+    src: "/play/thirsty-sprout/index.html",
+    controls: [
+      { input: "Mouse", action: "Hold and draw a line" },
+      { input: "Touch", action: "Draw a line with your finger" },
+      { input: "Round arrow button", action: "Start the level again" },
+      { input: "M", action: "Sound on or off" },
+    ],
+    tips: [
+      "The water starts as soon as you let go, so draw the whole line in one go.",
+      "A short, steep line often works better than a long, flat one.",
+      "The purple bar shows how much ink you have left.",
+    ],
+    builtWith: ["JavaScript", "Canvas", "Web Audio"],
+    isNew: true,
+  },
+  {
+    slug: "perch-pals",
+    name: "Perch Pals",
+    genre: "Puzzle",
+    tagline: "Sort the birds by colour and send every flock flying home.",
+    description:
+      "The birds landed on the wrong branches. Move them until four matching birds sit together, then watch them fly home. A bird can only land on an empty branch or next to a bird of its own kind. New levels keep coming, with more kinds of birds, and every one is checked so it can be solved.",
+    cover: "/play/perch-pals/cover.jpg",
+    shareImage: "/play/perch-pals/share.png",
+    src: "/play/perch-pals/index.html",
+    controls: [
+      { input: "Mouse or touch", action: "Tap a branch, then tap where to fly" },
+      { input: "Arrow keys", action: "Choose a branch" },
+      { input: "Space", action: "Pick up or land" },
+      { input: "M", action: "Sound on or off" },
+    ],
+    tips: [
+      "Try to empty one branch early. It gives you room to sort.",
+      "Matching birds that sit together at the tip fly together.",
+      "Undo is free, so try things out.",
+    ],
+    builtWith: ["JavaScript", "Canvas", "Web Audio"],
+    isNew: true,
+  },
+  {
     slug: "duck-parade",
     name: "Duck Parade",
     genre: "Crossing",
