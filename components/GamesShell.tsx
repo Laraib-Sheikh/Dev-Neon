@@ -27,6 +27,9 @@ const icons: Record<string, ReactNode> = {
   Crossing: <path d="M4 5v14M20 5v14M8 7h8M8 12h8M8 17h8" />,
   Balance: <><path d="M4 16 20 9M12 13l-3.5 7h7Z" /><circle cx="9" cy="9.5" r="2.5" /></>,
   Sport: <><path d="M7 4h10v5a5 5 0 0 1-10 0ZM12 14v4M8.5 20h7" /><path d="M7 6H4a3 3 0 0 0 3.500 4M17 6h3a3 3 0 0 1-3.500 4" /></>,
+  Cooking: <><path d="M7 13a4 4 0 1 1 1.5-7.7 4 4 0 0 1 7 0A4 4 0 1 1 17 13v6H7Z" /><path d="M7 16h10" /></>,
+  Strategy: <path d="M6 20h12M8 20l1-9h6l1 9M7 11V5h2.500v2h1.300V5h2.400v2h1.300V5H17v6Z" />,
+  Board: <><rect x="4" y="4" width="16" height="16" rx="2" /><path d="M4 12h16M12 4v16" /><circle cx="8" cy="8" r="1.2" /><circle cx="16" cy="16" r="1.2" /></>,
 };
 const fallbackIcon = <circle cx="12" cy="12" r="7" />;
 
