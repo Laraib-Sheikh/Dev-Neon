@@ -5,7 +5,7 @@ import "./globals.css";
 // PORTFOLIO HIDDEN: uncomment these two imports, and <Navbar /> and <Footer /> below.
 // import Navbar from "@/components/Navbar";
 // import Footer from "@/components/Footer";
-import { ADSENSE_CLIENT, SITE_URL, organizationJsonLd } from "@/lib/site";
+import { ADSENSE_CLIENT, SITE_DESCRIPTION, SITE_URL, organizationJsonLd, websiteJsonLd } from "@/lib/site";
 
 const display = Space_Grotesk({
   subsets: ["latin"],
@@ -29,9 +29,8 @@ export const metadata: Metadata = {
   // Set NEXT_PUBLIC_SITE_URL on your host once the real domain is live.
   metadataBase: new URL(SITE_URL),
   other: { "google-adsense-account": ADSENSE_CLIENT }, // proves to AdSense that you own the site
-  title: "Dev Neon — Software. Designed for Growth.",
-  description:
-    "Dev Neon builds SaaS platforms, web apps, mobile applications, and AI-powered solutions for startups and growing businesses.",
+  title: "Dev Neon | Free Online Games",
+  description: SITE_DESCRIPTION,
 };
 
 export default function RootLayout({
@@ -52,7 +51,7 @@ export default function RootLayout({
       <body className="font-body bg-paper text-ink antialiased">
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify([organizationJsonLd, websiteJsonLd]) }}
         />
         {/* <Navbar /> */}
         <main>{children}</main>

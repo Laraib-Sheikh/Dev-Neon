@@ -1,6 +1,10 @@
 // Single source of truth for brand identity used in links and structured data.
 export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://devsneon.com";
 
+// How Dev Neon describes itself to search engines.
+export const SITE_DESCRIPTION =
+  "Dev Neon is a gaming startup making free online games you play in your browser. No download and no sign-up, on phone, tablet or computer.";
+
 export const socials = [
   { name: "LinkedIn", href: "https://www.linkedin.com/in/dev-neon-a03703426" },
   { name: "Instagram", href: "https://www.instagram.com/devneon.ai" },
@@ -16,16 +20,26 @@ export const organizationJsonLd = {
   "@id": `${SITE_URL}/#organization`,
   name: "Dev Neon",
   url: SITE_URL,
-  logo: `${SITE_URL}/logo.png`,
+  logo: `${SITE_URL}/logo-512.png`,
   email: "hello@devneon.com",
-  description:
-    "Dev Neon builds SaaS platforms, web apps, mobile applications, and AI-powered solutions for startups and growing businesses.",
+  description: SITE_DESCRIPTION,
   address: {
     "@type": "PostalAddress",
     addressLocality: "Lahore",
     addressCountry: "PK",
   },
   sameAs: socials.map((s) => s.href),
+};
+
+// Tells Google to show "Dev Neon" as the site name in search results.
+export const websiteJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": `${SITE_URL}/#website`,
+  name: "Dev Neon",
+  alternateName: ["Dev Neon Games", "devsneon.com"],
+  url: SITE_URL,
+  publisher: { "@id": `${SITE_URL}/#organization` },
 };
 
 // Google AdSense account. Also set in public/ads.txt and public/play/shared/ads.js.

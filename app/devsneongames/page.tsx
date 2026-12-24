@@ -7,7 +7,7 @@ import { GAMES_PATH, SITE_URL } from "@/lib/site";
 
 const title = "Free Online Games: Play in Your Browser | Dev Neon";
 const description =
-  "Play free online games by Dev Neon: 3D, adventure, flying, racing, puzzle, word, number, music and arcade games. No download and no sign-up, on phone, tablet or computer.";
+  "Dev Neon is a gaming startup. Play our free online games in your browser: 3D, puzzle, racing, word, cooking and arcade. No download, no sign-up.";
 
 export const metadata: Metadata = {
   title,
@@ -42,7 +42,7 @@ export default function GamesPage() {
       <section className="mt-12 max-w-[68ch] text-paper/75 leading-relaxed">
         <h2 className="font-display text-xl font-semibold text-paper mb-3">Games made by Dev Neon</h2>
         <p>
-          Every game here is original, designed and built by our studio. They run in your browser on a
+          Dev Neon is a gaming startup. Every game here is original, designed and built by our studio. They run in your browser on a
           phone, tablet or computer. You don&apos;t need to download anything or create an account, and
           your best scores are saved on your own device.
         </p>

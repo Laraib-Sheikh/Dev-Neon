@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 
 export const runtime = "edge";
 
-export const alt = "Dev Neon — Software. Designed for Growth.";
+export const alt = "Dev Neon | Free Online Games";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -37,10 +37,10 @@ export default function OpengraphImage() {
 
         <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
           <div style={{ fontSize: 72, fontWeight: 700, lineHeight: 1.05, letterSpacing: -2, maxWidth: 900 }}>
-            Digital products that move businesses forward.
+            Free games you play in your browser.
           </div>
           <div style={{ fontSize: 28, color: "#3BE3B4" }}>
-            SaaS · Web · Mobile · AI — Software. Designed for Growth.
+            No download. No sign-up. Phone, tablet or computer.
           </div>
         </div>
       </div>

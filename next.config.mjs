@@ -1,4 +1,4 @@
-const hiddenPages = ["services", "work", "templates", "blog", "about", "contact"];
+const hiddenPages = ["services", "work", "templates", "blog", "contact"];
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {

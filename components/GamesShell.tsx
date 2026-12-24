@@ -82,7 +82,12 @@ function MenuItems({ active, compact, onNavigate }: MenuProps & { active: string
         </Link>
       ))}
       {!compact && (
-        <Link href="/privacy" onClick={onNavigate} className="mt-4 px-3 py-2 text-sm text-paper/60 hover:text-paper focus-visible:outline-neon">
+        <Link href="/about" onClick={onNavigate} className="mt-4 px-3 py-2 text-sm text-paper/60 hover:text-paper focus-visible:outline-neon">
+          About
+        </Link>
+      )}
+      {!compact && (
+        <Link href="/privacy" onClick={onNavigate} className="px-3 py-2 text-sm text-paper/60 hover:text-paper focus-visible:outline-neon">
           Privacy
         </Link>
       )}
