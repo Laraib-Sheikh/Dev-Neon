@@ -1,0 +1,54 @@
+:root { --ink: #101a1f; --glass: #101a1fd9; --line: #ffffff1f; --key: #f0b75a; --soft: #b9c6c8; }
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+html, body { height: 100%; overflow: hidden; background: var(--ink); }
+body { font: 500 14px/1.4 "Segoe UI", "Avenir Next", system-ui, sans-serif; color: #f6f4ee; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; touch-action: none; }
+canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+#shade { position: fixed; inset: 0; pointer-events: none; background: radial-gradient(ellipse at center, transparent 58%, #04090c66); }
+button { font: inherit; color: inherit; border: 0; cursor: pointer; }
+button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+#hud { pointer-events: none; } #hud button, #panel, #shop { pointer-events: auto; }
+
+#bar { position: fixed; top: max(10px, env(safe-area-inset-top)); left: 12px; display: flex; flex-wrap: wrap; padding: 0 4px; list-style: none; background: var(--glass); border-radius: 10px; }
+#bar li { display: flex; align-items: center; gap: 6px; padding: 7px 11px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+#bar svg { width: 15px; height: 15px; fill: var(--key); flex: none; }
+#bar b { font-weight: 650; font-size: 15px; } #bar small { font-size: 12px; color: var(--soft); } #bar .bad { color: #ff9c84; }
+#tools { position: fixed; top: max(10px, env(safe-area-inset-top)); right: 12px; display: flex; gap: 6px; }
+#tools button { min-height: 36px; padding: 0 14px; border-radius: 10px; background: var(--glass); font-weight: 600; }
+#tools button:hover, #tools button.on { background: #f6f4ee; color: var(--ink); }
+#goal { position: fixed; left: 12px; top: 58px; max-width: 270px; padding: 9px 13px 10px; background: var(--glass); border-radius: 10px; }
+#goalText { font-weight: 650; font-size: 15px; } #goalHint { font-size: 13px; color: var(--soft); }
+#matter { position: fixed; left: 12px; top: 134px; width: 270px; padding: 11px 13px 13px; background: #f3ecdc; color: #2b2519; border-radius: 10px; display: grid; gap: 7px; }
+#matter button { min-height: 36px; padding: 5px 10px; border-radius: 7px; background: #2b2519; color: #f3ecdc; text-align: left; font-size: 13px; } #matter button:disabled { opacity: 0.45; }
+#toast { position: fixed; left: 50%; top: 19%; transform: translateX(-50%); max-width: 86vw; padding: 9px 17px; border-radius: 10px; background: var(--glass); font-weight: 600; font-size: 15px; text-align: center; opacity: 0; transition: opacity 0.25s; }
+#toast.on { opacity: 1; }
+
+#shop { position: fixed; left: 50%; bottom: max(12px, env(safe-area-inset-bottom)); transform: translateX(-50%); display: flex; gap: 5px; max-width: calc(100vw - 20px); padding: 6px; overflow-x: auto; scrollbar-width: none; background: var(--glass); border-radius: 13px; touch-action: pan-x; }
+#shop button { flex: none; width: 98px; min-height: 52px; padding: 7px 6px 8px; border-radius: 8px; background: transparent; text-align: center; }
+#shop b { display: block; white-space: nowrap; font-weight: 650; font-size: 14px; } #shop small { font-size: 12px; color: var(--soft); white-space: nowrap; }
+#shop button:hover { background: #ffffff17; } #shop button.poor small { color: #ff9c84; } #shop button.locked { opacity: 0.5; }
+#shop button.on { background: var(--key); color: var(--ink); } #shop button.on small { color: #3a2c10; }
+
+#panel { position: fixed; right: 12px; top: 56px; width: 330px; max-width: calc(100vw - 24px); max-height: calc(100% - 150px); overflow-y: auto; padding: 16px; background: #101a1ff0; border-radius: 13px; touch-action: pan-y; scrollbar-width: thin; scrollbar-color: #ffffff40 transparent; }
+#panel h2 { font-size: 20px; font-weight: 650; line-height: 1.2; padding-right: 34px; } #panel h3 { font-size: 15px; font-weight: 650; margin-top: 16px; }
+#panel p { color: var(--soft); margin-top: 5px; font-size: 13.5px; }
+#panel dl { margin-top: 10px; display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; font-variant-numeric: tabular-nums; } #panel dt { color: var(--soft); } #panel dd { margin: 0; font-weight: 600; }
+#panel button { min-height: 40px; padding: 7px 13px; margin: 10px 6px 0 0; border-radius: 8px; background: #ffffff1c; font-weight: 600; } #panel button:hover { background: #ffffff30; }
+#panel button.main, #panel button.on { background: var(--key); color: var(--ink); } #panel button:disabled { background: #ffffff10; color: #ffffff70; cursor: default; }
+#panel .shut { position: absolute; right: 9px; top: 9px; margin: 0; width: 36px; min-height: 36px; padding: 0; font-size: 20px; line-height: 1; background: none; }
+#panel ul { padding: 0; list-style: none; margin-top: 10px; } #panel li { padding: 7px 0; border-top: 1px solid var(--line); }
+#panel .city { border-top: 1px solid var(--line); margin-top: 14px; } #panel .city h3 { margin-top: 12px; display: flex; justify-content: space-between; } #panel .city h3 span { font-weight: 500; color: var(--soft); font-size: 13px; }
+#panel meter { width: 100%; height: 8px; margin-top: 7px; } .why { min-height: 1.4em; }
+
+#menu { position: fixed; inset: auto 0 0 0; padding: 120px 28px max(30px, env(safe-area-inset-bottom)) clamp(28px, 6vw, 84px); background: linear-gradient(transparent, #070e12e0 55%); pointer-events: none; }
+#menu h1 { font-size: clamp(44px, 9vw, 92px); line-height: 0.95; font-weight: 650; letter-spacing: -0.035em; }
+#menu p { max-width: 52ch; margin-top: 12px; font-size: 16px; color: #dfe6e5; } #menu #note { font-size: 13px; color: var(--soft); }
+#menu button { pointer-events: auto; margin-top: 18px; min-height: 50px; padding: 0 30px; border-radius: 10px; font-size: 17px; font-weight: 650; background: var(--key); color: var(--ink); } #menu button:hover { background: #ffd48e; } #menu button:disabled { background: #44565c; color: #e4eaea; cursor: default; }
+
+@media (max-width: 760px) {
+  #bar { left: 8px; right: 8px; padding: 0 2px; flex-wrap: nowrap; justify-content: space-between; } #bar li { padding: 7px 4px; gap: 3px; } #bar svg { width: 13px; height: 13px; } #bar small { display: none; } #bar b { font-size: 12.5px; }
+  #tools { top: 50px; } #tools button { padding: 0 11px; font-size: 13px; } #goal { top: 50px; max-width: calc(100vw - 214px); padding: 7px 10px; } #goalText { font-size: 13.5px; } #goalHint { font-size: 12px; }
+  #matter { top: auto; bottom: 98px; } #panel { top: auto; bottom: 98px; right: 10px; left: 10px; width: auto; max-width: none; max-height: 54%; } #shop button { width: 84px; } #shop b { font-size: 13px; }
+}
+@media (max-height: 460px) { #goalHint { display: none; } #matter { top: 104px; } #panel { max-height: calc(100% - 66px); } #menu h1 { font-size: 40px; } #menu p { font-size: 14px; } }
+@media (prefers-reduced-motion: reduce) { #toast { transition: none; } }

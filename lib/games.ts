@@ -4,7 +4,7 @@
 //   1. Put its files in public/play/<slug>/ with an index.html as the entry point.
 //   2. Add a cover image (16:10) and a 1200x630 share.png to the same folder.
 //   3. Add an entry below.
-// 3D games can build on public/play/shared/kit3d.js.
+// 3D games can build on public/play/shared/kit3d.js. Afterworld uses the full three.js in shared/three-hd.
 //
 // Only add games you made or have a licence to host.
 
@@ -24,6 +24,32 @@ export type Game = {
 };
 
 export const games: Game[] = [
+  {
+    slug: "afterworld",
+    name: "Afterworld",
+    genre: "Strategy",
+    tagline: "Build a realistic 3D city by the sea that keeps growing while you are away.",
+    description:
+      "The old cities are gone, and you have a small piece of land by the sea. Build homes, farms, wind power, shops and factories, and watch a camp grow into a city of glass towers, with traffic, day and night. Claim new land, choose a government, and trade or form alliances with four neighbour cities run by the computer. A new world event starts every week and is the same for every player. When you come back, you find out what your people did without you.",
+    cover: "/play/afterworld/cover.jpg",
+    shareImage: "/play/afterworld/share.png",
+    src: "/play/afterworld/index.html",
+    controls: [
+      { input: "Tap or click", action: "Build, or choose a building" },
+      { input: "Drag, or W A S D", action: "Move around" },
+      { input: "Scroll or pinch", action: "Zoom" },
+      { input: "Right-drag, Q and E, or twist", action: "Turn the view" },
+      { input: "1 to 8", action: "Choose what to build" },
+      { input: "M", action: "Sound on or off" },
+    ],
+    tips: [
+      "Keep food above zero and make more electricity than you use before you add shops.",
+      "Upgrades save land. Apartments hold three times as many people as a house.",
+      "If the picture is not smooth, open Menu and choose Fast. With a strong graphics card, try Ultra.",
+    ],
+    builtWith: ["Three.js", "WebGL", "Web Audio"],
+    isNew: true,
+  },
   {
     slug: "arrow-unwind",
     name: "Arrow Unwind",
