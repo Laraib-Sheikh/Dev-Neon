@@ -350,6 +350,7 @@ export async function makeWorld(canvas, { touch, progress }) {
     snap() { limit(); Object.assign(now, view); shadowTurn = -1; },
     mark(spotAt, landAt) { pickLot.visible = !!spotAt; if (spotAt) { const [x, z] = lotSpot(...spotAt); pickLot.position.set(x, GROUND + 0.3, z); } pickLand.visible = !!landAt; if (landAt) pickLand.position.set(landAt[0] * PITCH, GROUND + 0.4, landAt[1] * PITCH); },
     showEmpty(c, on) { let n = 0; if (on) for (const [i, j] of c.land) for (let k = 0; k < 4; k++) if (!c.lots.some((b) => b.i === i && b.j === j && b.k === k)) { const [x, z] = lotSpot(i, j, k); spot.position.set(x, GROUND + 0.15, z); spot.rotation.set(0, 0, 0); spot.scale.setScalar(1); spot.updateMatrix(); empty.setMatrixAt(n++, spot.matrix); } empty.count = n; empty.instanceMatrix.needsUpdate = true; },
+    onScreen(i, j, k) { const [x, z] = lotSpot(i, j, k); hit.set(x, GROUND, z).project(camera); return hit.z > 1 ? null : { x: ((hit.x + 1) / 2) * innerWidth, y: ((1 - hit.y) / 2) * innerHeight }; },
     claimable: (c, i, j) => !owns(c, i, j) && canClaim(c, i, j),
     frame(dt, people, wind = 1) {
       clock += dt; time.value += dt;

@@ -20,22 +20,20 @@ const GROUND_LOOK = /* glsl */`
   float grow = smoothstep(1. - uGreen, 1.12 - uGreen, a * .55 + b * .45 + .12) * (1. - steep * .8) * smoothstep(70., 25., vW.y) * step(.001, uGreen);
   c = mix(c, g, grow);
   c = mix(c, vec3(.33,.17,.09) * (.7 + b * .6), smoothstep(2.4, .3, vW.y - uWet) * .75);`;
-const STAGES = [[0, "Red and dry"], [25, "Clouds forming"], [50, "The lake is back"], [75, "Green valleys"], [100, "A living planet"]];
 const ICONS = {
   power: '<path d="M14 1.5 4.5 13.5H11L9.5 22.5 19.5 10H13z"/>', air: '<path d="M3 8h11a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h8a3 3 0 1 1-3 3" fill="none" stroke="var(--key)" stroke-width="2.4" stroke-linecap="round"/>', water: '<path d="M12 2.5C8 8 5.5 11.2 5.5 15a6.5 6.5 0 0 0 13 0c0-3.800-2.500-7-6.500-12.500Z"/>',
   food: '<path d="M11 22v-6C6.500 16 4 13 4 8.500 8.500 8.500 11 11 11 14V9c-2-2-2-5 1-7 3 2 3 5 1 7v5c0-3 2.500-5.500 7-5.500 0 4.500-2.500 7.500-7 7.500v6z"/>', metal: '<path d="M12 2 21 6.500 12 11 3 6.500zM2.800 8.400 11 12.500v9.200l-8.200-4.200zM21.200 8.400 13 12.500v9.200l8.200-4.200z"/>', people: '<circle cx="12" cy="7.500" r="4.200"/><path d="M3.500 21c0-5 3.800-7.600 8.500-7.600s8.500 2.600 8.500 7.600z"/>', terra: '<path fill-rule="evenodd" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm-1 3 3 2-1 3-4 1-1 4-3-2a7 7 0 0 1 6-8Zm6 6 2 1a7 7 0 0 1-5 7l-1-4z"/>',
 };
-const UNITS = { power: "Power", air: "Air", water: "Water", food: "Food", metal: "Metal", terra: "Warming" };
-
 const ui = makeUI({
-  id: "first-rain", name: "First Rain", begin: "Land on Mars", again: "Return to the colony", saved: "Your colony", keys: "Keys 1 to 9 choose a building.",
-  bar: [["people", "People"], ["power", "Power stored"], ["air", "Air"], ["water", "Water"], ["food", "Food"], ["metal", "Metal"], ["terra", "How warm the planet is"]].map(([k, t]) => [k, t, ICONS[k]]),
-  tools: [["Colony", "colony"]], shop: Object.entries(S.KINDS).filter(([k]) => k !== "hub").map(([k, K]) => [k, K.name, K.about]),
-  goals: S.GOALS, finished: (s) => ["It rained on Mars", `${s.people} people live under a blue sky.`], fresh: S.fresh, valid: S.valid,
+  id: "first-rain", name: "First Rain", begin: "Land on Mars", again: "Return to the colony", saved: "Your colony", keys: "Keys 1 to 6 choose a building.",
+  how: ["Choose a building at the bottom, then tap a marked square.", "Buildings make supplies. Supplies pay for more buildings.", "Tap a building to upgrade it.", "Climate towers warm the planet. At 100% it rains, and you win."],
+  bar: [["metal", "Supplies", ICONS.metal], ["terra", "Warmth", ICONS.terra]],
+  tools: [], shop: S.ORDER.map((k) => [k, S.KINDS[k].name, S.KINDS[k].about]),
+  goals: S.GOALS, finished: (s) => ["It rained on Mars", "You turned Mars green. Keep building if you like."], fresh: S.fresh, valid: S.valid,
   title: { x: 0, z: 0, yaw: 0.5, pitch: 0.2, far: 92 }, opening: (s, tall) => ({ x: 0, z: 0, yaw: 0.62, pitch: 0.62, far: tall ? 105 : 84 }),
   world: { land: { url: new URL("./land.js", import.meta.url).href, L: land }, surfaces: ["concrete", "metal", "asphalt"], groundMap: "asphalt", ground: GROUND_LOOK, uniforms: { uGreen: green, uWet: wet }, keys: MARS, keys2: EARTH, seg: 340, trees: 1900, day: 260, fog: 0.00075, cover: 0, dust: [0.62, 0.36, 0.22], shallow: [0.16, 0.27, 0.24], deep: [0.02, 0.09, 0.12], limit: { x: 210, z: 320, near: 26, far: 300 } },
 });
-let W, colony, frost, marks, hover, squares, smokes = [], rising = [], ship = null, cars, walkers, crowd = [], grown = false, r = S.report(ui.state, 1), shown = 0;
+let W, colony, frost, marks, hover, squares, smokes = [], rising = [], ship = null, cars, walkers, crowd = [], grown = false, shown = 0;
 const key = (i, j) => `${i},${j}`, X = (i) => i * PITCH;
 
 ui.ready = (world) => {
@@ -62,7 +60,7 @@ function rebuild(s) {
   for (const m of s.mods) for (const q of make(m.kind, m.level).smoke) smokes.push({ m, x: X(m.i) + q[0], y: FLOOR + q[1], z: X(m.j) + q[2], big: q[3] });
   W.remove(colony); colony = W.mesh(g); W.lamps(s.mods.flatMap((m) => [[X(m.i) + 5.8, FLOOR + 1.6, X(m.j) + 5.8, 13]]));
 }
-function raise(s, m) { const model = W.mesh(make(m.kind, m.level)); model.position.set(X(m.i), FLOOR, X(m.j)); rising.push({ m, model, t: 0 }); W.burst(X(m.i), FLOOR, X(m.j), 30, 14); rebuild(s); }
+function raise(s, m) { const model = W.mesh(make(m.kind, m.level)); model.position.set(X(m.i), FLOOR, X(m.j)); rising.push({ m, model, t: 0 }); W.burst(X(m.i), FLOOR, X(m.j), 30, 14); rebuild(s); if (m.kind === "hab" && m.level === 1) ship.t = 0; }
 function planet(s, now) { // sky, lake and grass follow how warm the planet is
   const t = s.terra; shown = now ? t : shown + clamp(t - shown, -0.6, 0.06);
   W.blend = smooth(8, 100, shown) * 0.96; green.value = smooth(55, 100, shown) * 0.86; const sea = shown < 32 ? -40 : mix(-18, -0.7, smooth(32, 68, shown)); W.seaLevel = sea; wet.value = sea;
@@ -70,11 +68,10 @@ function planet(s, now) { // sky, lake and grass follow how warm the planet is
   if (shown > 78 !== grown) { grown = shown > 78; W.plant(() => grown); }
 }
 let raining = 0;
-ui.restart = (s) => { for (const q of rising) W.remove(q.model); rising = []; raining = s.terra >= 100 ? 25 : 0; grown = null; planet(s, true); if (W) { grown = shown > 78; W.plant(() => grown); } rebuild(s); r = S.report(s, W.sunUp); };
-const open = (s) => { const out = []; for (let i = -REACH; i <= REACH; i++) for (let j = -REACH; j <= REACH; j++) { if (S.at(s, i, j) || ![[1, 0], [-1, 0], [0, 1], [0, -1]].some(([a, b]) => S.at(s, i + a, j + b))) continue; const need = S.KINDS[ui.tool]?.on; if (!need || S.under(i, j) === need) out.push([i, j]); } return out; };
+ui.restart = (s) => { for (const q of rising) W.remove(q.model); rising = []; raining = s.terra >= 100 ? 25 : 0; grown = null; planet(s, true); if (W) { grown = shown > 78; W.plant(() => grown); } rebuild(s); };
+const open = (s) => { const out = []; for (let i = -REACH; i <= REACH; i++) for (let j = -REACH; j <= REACH; j++) if (!S.at(s, i, j) && [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([a, b]) => S.at(s, i + a, j + b))) out.push([i, j]); return out; };
 ui.chosen = (id) => frame(marks, id ? open(ui.state) : []);
-ui.where = (id) => { const need = S.KINDS[id].on; return need && !open(ui.state).length ? `Build toward the ${need} first.` : `${ui.TOUCH ? "Tap" : "Click"} a marked square.`; };
-ui.item = (id, s) => { const K = S.KINDS[id], p = S.price(id); return { locked: K.people > s.people && `${K.name}: needs ${K.people} people`, poor: s.metal < p, text: K.people > s.people ? `${K.people} people` : `${p} metal` }; };
+ui.item = (id, s) => { const p = S.price(s, id); return { hidden: !S.open(s, id), poor: s.metal < p, text: num(p) }; };
 const cell = (x, y) => { const p = W.pointAt(x, y); return p && { i: Math.round(p.x / PITCH), j: Math.round(p.z / PITCH) }; };
 // Tall buildings hide the ground behind them, so look a little lower on the screen too
 const pick = (x, y) => { const c = cell(x, y); if (c && !S.at(ui.state, c.i, c.j) && !ui.tool) for (const m of ui.state.mods) { const p = W.onScreen(X(m.i), FLOOR + (m.kind === "tower" ? 11 : 4), X(m.j)); if (p && Math.hypot(p.x - x, p.y - y) < (PITCH * 0.4 * innerHeight) / (p.d * 0.65)) return { i: m.i, j: m.j }; } return c; };
@@ -82,36 +79,32 @@ ui.hover = (x, y) => { const c = cell(x, y); frame(hover, c && Math.abs(c.i) <= 
 ui.tap = (x, y) => {
   const s = ui.state, c = pick(x, y); if (!c) return ui.shut(); const m = S.at(s, c.i, c.j);
   if (m) { ui.choose(null); ui.sound.tap(); return ui.show("place", m); }
-  if (!ui.tool) { ui.shut(); const u = S.under(c.i, c.j); if (Math.abs(c.i) <= REACH && Math.abs(c.j) <= REACH) ui.say(u === "ice" ? "Ice. An ice drill can work here." : u === "ore" ? "Metal ore. A mine can work here." : "Choose a building below, then a square."); return; }
-  if (!ui.result(S.build(s, c.i, c.j, ui.tool))) return; ui.sound.build(); raise(s, s.mods.at(-1)); if (s.metal < S.price(ui.tool)) ui.choose(null); else ui.chosen(ui.tool); ui.save();
+  if (!ui.tool) return ui.shut();
+  if (!ui.result(S.build(s, c.i, c.j, ui.tool))) return; ui.sound.build(); raise(s, s.mods.at(-1)); if (s.metal < S.price(s, ui.tool)) ui.choose(null); else ui.chosen(ui.tool); ui.save();
 };
-const lines = (K, l, solar) => [...Object.entries(K.make ?? {}).map(([k, v]) => [`${UNITS[k]} made${solar && k === "power" ? " at noon" : ""}`, k === "terra" ? `${(v * S.POWER[l - 1]).toFixed(1)}% a minute` : num(v * S.POWER[l - 1])]), ...Object.entries(K.use ?? {}).map(([k, v]) => [`${UNITS[k]} used`, num(v * S.POWER[l - 1])]), ...(K.cap ? [["Room for people", num(Math.round(K.cap * S.POWER[l - 1]))]] : []), ...(K.keeps ? [["Power stored", num(K.keeps * S.POWER[l - 1])]] : []), ...(K.jobs ? [["Workers", num(K.jobs * l)]] : [])];
+const gives = (m, l) => (S.warms(m, l) ? `+${S.warms(m, l).toFixed(1)}% warmth a minute` : `+${num(S.makes(m, l))} supplies a minute`);
+function better(m) { if (!ui.result(S.upgrade(ui.state, m), `${S.KINDS[m.kind].name}: ${gives(m, m.level + 1)}`)) return; ui.sound.build(); raise(ui.state, m); ui.save(); }
 ui.panels.place = (m) => {
-  const s = ui.state, K = S.KINDS[m.kind]; ui.add(el("h2", `${S.NAMES[m.level - 1]} ${K.name}`.trim()), el("p", K.about)); ui.table(lines(K, m.level, m.kind === "solar")); if (m.kind === "hub") return;
-  if (K.jobs || K.use) ui.button(m.on ? "Turn off" : "Turn on", () => { m.on = m.on ? 0 : 1; ui.sound.tap(); ui.refresh(); ui.show("place", m); }, { on: !m.on });
-  if (m.level < 3) { ui.add(el("h3", `Next: ${S.NAMES[m.level]} ${K.name}`)); ui.table(lines(K, m.level + 1, m.kind === "solar")); ui.button(`Upgrade for ${num(S.price(m.kind, m.level + 1))} metal`, () => { if (ui.result(S.upgrade(s, m))) { ui.sound.build(); raise(s, m); ui.show("place", m); ui.save(); } }, { main: true }); }
-  const back = Math.round(S.price(m.kind, m.level) * 0.5); if (S.removable(s, m)) ui.sure("Remove", `Remove and get ${back} metal?`, () => { s.mods.splice(s.mods.indexOf(m), 1); s.metal += back; W.burst(X(m.i), FLOOR, X(m.j), 24, 13); rebuild(s); ui.shut(); ui.refresh(); ui.save(); });
+  const K = S.KINDS[m.kind]; ui.add(el("h2", `${S.NAMES[m.level - 1]} ${K.name}`.trim()), el("p", K.about)); ui.table([["Now", gives(m, m.level)], ...(m.kind !== "hub" && m.level < 3 ? [["After upgrade", gives(m, m.level + 1)]] : [])]);
+  if (m.kind === "hub") return; if (m.level === 3) return ui.add(el("p", "This is already the best.")); const p = S.upPrice(m); ui.button(`Upgrade: ${num(p)} supplies`, () => { better(m); ui.shut(); }, { main: ui.state.metal >= p });
 };
-ui.panels.colony = () => {
-  const s = ui.state, n = STAGES.findLastIndex(([v]) => s.terra >= v), next = STAGES[n + 1]; ui.add(el("h2", STAGES[n][1]), el("p", next ? `${next[1]} at ${next[0]}%. You are at ${s.terra.toFixed(1)}%.` : "Rain falls on Mars. You did it."));
-  ui.table(Object.keys(UNITS).filter((k) => k !== "terra").map((k) => [`${UNITS[k]} a minute`, signed(r.net[k])])); ui.table([["Warming a minute", `${(r.net.terra ?? 0).toFixed(1)}%`], ["Jobs filled", `${Math.round(r.staff * 100)}%`], ["Room for people", `${s.people} of ${r.cap}`], ["Storage", num(r.store)], ["Next ship", `${Math.max(0, Math.ceil(s.ship))} seconds`]]);
-  const tips = [r.net.air < 0 && "People use more air than you make. Build an air plant.", r.net.water < 0 && "You use more water than you melt. Build an ice drill.", r.net.food < 0 && "Food is running down. Build a greenhouse.", r.lit < 1 && "There is not enough power. Add batteries, or turn something off.", r.staff < 0.9 && "There are more jobs than people. Build a habitat.", s.people >= r.cap && "There is no room for new people. Build or upgrade a habitat."].filter(Boolean);
-  if (tips.length) { const u = el("ul"); tips.forEach((t) => u.append(el("li", t))); ui.add(u); }
-};
-const STAGE_TEXT = { 25: "Clouds are forming over the crater", 50: "The ice is melting. A lake is filling the basin.", 75: "Grass is growing, and the storms are over", 100: "It is raining on Mars" };
+const STAGE_TEXT = { 25: "Clouds are forming over the crater", 50: "The ice is melting. A lake is filling the basin.", 75: "Grass is growing", 100: "It is raining on Mars. You did it!" };
 ui.step = (s, dt) => {
-  for (const [what, n] of S.step(s, dt, W.sunUp)) {
-    if (what === "terra") { ui.sound.win(); ui.say(STAGE_TEXT[n], 6000); if (n === 100) raining = 90; }
-    if (what === "soon") { ui.sound.warn(); ui.say("Dust storm in 20 seconds. Solar fields will stop.", 5000); } if (what === "storm") { ui.say("The dust storm is here", 4000); ui.sound.wind(1.1); } if (what === "clear") { ui.say("The sky is clearing"); ui.sound.wind(0.28); }
-    if (what === "left") { ui.sound.warn(); ui.say(`Someone went back to orbit. The colony has no ${n}.`, 4500); } if (what === "ship") { ship.t = 0; ship.n = n; }
-  }
-  if (s.terra >= 100) { raining -= dt; if (raining < -120) raining = 45; } r = S.report(s, W.sunUp);
+  for (const [what, n] of S.step(s, dt)) { if (what === "terra") { ui.sound.win(); ui.say(STAGE_TEXT[n], 6000); if (n === 100) raining = 90; } if (what === "storm") { ui.say("A dust storm. Your colony is safe.", 3500); ui.sound.wind(1.1); } if (what === "clear") ui.sound.wind(0.28); }
+  if (s.terra >= 100) { raining -= dt; if (raining < -120) raining = 45; }
 };
 ui.hud = (s) => {
-  r = S.report(s, W?.sunUp ?? 1); text("people", num(s.people), s.people >= r.cap); text("peopleMore", `/ ${r.cap}`); text("terra", `${s.terra < 10 ? s.terra.toFixed(1) : Math.floor(s.terra)}%`); text("terraMore", "warm");
-  text("power", num(s.power), r.lit < 1 || s.power < 5); text("powerMore", `${signed(r.net.power)}/min`, r.net.power < 0); for (const k of ["air", "water", "food"]) { text(k, num(s[k]), s[k] < 20); text(`${k}More`, `${signed(r.net[k])}/min`, r.net[k] < 0); } text("metal", num(s.metal)); text("metalMore", `${signed(r.net.metal)}/min`);
+  const r = S.report(s), b = S.best(s); text("metal", num(s.metal)); text("metalMore", `+${num(r.make)}/min`); text("terra", `${s.terra < 10 ? s.terra.toFixed(1) : Math.floor(s.terra)}%`); text("terraMore", r.warm && s.terra < 100 ? `+${r.warm.toFixed(1)}/min` : "");
+  ui.labels(b && !ui.tool && !ui.open && s.metal >= S.upPrice(b) ? [{ id: "up", name: "Upgrade", sub: `${num(S.upPrice(b))} supplies`, look: "hot", at: [X(b.i), FLOOR + (b.kind === "tower" ? 16 : 9), X(b.j)], tap: () => { const m = S.best(ui.state); if (m) better(m); } }] : []);
 };
-ui.away = (s, seconds) => { const g = S.away(s, seconds); return { text: "The colony carried on.", rows: [["People", signed(g.people)], ["Metal", signed(g.metal)], ["Food", signed(g.food)], ["Water", signed(g.water)], ["Warming", `${signed(g.terra)}%`]] }; };
+const label = (id) => document.querySelector(`#labels [data-id="${id}"]`), wait = (need) => ({ text: `Wait for ${num(need)} supplies. They come by themselves.`, el: document.getElementById("metal").parentElement });
+ui.next = (s) => { // what a new player should tap
+  const k = [["solar"], ["drill"], null, ["green"], ["tower"]][s.goal]; if (k === undefined) return null;
+  if (!k) { const m = S.best(s); return !m ? null : ui.open === "place" ? { text: "Tap Upgrade", el: document.querySelector("#panel .main") } : s.metal < S.upPrice(m) ? wait(S.upPrice(m)) : ui.tool ? { text: "Tap here to stop building", el: document.querySelector("#shop .on") } : { text: "Tap here to make it better", el: label("up") }; }
+  if (ui.tool !== k[0]) return s.metal < S.price(s, k[0]) ? wait(S.price(s, k[0])) : { text: `Tap ${S.KINDS[k[0]].name}`, el: document.querySelector(`#shop [data-id="${k[0]}"]`) };
+  const c = open(s).sort((a, b) => Math.hypot(a[0] - 0.4, a[1] - 0.6) - Math.hypot(b[0] - 0.4, b[1] - 0.6))[0]; return c && { text: "Now tap this square", at: () => W.onScreen(X(c[0]), FLOOR, X(c[1])) };
+};
+ui.away = (s, seconds) => { const g = S.away(s, seconds); return { text: "The colony carried on.", rows: [["Supplies", signed(g.metal)], ["Warmth", `${signed(g.terra)}%`]] }; };
 
 /* people and rovers move around the buildings */
 function wander(dt, s) {
@@ -128,11 +121,11 @@ function wander(dt, s) {
 ui.draw = (s, dt) => {
   planet(s); wander(dt, s);
   for (let n = rising.length - 1; n >= 0; n--) { const q = rising[n]; q.t += dt / 1.4; q.model.scale.set(1, Math.max(0.01, 1 - (1 - Math.min(1, q.t)) ** 3), 1); if (q.t >= 1) { W.remove(q.model); rising.splice(n, 1); rebuild(s); } }
-  for (const q of smokes) if (q.m.on && Math.random() < dt * (q.big ? 5 : 1.8) * r.work) W.puff({ x: q.x, y: q.y, z: q.z, vx: 1.3, vy: q.big ? 6 : 1.8, vz: 0.6, s: q.big ? 4 : 0.8, g: q.big ? 3.4 : 1.2, a: q.big ? 0.42 : 0.22, life: q.big ? 6 : 3, c: [0.95, 0.96, 0.97] });
+  for (const q of smokes) if (q.m.on && Math.random() < dt * (q.big ? 5 : 1.8)) W.puff({ x: q.x, y: q.y, z: q.z, vx: 1.3, vy: q.big ? 6 : 1.8, vz: 0.6, s: q.big ? 4 : 0.8, g: q.big ? 3.4 : 1.2, a: q.big ? 0.42 : 0.22, life: q.big ? 6 : 3, c: [0.95, 0.96, 0.97] });
   if (s.storm.left > 0) for (let n = 0; n < 3; n++) if (Math.random() < dt * 30) { const v = W.view, d = v.far * 0.9; W.puff({ x: v.x + (Math.random() - 0.8) * d, y: GROUND + Math.random() * 14, z: v.z + (Math.random() - 0.5) * d, vx: 26, vy: 0.5, vz: 7, s: 12, g: 8, a: 0.2, life: 2.6, c: [0.62, 0.34, 0.18] }); }
   if (ship.t < 14) { // a supply ship comes down, waits and leaves
     ship.t += dt; const t = ship.t, h = t < 6 ? 150 * (1 - t / 6) ** 2 : t < 9 ? 0 : 6 * (t - 9) ** 2 * 1.4, x = -X(REACH + 1.4), z = X(1.5), y = W.ground(x, z); ship.model.visible = t < 14; ship.model.position.set(x, y + h, z);
-    if ((t < 6 && h < 60) || (t > 9 && h < 60)) for (let n = 0; n < 2; n++) { const a = Math.random() * 6.28; W.puff(h < 14 ? { x, y: y + 0.5, z, vx: Math.cos(a) * 9, vy: 0.8, vz: Math.sin(a) * 9, s: 2, g: 5, a: 0.3, life: 1.6, c: [0.62, 0.36, 0.22] } : { x, y: y + h, z, vy: -9, s: 1, g: 2, a: 0.5, life: 0.7, c: [1, 0.85, 0.6] }); } if (t > 6 && ship.n) { ui.say(`${ship.n} new people have arrived`); ui.sound.coin(); ship.n = 0; }
+    if ((t < 6 && h < 60) || (t > 9 && h < 60)) for (let n = 0; n < 2; n++) { const a = Math.random() * 6.28; W.puff(h < 14 ? { x, y: y + 0.5, z, vx: Math.cos(a) * 9, vy: 0.8, vz: Math.sin(a) * 9, s: 2, g: 5, a: 0.3, life: 1.6, c: [0.62, 0.36, 0.22] } : { x, y: y + h, z, vy: -9, s: 1, g: 2, a: 0.5, life: 0.7, c: [1, 0.85, 0.6] }); } 
   }
 };
 ui.start();

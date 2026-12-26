@@ -1,5 +1,6 @@
 // Menus, input, sound, saving and the game loop for the realistic 3D strategy games.
 import { makeWorld } from "./world.js";
+import { makePointer } from "../pointer.js";
 export const $ = (id) => document.getElementById(id);
 const TOUCH = matchMedia("(pointer: coarse)").matches, MUTE = "devneon-games:muted";
 const read = (k) => { try { return localStorage.getItem(k); } catch { return null; } }, write = (k, v) => { try { localStorage.setItem(k, String(v)); } catch { /* play on without saving */ } };
@@ -16,7 +17,7 @@ export function makeUI(game) {
 
   /* the page */
   const hud = el("div"); hud.id = "hud"; hud.hidden = true;
-  hud.innerHTML = `<div id="labels"></div><div id="dark"></div><ul id="bar">${game.bar.map(([id, title, svg]) => `<li title="${title}"><svg viewBox="0 0 24 24" id="${id}Icon">${svg}</svg><b id="${id}"></b><small id="${id}More"></small></li>`).join("")}</ul><div id="goal"><p id="goalText"></p><p id="goalHint"></p></div><div id="tools"></div><p id="toast" role="status"></p><div id="panel" hidden></div>${game.shop ? '<div id="shop"></div>' : ""}<button id="leave" type="button" hidden>Stop riding</button>`;
+  hud.innerHTML = `<div id="labels"></div><div id="dark"></div><ul id="bar">${game.bar.map(([id, title, svg]) => `<li title="${title}"><svg viewBox="0 0 24 24" id="${id}Icon">${svg}</svg><i>${title}</i><b id="${id}"></b><small id="${id}More"></small></li>`).join("")}</ul><div id="goal"><p id="goalText"></p><p id="goalHint"></p></div><div id="tools"></div><p id="toast" role="status"></p><div id="panel" hidden></div>${game.shop ? '<div id="shop"></div>' : ""}<button id="leave" type="button" hidden>Stop riding</button>`;
   $("menu").before(hud);
   for (const [label, panel] of [...game.tools, ["Menu", "menu"]]) { const b = el("button", label); b.type = "button"; b.dataset.panel = panel; b.onclick = () => (open === panel ? shut() : (choose(null), show(panel, null))); $("tools").append(b); }
 
@@ -43,12 +44,12 @@ export function makeUI(game) {
   function refresh() {
     let g; while ((g = game.goals[state.goal]) && g.done(state)) { state.goal++; g.give?.(state); sound.win(); say(`${g.text}: done.${g.gift ? ` You receive ${g.gift}.` : ""}`, 4200); }
     text("goalText", g ? g.text : game.finished(state)[0]); text("goalHint", g ? g.hint : game.finished(state)[1]); ui.hud(state);
-    if (game.shop) for (const b of $("shop").children) { const s = ui.item(b.dataset.id, state); b.classList.toggle("on", tool === b.dataset.id); b.setAttribute("aria-pressed", tool === b.dataset.id); b.classList.toggle("locked", !!s.locked); b.classList.toggle("poor", !!s.poor && !s.locked); text(b.lastChild, s.text); }
+    if (game.shop) for (const b of $("shop").children) { const s = ui.item(b.dataset.id, state); b.classList.toggle("on", tool === b.dataset.id); b.setAttribute("aria-pressed", tool === b.dataset.id); b.hidden = !!s.hidden; b.classList.toggle("locked", !!s.locked); b.classList.toggle("poor", !!s.poor && !s.locked); text(b.lastChild, s.text); }
   }
   if (game.shop) for (const [id, name, about] of game.shop) { const b = el("button"); b.type = "button"; b.dataset.id = id; b.title = about; b.append(el("b", name), el("small", "")); b.onclick = () => { sound.tap(); choose(tool === id ? null : id); }; $("shop").append(b); }
   function choose(id) {
-    if (id) { const s = ui.item(id, state); if (s.locked) return result(s.locked); }
-    if (tool === id) return; tool = id; if (id) { shut(); say(`${game.shop.find((s) => s[0] === id)[2]} ${ui.where?.(id) ?? ""}`, 4200); } ui.chosen(id); refresh();
+    if (id) { const s = ui.item(id, state); if (s.hidden) return; if (s.locked) return result(s.locked); }
+    if (tool === id) return; tool = id; if (id) shut(); ui.chosen(id); refresh();
   }
 
   /* side panel */
@@ -63,7 +64,7 @@ export function makeUI(game) {
   }
   const panels = {
     menu() {
-      add(el("h2", "Menu"), el("p", `${game.saved} is saved in this browser and carries on while you are away.`), el("h3", "Sound")); button(muted ? "Sound off" : "Sound on", () => setMuted(!muted));
+      add(el("h2", "How to play")); const how = el("ol"); game.how.forEach((h) => how.append(el("li", h))); add(how, el("p", `${game.saved} is saved in this browser and carries on while you are away.`), el("h3", "Sound")); button(muted ? "Sound off" : "Sound on", () => setMuted(!muted));
       add(el("h3", "Picture quality")); [["Auto", -1], ["Fast", 0], ["High", 1], ["Ultra", 2]].forEach(([n, q]) => button(n, () => { write(LOOK, q); look(q); show("menu"); }, { on: q < 0 ? world.auto : !world.auto && world.level === q }));
       add(el("h3", "Controls"), el("p", TOUCH ? `Drag to move. Pinch to zoom and twist to turn. ${game.touchHelp ?? ""}` : `Drag or W A S D to move, scroll to zoom, right-drag or Q and E to turn. ${game.keys ?? ""} F for full screen, M for sound.`));
       add(el("h3", "Start again")); sure("New game", "Delete this game and start again?", () => { state = game.fresh(); choose(null); shut(); ui.restart(state); save(); refresh(); say("A new beginning"); });
@@ -75,7 +76,7 @@ export function makeUI(game) {
   const tags = new Map();
   function labels(list) { // id, name, sub, at [x, y, z], look, tap
     const seen = new Set(); for (const l of list) {
-      seen.add(l.id); let t = tags.get(l.id); if (!t) { const b = el("button"); b.type = "button"; b.append(el("span"), el("small")); b.onclick = () => { if (playing) { sound.tap(); t.tap(); } }; $("labels").append(b); tags.set(l.id, (t = { b })); }
+      seen.add(l.id); let t = tags.get(l.id); if (!t) { const b = el("button"); b.type = "button"; b.dataset.id = l.id; b.append(el("span"), el("small")); b.onclick = () => { if (playing) { sound.tap(); t.tap(); } }; $("labels").append(b); tags.set(l.id, (t = { b })); }
       Object.assign(t, l); text(t.b.firstChild, l.name); text(t.b.lastChild, l.sub ?? ""); t.b.lastChild.hidden = !l.sub; if (t.b.className !== (l.look ?? "")) t.b.className = l.look ?? "";
     }
     for (const [id, t] of tags) if (!seen.has(id)) { t.b.remove(); tags.delete(id); }
@@ -109,6 +110,7 @@ export function makeUI(game) {
   $("leave").onclick = () => ride(null);
 
   /* running */
+  const point = makePointer(() => ui.next(state));
   function look(q) { world.auto = q < 0; world.quality(q < 0 ? world.best : q); }
   let last = 0, tick = 0, keep = 0, seen = true; new IntersectionObserver((e) => { seen = e.at(-1).isIntersecting; }).observe(canvas);
   function loop(t) {
@@ -119,15 +121,15 @@ export function makeUI(game) {
   }
   function turn(dt) {
     if (playing) { steer(dt); tick += dt; keep += dt; if (tick >= 0.5) { ui.step(state, tick); tick = 0; refresh(); } if (keep > 5) { keep = 0; save(); } } else world.view.yaw += dt * 0.02;
-    world.frame(dt, (d) => ui.draw(state, d, playing)); if (playing) float();
+    world.frame(dt, (d) => ui.draw(state, d, playing)); if (playing) { float(); point(); }
   }
-  function comeBack() { const s = (Date.now() - (state.seen ?? Date.now())) / 1000; state.seen = Date.now(); if (s < 60) return; const a = ui.away(state, Math.min(s, 8 * 3600)); ui.restart(state, true); choose(null); show("away", { seconds: s, ...a }); refresh(); save(); }
+  function comeBack() { const s = (Date.now() - (state.seen ?? Date.now())) / 1000; state.seen = Date.now(); if (s < 60) return; const a = ui.away(state, Math.min(s, 8 * 3600)); ui.restart(state, true); choose(null); if (state.goal) show("away", { seconds: s, ...a }); refresh(); save(); }
   document.addEventListener("visibilitychange", () => { if (!playing) return; if (document.hidden) { save(); audio?.suspend(); } else { audio?.resume(); comeBack(); } }); addEventListener("pagehide", save); addEventListener("resize", () => world?.resize());
 
   const ui = {
     TOUCH, panels, sound, say, save, result, refresh, choose, add, button, sure, table, shut, show, labels, ride, get state() { return state; }, get world() { return world; }, get tool() { return tool; }, get open() { return open; }, get spot() { return spot; }, get playing() { return playing; },
     // The game sets these: ready(world), restart(state), step(state, seconds), draw(state, dt), hud(state), tap(x, y), away(state, seconds)
-    chosen() {}, tap() {}, draw() {}, step() {}, hud() {},
+    next: () => null, chosen() {}, tap() {}, draw() {}, step() {}, hud() {},
     async start() {
       $("play").onclick = () => { wake(); $("menu").hidden = true; hud.hidden = false; playing = true; Object.assign(world.view, game.opening(state, innerWidth < innerHeight)); refresh(); if (returning) comeBack(); save(); $("play").blur(); };
       try {
