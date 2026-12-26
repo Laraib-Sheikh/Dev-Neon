@@ -25,6 +25,30 @@ export type Game = {
 
 export const games: Game[] = [
   {
+    slug: "arrow-unwind",
+    name: "Arrow Unwind",
+    genre: "Puzzle",
+    tagline: "Send every arrow off the board, on endless levels or on a shape you draw yourself.",
+    description:
+      "Hearts, cats, rockets and whales, all made of arrows. Tap an arrow and it slides away in the direction it points, but only if nothing is in its way. Clear the whole picture before you lose three hearts. The levels never run out. You can also draw your own shape, or type a letter or an emoji, and the game turns it into a new arrow puzzle to play or send to a friend.",
+    cover: "/play/arrow-unwind/cover.jpg",
+    shareImage: "/play/arrow-unwind/share.png",
+    src: "/play/arrow-unwind/index.html",
+    controls: [
+      { input: "Tap or click", action: "Send an arrow away" },
+      { input: "Arrow keys and Space", action: "Choose an arrow and send it" },
+      { input: "Make a shape", action: "Draw your own puzzle" },
+      { input: "M", action: "Sound on or off" },
+    ],
+    tips: [
+      "Start at the edges. Arrows that point straight out are usually free.",
+      "Follow the line in front of an arrow all the way to the edge before you tap.",
+      "Turn on Mirror in the shape maker to draw both halves at once.",
+    ],
+    builtWith: ["HTML5 Canvas", "Web Audio"],
+    isNew: true,
+  },
+  {
     slug: "bear-bakery",
     name: "Bear Bakery",
     genre: "Cooking",
