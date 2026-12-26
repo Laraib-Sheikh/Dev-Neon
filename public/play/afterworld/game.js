@@ -180,9 +180,13 @@ function steer(dt) { const on = (...k) => k.some((c) => keys.has(c)), s = 620 * 
 
 /* ---------- running ---------- */
 function setLook(q) { world.auto = q < 0; world.quality(q < 0 ? world.best : q); }
-let last = 0, tick = 0, keep = 0;
+let last = 0, tick = 0, keep = 0, seen = true;
+new IntersectionObserver((e) => { seen = e.at(-1).isIntersecting; }).observe(canvas); // stop drawing when scrolled out of view
 function loop(t) {
-  requestAnimationFrame(loop); const dt = Math.min(0.1, (t - last) / 1000 || 0.016); last = t;
+  requestAnimationFrame(loop);
+  if (!seen) { if (t - last < 500) return; last = t; if (playing) { S.step(city, 0.5 / 60, Date.now()); } return; }
+  if ((!playing || world.best < 2) && t - last < 30) return; // 30 pictures a second keeps laptops and phones cool
+  const dt = Math.min(0.1, (t - last) / 1000 || 0.016); last = t;
   if (playing) {
     steer(dt); tick += dt; keep += dt;
     if (tick >= 0.5) {
@@ -204,7 +208,7 @@ $("play").onclick = () => {
 try {
   world = await makeWorld(canvas, { touch: TOUCH, progress: (p) => { $("play").textContent = `Loading ${Math.round(p * 100)}%`; } });
   const q = read(LOOK); if (q !== null && [-1, 0, 1, 2].includes(+q)) setLook(+q); world.onLevel = () => { if (open === "menu") show("menu"); };
-  world.rebuild(city); Object.assign(world.view, { x: -PITCH / 2, z: -PITCH / 2, yaw: 0.35, pitch: 0.3, far: 150 }); world.snap(); requestAnimationFrame(loop);
+  world.rebuild(city); Object.assign(world.view, { x: -PITCH / 2, z: -PITCH / 2, yaw: 0.35, pitch: 0.3, far: 150 }); world.snap(); await world.warm(); requestAnimationFrame(loop);
   $("play").disabled = false; $("play").textContent = returning ? "Return to your city" : "Begin"; $("note").textContent = "Free to play. Your city is saved in this browser and keeps growing while you are away.";
   if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.afterworld = { world, S, get city() { return city; }, set city(c) { city = c; world.rebuild(c); hud(); }, step: (dt) => world.frame(dt, city.people) }; // for testing
 } catch (e) {

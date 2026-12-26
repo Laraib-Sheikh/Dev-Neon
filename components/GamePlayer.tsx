@@ -58,7 +58,7 @@ export default function GamePlayer({ slug, name, genre, src, cover, controls, fe
               priority
               unoptimized={cover.endsWith(".svg")}
               className="object-cover blur-md scale-110 opacity-50"
-              sizes="100vw"
+              sizes="256px"
             />
             <span className="absolute inset-0 flex flex-col items-center justify-center gap-5">
               <span className="relative block h-28 w-44 sm:h-36 sm:w-56 overflow-hidden rounded-xl ring-1 ring-white/20">

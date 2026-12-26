@@ -5,29 +5,16 @@ import { RenderPass } from "../shared/three-hd/postprocessing/RenderPass.js";
 import { UnrealBloomPass } from "../shared/three-hd/postprocessing/UnrealBloomPass.js";
 import { OutputPass } from "../shared/three-hd/postprocessing/OutputPass.js";
 import { GTAOPass } from "../shared/three-hd/postprocessing/GTAOPass.js";
-import { makeTextures, leafTexture, softDot, noise } from "./textures.js";
+import { surfaceMaps, leafTexture, softDot } from "./textures.js";
+import { prepare } from "./prepare.js";
+import { DEPTH_SIZE, DEPTH_WIDTH, EDGE, GROUND, PITCH, SIZE, heightAt } from "./land.js";
 import { Model, geometry, makeBuilding } from "./buildings.js";
 import { hash, owns, canClaim, REACH } from "./sim.js";
 
 const clamp = (v, a, b) => Math.min(Math.max(v, a), b), mix = (a, b, t) => a + (b - a) * t;
 const smooth = (a, b, v) => { const t = clamp((v - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
-export const PITCH = 36, GROUND = 6; // a district is 24 m of lots and 12 m of street
-const EDGE = (REACH + 0.5) * PITCH;
+export { PITCH };
 export const lotSpot = (i, j, k) => [i * PITCH + (k & 1 ? 6 : -6), j * PITCH + (k & 2 ? 6 : -6)];
-
-/* ---------- land shape ---------- */
-const lattice = (x, z) => hash(x, z, 91);
-function field(x, z) { const a = Math.floor(x), b = Math.floor(z); let u = x - a, v = z - b; u = u * u * (3 - 2 * u); v = v * v * (3 - 2 * v); return mix(mix(lattice(a, b), lattice(a + 1, b), u), mix(lattice(a, b + 1), lattice(a + 1, b + 1), u), v); }
-const fbm = (x, z, n = 5) => { let s = 0, a = 0.5; for (let i = 0; i < n; i++) { s += a * field(x, z); x = x * 2.03 + 17; z = z * 2.03 - 9; a *= 0.5; } return s; };
-const ridge = (x, z) => { let s = 0, a = 0.55, w = 1; for (let i = 0; i < 6; i++) { let r = 1 - Math.abs(field(x, z) * 2 - 1); r *= r * w; w = clamp(r * 1.6, 0, 1); s += r * a; x = x * 2.07 + 31; z = z * 2.07 + 7; a *= 0.5; } return s; };
-export function heightAt(x, z) {
-  const d = Math.max(Math.abs(x), Math.abs(z)), off = smooth(EDGE + 8, EDGE + 130, d);
-  const coast = 212 + (fbm(x / 130, 3.3, 4) - 0.5) * 150 + Math.abs(x) * 0.05, sea = smooth(coast - 50, coast + 75, z);
-  const hills = GROUND + (fbm(x / 170, z / 170) - 0.36) * 74 * off;
-  const far = smooth(250, 850, Math.hypot(x, Math.min(0, z)) * (z < 0 ? 1 : 0.86)) * (1 - smooth(-150, 260, z));
-  const h = Math.max(hills, GROUND - 3 * off) + ridge(x / 420, z / 420) * 330 * far;
-  return mix(h, -20 - 20 * smooth(coast, coast + 500, z), sea);
-}
 
 /* ---------- light through the day: sun height, sky top, horizon, sunlight, strength ---------- */
 const KEYS = [
@@ -68,8 +55,11 @@ export async function makeWorld(canvas, { touch, progress }) {
   const time = { value: 0 }, night = { value: 0 };
 
   /* textures and materials */
-  const { out: tex, jobs } = makeTextures(!touch), names = Object.keys(jobs);
-  for (let n = 0; n < names.length; n++) { progress((n / names.length) * 0.7); await new Promise((r) => setTimeout(r)); tex[names[n]] = jobs[names[n]](); }
+  const seg = touch ? 170 : 300;
+  const made = await prepare({ big: !touch, seg, trees: touch ? 1500 : 4200 }, (p) => progress(p * 0.7));
+  const tex = Object.fromEntries(Object.entries(made.surfaces).map(([n, s]) => [n, surfaceMaps(s)]));
+  const rest = () => new Promise((r) => setTimeout(r)); // lets the page respond between heavy steps
+  for (const maps of Object.values(tex)) for (const t of new Set(Object.values(maps))) if (t.isTexture) { renderer.initTexture(t); await rest(); }
   const std = (o) => new THREE.MeshStandardMaterial({ vertexColors: true, ...o });
   const flat = (color, roughness, metalness = 0, o) => std({ color, roughness, metalness, ...o });
   const M = {};
@@ -94,13 +84,9 @@ export async function makeWorld(canvas, { touch, progress }) {
 
   /* hills */
   progress(0.72); await new Promise((r) => setTimeout(r));
-  const seg = touch ? 170 : 300, SIZE = 2600, land = new THREE.PlaneGeometry(SIZE, SIZE, seg, seg).rotateX(-Math.PI / 2), lp = land.attributes.position;
-  for (let i = 0; i < lp.count; i++) { // finer squares near the city
-    const far = (v) => { const t = v / (SIZE / 2); return (t * 0.45 + t * t * t * 0.55) * (SIZE / 2) * 1.35; };
-    const x = far(lp.getX(i)), z = far(lp.getZ(i)); lp.setXYZ(i, x, heightAt(x, z) - (Math.max(Math.abs(x), Math.abs(z)) < EDGE + 4 ? 0.05 : 0), z);
-  }
+  const land = new THREE.PlaneGeometry(SIZE, SIZE, seg, seg).rotateX(-Math.PI / 2); land.attributes.position.array.set(made.land);
   land.computeVertexNormals();
-  const cloudNoise = (() => { const n = noise(256, 4, 6), d = new Uint8Array(256 * 256 * 4); n.forEach((v, i) => d.set([v * 255, v * 255, v * 255, 255], i * 4)); const t = new THREE.DataTexture(d, 256, 256); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; t.needsUpdate = true; return t; })();
+  const cloudNoise = (() => { const n = made.clouds, d = new Uint8Array(256 * 256 * 4); n.forEach((v, i) => d.set([v * 255, v * 255, v * 255, 255], i * 4)); const t = new THREE.DataTexture(d, 256, 256); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; t.needsUpdate = true; return t; })();
   const ground = new THREE.MeshStandardMaterial({ map: tex.grass.map, normalMap: tex.grass.normalMap, normalScale: new THREE.Vector2(0.7, 0.7), roughness: 0.95 });
   ground.onBeforeCompile = (s) => {
     Object.assign(s.uniforms, { uRock: { value: tex.rock.map }, uNoise: { value: cloudNoise } });
@@ -120,15 +106,13 @@ export async function makeWorld(canvas, { touch, progress }) {
   const hills = new THREE.Mesh(land, ground); hills.receiveShadow = true; scene.add(hills);
 
   /* sea, with the depth of the bottom baked in so the shallows look clear */
-  const DN = 256, DW = 1800, depth = new Uint8Array(DN * DN * 4);
-  for (let y = 0; y < DN; y++) for (let x = 0; x < DN; x++) depth.set([clamp((heightAt(((x + 0.5) / DN - 0.5) * DW, ((y + 0.5) / DN - 0.5) * DW) + 24) * 8, 0, 255), 0, 0, 255], (y * DN + x) * 4);
-  const depthMap = new THREE.DataTexture(depth, DN, DN); depthMap.magFilter = depthMap.minFilter = THREE.LinearFilter; depthMap.needsUpdate = true;
+  const depthMap = new THREE.DataTexture(made.depth, DEPTH_SIZE, DEPTH_SIZE); depthMap.magFilter = depthMap.minFilter = THREE.LinearFilter; depthMap.needsUpdate = true;
   const seaMat = new THREE.MeshStandardMaterial({ color: "#ffffff", roughness: 0.07, metalness: 0, transparent: true, envMapIntensity: 1.3 });
   seaMat.onBeforeCompile = (s) => {
     Object.assign(s.uniforms, { uDepth: { value: depthMap }, uWave: { value: tex.waves.normalMap }, uNoise: { value: cloudNoise }, uTime: time });
     s.vertexShader = s.vertexShader.replace("#include <common>", "#include <common>\nvarying vec3 vW;").replace("#include <begin_vertex>", "#include <begin_vertex>\nvW = position;");
     s.fragmentShader = s.fragmentShader.replace("#include <common>", "#include <common>\nvarying vec3 vW; uniform sampler2D uDepth, uWave, uNoise; uniform float uTime;").replace("#include <map_fragment>", `
-      vec2 du = vW.xz / ${DW.toFixed(1)} + .5; float dep = (du.x > 0. && du.x < 1. && du.y > 0. && du.y < 1.) ? 24. - texture2D(uDepth, du).r * 31.875 : 24.;
+      vec2 du = vW.xz / ${DEPTH_WIDTH.toFixed(1)} + .5; float dep = (du.x > 0. && du.x < 1. && du.y > 0. && du.y < 1.) ? 24. - texture2D(uDepth, du).r * 31.875 : 24.;
       float fz = texture2D(uNoise, vW.xz / 24. + uTime * .006).r;
       float foam = smoothstep(1.5, .1, dep + sin(uTime * .7 + dep * 3.) * .35 - (fz - .5) * 3.2);
       diffuseColor.rgb = mix(mix(vec3(.10,.30,.29), vec3(.012,.062,.092), 1. - exp(-max(dep, 0.) * .19)), vec3(.85), foam * .75);
@@ -165,14 +149,7 @@ export async function makeWorld(canvas, { touch, progress }) {
     };
     return m;
   });
-  const bark = std({ roughness: 0.95 }), wild = [];
-  const want = touch ? 1500 : 4200;
-  for (let n = 0; wild.length < want && n < want * 9; n++) {
-    const a = hash(n, 1) * 6.283, d = Math.sqrt(hash(n, 2)) * 760, x = Math.cos(a) * d, z = Math.sin(a) * d, y = heightAt(x, z), inCity = Math.max(Math.abs(x), Math.abs(z)) < EDGE + 2;
-    if (y < 3.4 || y > 105 || fbm(x / 75 + 40, z / 75, 3) < (inCity ? 0.47 : 0.4)) continue;
-    if (Math.abs(heightAt(x + 3, z) - y) + Math.abs(heightAt(x, z + 3) - y) > 2.6) continue;
-    wild.push([x, y - 0.1, z, 0.75 + hash(n, 4) * 0.75, hash(n, 5) < smooth(10, 60, y) * 0.85 + 0.12 ? 1 : 0]);
-  }
+  const bark = std({ roughness: 0.95 }), wild = made.wild;
   const spot = new THREE.Object3D(), tint = new THREE.Color();
   // The forest is split into squares so that only the part in view is drawn. Far squares use simpler trees.
   const groves = new Map(), CELL = 180;
@@ -331,7 +308,7 @@ export async function makeWorld(canvas, { touch, progress }) {
   }
   function quality(n) {
     level = n; composer?.dispose(); ao?.dispose(); bloom?.dispose(); composer = ao = bloom = null;
-    const size = [1024, 2048, 4096][n]; if (sun.shadow.mapSize.x !== size) { sun.shadow.mapSize.set(size, size); sun.shadow.map?.dispose(); sun.shadow.map = null; }
+    const size = [1024, 2048, 4096][n]; if (sun.shadow.mapSize.x !== size) { sun.shadow.mapSize.set(size, size); sun.shadow.map?.dispose(); sun.shadow.map = null; } shadowTurn = -1;
     if (n) {
       composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples: n === 2 ? 4 : 2 })); composer.addPass(new RenderPass(scene, camera));
       if (n === 2) {
@@ -364,12 +341,13 @@ export async function makeWorld(canvas, { touch, progress }) {
   }
 
   renderer.shadowMap.autoUpdate = false;
-  let climb = 0, shadowTurn = 0, slow = 0, lastFrame = 0, frames = 0, since = 0, auto = true, onLevel = () => {};
+  let climb = 0, shadowTurn = -1, // -1 draws the shadows on the very next frame
+     slow = 0, lastFrame = 0, frames = 0, since = 0, auto = true, onLevel = () => {};
   const api = {
     renderer, scene, camera, view, raise, rebuild, pointAt, lotUnder, resize, quality, puff,
     get level() { return level; }, get auto() { return auto; }, set auto(v) { auto = v; slow = 0; trim = 1; }, set trim(v) { trim = v; resize(); }, set onLevel(f) { onLevel = f; },
-    get hour() { return hour; }, setHour(h) { hour = ((h % 24) + 24) % 24; light(true); },
-    snap() { limit(); Object.assign(now, view); },
+    get hour() { return hour; }, setHour(h) { hour = ((h % 24) + 24) % 24; light(true); shadowTurn = -1; },
+    snap() { limit(); Object.assign(now, view); shadowTurn = -1; },
     mark(spotAt, landAt) { pickLot.visible = !!spotAt; if (spotAt) { const [x, z] = lotSpot(...spotAt); pickLot.position.set(x, GROUND + 0.3, z); } pickLand.visible = !!landAt; if (landAt) pickLand.position.set(landAt[0] * PITCH, GROUND + 0.4, landAt[1] * PITCH); },
     showEmpty(c, on) { let n = 0; if (on) for (const [i, j] of c.land) for (let k = 0; k < 4; k++) if (!c.lots.some((b) => b.i === i && b.j === j && b.k === k)) { const [x, z] = lotSpot(i, j, k); spot.position.set(x, GROUND + 0.15, z); spot.rotation.set(0, 0, 0); spot.scale.setScalar(1); spot.updateMatrix(); empty.setMatrixAt(n++, spot.matrix); } empty.count = n; empty.instanceMatrix.needsUpdate = true; },
     claimable: (c, i, j) => !owns(c, i, j) && canClaim(c, i, j),
@@ -403,6 +381,11 @@ export async function makeWorld(canvas, { touch, progress }) {
   };
   const card = (() => { const gl = renderer.getContext(), x = gl.getExtension("WEBGL_debug_renderer_info"); return x ? gl.getParameter(x.UNMASKED_RENDERER_WEBGL) : ""; })();
   api.best = !touch && /NVIDIA|GeForce|RTX|Radeon (RX|Pro)|Apple M/i.test(card) ? 2 : 1; // graphics cards start on ultra
-  light(true); quality(api.best); progress(1);
+  await rest(); light(true); await rest(); quality(api.best); await rest();
+  // Builds the shaders without holding up the page, for the same kind of picture that will be drawn.
+  api.warm = async () => {
+    progress(0.95); renderer.setRenderTarget(composer ? composer.renderTarget1 : null);
+    const ready = renderer.compileAsync(scene, camera); renderer.setRenderTarget(null); await ready; progress(1);
+  };
   return api;
 }
