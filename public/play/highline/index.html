@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<!-- The /devsneongames/highline page is the one search engines should list. -->
+<meta name="robots" content="noindex">
+<title>Highline — Dev Neon</title>
+<link rel="stylesheet" href="../afterworld/style.css">
+<link rel="stylesheet" href="../shared/realm/realm.css">
+<style>:root { --key: #f0c25a; }</style>
+<script type="importmap">{ "imports": { "three": "../shared/three-hd/three.module.min.js" } }</script>
+</head>
+<body>
+<canvas id="view" aria-label="Highline, a 3D mountain railway game. Drag to move, scroll to zoom, and tap a station to lay track."></canvas>
+<div id="shade"></div>
+
+<div id="menu">
+  <h1>Highline</h1>
+  <p id="menuText">A wide valley, ten stations and no railway. Lay track through the mountains, move people and goods, and ride your own trains.</p>
+  <button id="play" type="button" disabled>Loading</button>
+  <p id="note"></p>
+</div>
+
+<script src="../shared/ads.js"></script>
+<script type="module" src="game.js"></script>
+</body>
+</html>

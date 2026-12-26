@@ -1,0 +1,17 @@
+/* Extra parts for the realistic 3D strategy games. The base look comes from ../../afterworld/style.css */
+#labels { position: fixed; inset: 0; overflow: hidden; pointer-events: none; }
+#labels button { position: absolute; left: 0; top: 0; min-height: 32px; padding: 4px 11px 5px; border-radius: 9px; background: var(--glass); font-weight: 650; font-size: 13.5px; line-height: 1.25; white-space: nowrap; will-change: transform; text-align: center; }
+#labels button small { display: block; font-size: 12px; font-weight: 500; color: var(--soft); }
+#labels button:hover, #labels button.on { background: #f6f4ee; color: var(--ink); } #labels button:hover small, #labels button.on small { color: #4a5a60; }
+#labels button.hot { background: var(--key); color: var(--ink); } #labels button.hot small { color: #3a2c10; }
+#labels button.quiet { opacity: 0.72; } #labels button.warn { background: #b33a22; } #labels button.warn small { color: #ffe0d6; }
+#labels button.warn:hover { background: #d9502f; color: #fff; }
+#dark { position: fixed; inset: 0; background: #020303; opacity: 0; pointer-events: none; transition: opacity 0.35s; } #dark.on { opacity: 0.93; }
+#leave { position: fixed; left: 50%; bottom: max(18px, env(safe-area-inset-bottom)); transform: translateX(-50%); min-height: 46px; padding: 0 24px; border-radius: 10px; background: var(--glass); font-weight: 650; }
+#leave:hover { background: #f6f4ee; color: var(--ink); }
+body.riding #labels, body.riding #shop, body.riding #goal, body.riding #tools, body.riding #panel, body.riding #bar { display: none; }
+#gauge { position: fixed; left: 12px; bottom: 96px; width: 230px; padding: 9px 13px 11px; background: var(--glass); border-radius: 10px; font-weight: 600; } #gauge meter { display: block; width: 100%; height: 9px; margin-top: 5px; }
+#panel h3 small { font-weight: 500; color: var(--soft); font-size: 13px; margin-left: 6px; }
+#panel .row { display: grid; grid-template-columns: 1fr auto auto; gap: 0 6px; align-items: center; border-top: 1px solid var(--line); padding: 6px 0; margin-top: 6px; } #panel .row button { margin: 0; min-width: 62px; } #panel .row small { display: block; color: var(--soft); font-size: 12.5px; font-weight: 500; } #panel .row b { font-weight: 650; }
+#wind { transform-origin: center; }
+@media (max-width: 760px) { #gauge { bottom: auto; top: 104px; width: 180px; font-size: 13px; } #labels button { font-size: 12.5px; padding: 3px 8px 4px; } #labels button small { font-size: 11.5px; } }

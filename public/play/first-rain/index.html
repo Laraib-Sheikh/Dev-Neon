@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<!-- The /devsneongames/first-rain page is the one search engines should list. -->
+<meta name="robots" content="noindex">
+<title>First Rain — Dev Neon</title>
+<link rel="stylesheet" href="../afterworld/style.css">
+<link rel="stylesheet" href="../shared/realm/realm.css">
+<style>:root { --key: #f2a65e; }</style>
+<script type="importmap">{ "imports": { "three": "../shared/three-hd/three.module.min.js" } }</script>
+</head>
+<body>
+<canvas id="view" aria-label="First Rain, a 3D Mars colony game. Drag to move, scroll to zoom, and tap a square to build."></canvas>
+<div id="shade"></div>
+
+<div id="menu">
+  <h1>First Rain</h1>
+  <p id="menuText">Four people have landed in a dry crater on Mars. Give them air, water and food, then warm the whole planet until rain falls.</p>
+  <button id="play" type="button" disabled>Loading</button>
+  <p id="note"></p>
+</div>
+
+<script src="../shared/ads.js"></script>
+<script type="module" src="game.js"></script>
+</body>
+</html>

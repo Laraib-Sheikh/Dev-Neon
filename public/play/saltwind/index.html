@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<!-- The /devsneongames/saltwind page is the one search engines should list. -->
+<meta name="robots" content="noindex">
+<title>Saltwind — Dev Neon</title>
+<link rel="stylesheet" href="../afterworld/style.css">
+<link rel="stylesheet" href="../shared/realm/realm.css">
+<style>:root { --key: #7fd0c4; }</style>
+<script type="importmap">{ "imports": { "three": "../shared/three-hd/three.module.min.js" } }</script>
+</head>
+<body>
+<canvas id="view" aria-label="Saltwind, a 3D island trading game. Drag to move, scroll to zoom, and tap an island to trade."></canvas>
+<div id="shade"></div>
+
+<div id="menu">
+  <h1>Saltwind</h1>
+  <p id="menuText">One small ship, three hundred coins and islands nobody has mapped. Buy cheap, read the wind and build a trading fleet.</p>
+  <button id="play" type="button" disabled>Loading</button>
+  <p id="note"></p>
+</div>
+
+<script src="../shared/ads.js"></script>
+<script type="module" src="game.js"></script>
+</body>
+</html>
