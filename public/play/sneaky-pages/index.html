@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- The /devsneongames/sneaky-pages page is the one search engines should list. -->
+<meta name="robots" content="noindex">
+<title>Sneaky Pages — Dev Neon</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="page">
+  <header>
+    <button id="menu" type="button" aria-label="All pages"><svg viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg></button>
+    <button id="again" type="button" aria-label="Start this page again"><svg viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2-5l2 2M19 4v5h-5"/></svg></button>
+    <h1 id="number"></h1>
+    <button id="mute" type="button"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="waves" d="M16 9q2 3 0 6M18.5 6.5q4 5.5 0 11"/><path class="cross" d="M16.5 9.5l5 5m0-5l-5 5"/></svg></button>
+    <button id="hint" type="button">Hint</button>
+  </header>
+  <svg id="scene" viewBox="0 0 360 470" role="group" aria-label="Puzzle"></svg>
+  <p id="note" aria-live="polite"></p>
+  <section id="card" role="dialog" aria-labelledby="cardTitle" hidden></section>
+</main>
+<script src="../shared/ads.js"></script>
+<script src="levels.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

@@ -27,6 +27,30 @@ export type Game = {
 
 export const games: Game[] = [
   {
+    slug: "sneaky-pages",
+    name: "Sneaky Pages",
+    genre: "Puzzle",
+    tagline: "Twenty tricky brain teasers in a notebook, and the obvious answer is usually wrong.",
+    description:
+      "Light up six stubborn buttons, wake an owl, score a goal without touching the ball and make an elephant fly. Every page asks for something simple, but there is always a catch. Tap, drag, rub, turn things over and read the question twice. There is no timer, every page has a hint, and your progress is saved in this browser.",
+    cover: "/play/sneaky-pages/cover.jpg",
+    shareImage: "/play/sneaky-pages/share.png",
+    src: "/play/sneaky-pages/index.html",
+    controls: [
+      { input: "Tap or click", action: "Press things" },
+      { input: "Drag", action: "Move, pull or rub things" },
+      { input: "Tab, arrow keys and Enter", action: "Choose, move and use things" },
+      { input: "M", action: "Sound on or off" },
+    ],
+    tips: [
+      "Read the question slowly. Sometimes the answer is in the words.",
+      "Try to move everything. Things hide behind other things.",
+      "Stuck? Press Hint. You can also skip a page and come back later.",
+    ],
+    builtWith: ["SVG", "JavaScript", "Web Audio"],
+    isNew: true,
+  },
+  {
     slug: "afterworld",
     name: "Afterworld",
     genre: "Strategy",

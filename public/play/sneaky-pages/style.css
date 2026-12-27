@@ -1,0 +1,63 @@
+* { box-sizing: border-box; margin: 0; }
+:root { --ink: #2b2b38; --mark: #ffd84d; --blue: #2f6fd0; }
+html, body {
+  height: 100%; overflow: hidden; overscroll-behavior: none; background: #3f7f74; color: var(--ink);
+  font-family: "Chalkboard SE", "Comic Neue", "Comic Sans MS", "Trebuchet MS", sans-serif;
+  -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent;
+}
+[hidden] { display: none !important; }
+
+/* A squared exercise-book page, as tall as the window allows */
+#page {
+  position: relative; height: 100%; width: min(100vw, max(78vh, 370px)); width: min(100vw, max(78svh, 370px)); margin: 0 auto; display: flex; flex-direction: column;
+  background-color: #fffdf6;
+  background-image: linear-gradient(#dcebf7 1px, transparent 1px), linear-gradient(90deg, #dcebf7 1px, transparent 1px);
+  background-size: 22px 22px; box-shadow: 0 0 0 6px #2f6259;
+}
+header { display: flex; align-items: center; gap: 8px; padding: max(8px, env(safe-area-inset-top)) 10px 6px; border-bottom: 2px solid #f08a8a; }
+h1 { flex: 1; min-width: 0; text-align: center; font-size: 20px; white-space: nowrap; }
+button { font: inherit; font-weight: 700; color: var(--ink); cursor: pointer; }
+header button { flex: none; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 2.5px solid var(--ink); border-radius: 13px; background: #fff; }
+header svg { width: 24px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+header #hint { width: auto; padding: 0 13px; background: var(--mark); }
+button:hover { filter: brightness(0.95); }
+button:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+#mute .cross, #mute[aria-pressed="true"] .waves { display: none; }
+#mute[aria-pressed="true"] .cross { display: inline; }
+
+#scene { flex: 1; min-height: 0; width: 100%; touch-action: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+#scene text { stroke: none; fill: var(--ink); font-weight: 700; text-anchor: middle; dominant-baseline: central; }
+#scene .ask text { text-anchor: start; font-size: 21px; }
+#scene .plain, #scene .plain * { stroke: none; }
+.item { cursor: pointer; outline: none; }
+.item.drag { cursor: grab; }
+.item.held { cursor: grabbing; }
+.item:focus-visible { filter: drop-shadow(0 0 3px var(--blue)) drop-shadow(0 0 3px var(--blue)); }
+.item.glide { transition: transform 0.55s ease-in-out; }
+.item.slow { transition-duration: 1.4s; }
+.still { pointer-events: none; }
+.wrong { animation: shake 0.35s; }
+@keyframes shake { 25% { translate: -7px 0; } 50% { translate: 7px 0; } 75% { translate: -4px 0; } }
+.tick { stroke: #1f9d55; stroke-width: 20; stroke-dasharray: 400; animation: draw 0.45s ease-out; pointer-events: none; }
+@keyframes draw { from { stroke-dashoffset: 400; } }
+
+#note {
+  position: absolute; left: 50%; bottom: max(10px, env(safe-area-inset-bottom)); transform: translateX(-50%); width: max-content; max-width: calc(100% - 24px);
+  padding: 8px 16px; border-radius: 14px; background: var(--ink); color: #fff; font-size: 16px; text-align: center; pointer-events: none;
+}
+#note:empty { display: none; }
+
+#card {
+  position: absolute; left: 50%; bottom: max(14px, env(safe-area-inset-bottom)); transform: translateX(-50%); width: min(340px, calc(100% - 24px)); max-height: calc(100% - 80px); overflow: auto;
+  padding: 16px; border: 3px solid var(--ink); border-radius: 20px; background: #fff; text-align: center; font-size: 17px; line-height: 1.4;
+}
+#card h2 { font-size: 23px; }
+#card .row { display: flex; gap: 10px; margin-top: 12px; }
+#card .row button { flex: 1; min-height: 48px; padding: 0 8px; border: 2.5px solid var(--ink); border-radius: 14px; background: #fff; }
+#card .row .go { background: var(--mark); }
+#card .pages { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 12px; }
+#card .pages button { min-height: 44px; padding: 0; border: 2.5px solid var(--ink); border-radius: 12px; background: #fff; }
+#card .pages .solved { background: #bdeccb; }
+#card .pages .now { box-shadow: 0 0 0 3px var(--mark); }
+#card .pages :disabled { opacity: 0.35; cursor: default; filter: none; }
+@media (prefers-reduced-motion: reduce) { *, .item.glide { animation: none !important; transition: none !important; } }
