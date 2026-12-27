@@ -6,7 +6,7 @@ import { keepVote, myVote, saveGame, savedGames, visitorId } from "@/lib/deviceL
 import type { Game } from "@/lib/games";
 import { ratingOf, shortNumber, type GameStats, type Vote } from "@/lib/gameStats";
 
-type Props = Pick<Game, "slug" | "name" | "genre" | "src" | "controls"> & {
+type Props = Pick<Game, "slug" | "name" | "genre" | "controls"> & {
   feedback: boolean;
   counts: boolean;
   playing: boolean;
@@ -36,7 +36,7 @@ const base =
 const round = `${base} w-9 rounded-full sm:w-11`;
 const tint = (on: boolean) => (on ? "text-neon" : "text-paper");
 
-export default function GameBar({ slug, name, genre, src, controls, feedback, counts, playing, onFullscreen, onDone }: Props) {
+export default function GameBar({ slug, name, genre, controls, feedback, counts, playing, onFullscreen, onDone }: Props) {
   const [stats, setStats] = useState<GameStats | null>(null);
   const [vote, setVote] = useState<Vote>(null);
   const [saved, setSaved] = useState(false);
@@ -188,7 +188,7 @@ export default function GameBar({ slug, name, genre, src, controls, feedback, co
             <Icon name="fullscreen" />
           </button>
         ) : (
-          <a href={src} target="_blank" rel="noopener" title="Open full page" aria-label="Open the game on its own page" className={round}>
+          <a href={`/fullscreen/${slug}`} target="_blank" rel="noopener" title="Open full page" aria-label="Open the game on its own page" className={round}>
             <Icon name="fullscreen" />
           </a>
         )}

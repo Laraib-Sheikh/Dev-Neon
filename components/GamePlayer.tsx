@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useRef, useState } from "react";
 import GameBar from "@/components/GameBar";
+import GameFrame from "@/components/GameFrame";
 import type { Game } from "@/lib/games";
 import { rememberGame } from "@/lib/deviceList";
 
@@ -36,14 +37,7 @@ export default function GamePlayer({ slug, name, genre, src, cover, controls, fe
     <div className="overflow-hidden rounded-xl bg-[#10201a] ring-1 ring-white/10">
       <div ref={stage} className="relative w-full aspect-[5/8] sm:aspect-[16/10] max-h-[calc(100svh-11rem)] min-h-[380px] bg-night">
         {playing ? (
-          <iframe
-            ref={frame}
-            src={src}
-            title={`${name} game`}
-            allow="fullscreen; autoplay; gamepad"
-            onLoad={focusGame}
-            className="absolute inset-0 h-full w-full border-0"
-          />
+          <GameFrame ref={frame} slug={slug} name={name} src={src} counted={counts} />
         ) : (
           <button
             type="button"
@@ -77,7 +71,6 @@ export default function GamePlayer({ slug, name, genre, src, cover, controls, fe
         slug={slug}
         name={name}
         genre={genre}
-        src={src}
         controls={controls}
         feedback={feedback}
         counts={counts}

@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
+import ActivityChoice from "@/components/ActivityChoice";
+import { KEEP_DAYS } from "@/lib/activity";
 import GamesLayout from "@/app/devsneongames/layout";
 
 export const metadata: Metadata = {
   title: "Privacy Policy | Dev Neon Games",
-  description: "What Dev Neon Games stores on your device, how Google ads use cookies, and how to change your choices.",
+  description: "What Dev Neon Games stores on your device, what we record when you visit, how Google ads use cookies, and how to change your choices.",
   alternates: { canonical: "/privacy" },
 };
 
@@ -15,7 +17,7 @@ export default function PrivacyPage() {
     <GamesLayout>
       <article className="max-w-[68ch] leading-relaxed text-paper/80">
         <h1 className="font-display text-3xl font-semibold text-paper">Privacy policy</h1>
-        <p className="mt-2 text-sm text-paper/60">Last updated 24 December 2026</p>
+        <p className="mt-2 text-sm text-paper/60">Last updated 27 December 2026</p>
 
         <p className="mt-6">
           Dev Neon runs this website and its games. You can play without an account, and we never ask for your
@@ -25,7 +27,7 @@ export default function PrivacyPage() {
         <h2 className={heading}>What stays on your device</h2>
         <p>
           The games save your best scores, current level, sound setting, saved games, likes and recently played games in your
-          browser&apos;s local storage. Only likes and play counts are sent to us, as described below. You can remove it at any time by
+          browser&apos;s local storage. Only likes, play counts and activity statistics are sent to us, as described below. You can remove it at any time by
           clearing the site data in your browser.
         </p>
 
@@ -59,6 +61,25 @@ export default function PrivacyPage() {
           your approximate location, device type and browser. It does not use cookies, and we only see combined
           totals, not who you are.
         </p>
+
+        <h2 className={heading}>Activity statistics</h2>
+        <p>
+          We also keep our own record of how the site is used, so we can see which games people enjoy and which
+          links bring them here. Your browser makes a random number and keeps it in local storage. With that
+          number we record:
+        </p>
+        <ul className="mt-3 list-disc space-y-2 pl-5 marker:text-neon">
+          <li>the pages you open, the games you play, when, and how long you spend on each</li>
+          <li>the website, app or link tag that brought you here</li>
+          <li>your country, your type of device and your browser</li>
+        </ul>
+        <p className="mt-3">
+          This lets us see the visits of one browser as a list, but not your name or who you are. We do not store
+          your IP address with it. It is used for a short time to stop spam. The records are stored in a database run by
+          Upstash, only the site owner can see them, we do not use them for ads or sell them, and they are deleted
+          after about {KEEP_DAYS} days. You can turn this off for your browser here:
+        </p>
+        <ActivityChoice />
 
         <h2 className={heading}>Likes and play counts</h2>
         <p>

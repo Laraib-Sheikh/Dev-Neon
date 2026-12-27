@@ -8,9 +8,10 @@ const token = process.env.KV_REST_API_TOKEN ?? process.env.UPSTASH_REDIS_REST_TO
 
 export const statsReady = !!url && !!token;
 
-type Command = (string | number)[];
+export type Command = (string | number)[];
 
-async function run(commands: Command[]): Promise<number[]> {
+// Runs the commands as one transaction and returns the raw answers.
+export async function exec(commands: Command[]): Promise<unknown[]> {
   const res = await fetch(`${url!.replace(/\/$/, "")}/multi-exec`, {
     method: "POST",
     headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
@@ -22,9 +23,11 @@ async function run(commands: Command[]): Promise<number[]> {
   const rows: { result?: unknown; error?: string }[] = await res.json();
   return rows.map((r) => {
     if (r.error) throw new Error("store refused a command");
-    return Number(r.result ?? 0);
+    return r.result;
   });
 }
+
+const run = async (commands: Command[]) => (await exec(commands)).map((r) => Number(r ?? 0));
 
 // Runs the changes, then reads the new totals in the same transaction.
 async function withTotals(slug: string, changes: Command[]): Promise<GameStats> {

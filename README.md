@@ -25,6 +25,19 @@ npm run dev
 
 Open http://localhost:3000
 
+## Visitor activity
+
+`lib/activityTracker.ts` measures pages and playing time in the browser and sends them to
+`app/api/activity`. They are stored in the same Redis database as the play counts and deleted
+after 90 days. The owner reads them on the private page in `app/admin`.
+
+Run `node scripts/admin-password.mjs` to make the three settings it needs, then add them to
+`.env.local` and to Vercel (Settings, Environment Variables), and redeploy:
+
+- `ADMIN_EMAIL`
+- `ADMIN_PASSWORD_HASH`
+- `ADMIN_SESSION_SECRET`
+
 ## Editing content
 
 All copy for services, case studies, and pricing packages lives in one file:

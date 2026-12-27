@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Space_Grotesk, IBM_Plex_Sans, IBM_Plex_Mono } from "next/font/google";
-import { Analytics } from "@vercel/analytics/next";
-import { SpeedInsights } from "@vercel/speed-insights/next";
+import SiteStats from "@/components/SiteStats";
+import { statsReady } from "@/lib/statsStore";
 import "./globals.css";
 // PORTFOLIO HIDDEN: uncomment these two imports, and <Navbar /> and <Footer /> below.
 // import Navbar from "@/components/Navbar";
@@ -57,10 +57,7 @@ export default function RootLayout({
         {/* <Navbar /> */}
         <main>{children}</main>
         {/* <Footer /> */}
-        {/* Visitor counts. See them under Analytics in the Vercel dashboard. */}
-        <Analytics />
-        {/* Page speed scores. See them under Speed Insights in the Vercel dashboard. */}
-        <SpeedInsights />
+        <SiteStats activity={statsReady} />
       </body>
     </html>
   );
