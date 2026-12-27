@@ -7,7 +7,8 @@ import Logo from "@/components/Logo";
 const input =
   "mt-1.5 h-12 w-full rounded-lg bg-white/10 px-4 text-base text-paper focus:bg-white/15 focus-visible:outline-neon";
 
-export default function AdminLogin({ ready }: { ready: boolean }) {
+export default function AdminLogin({ problems }: { problems: string[] }) {
+  const ready = !problems.length;
   const router = useRouter();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -36,7 +37,7 @@ export default function AdminLogin({ ready }: { ready: boolean }) {
       <form method="post" onSubmit={submit} className="w-full max-w-[380px] rounded-xl bg-[#10201a] p-6 ring-1 ring-white/10 sm:p-8">
         <Logo size={36} />
         <h1 className="mt-4 font-display text-2xl font-semibold">Admin sign in</h1>
-        {!ready && <p className="mt-3 text-sm text-paper/75">Sign-in is not set up yet. Add the admin settings, then restart or redeploy the site.</p>}
+        {!ready && <p className="mt-3 text-sm text-paper/75">Sign-in is not set up yet. Missing or wrong: {problems.join(", ")}. Correct it in the site settings, then redeploy.</p>}
         <label className="mt-6 block text-sm font-medium">
           Email
           <input name="email" type="email" autoComplete="username" required maxLength={200} className={input} />

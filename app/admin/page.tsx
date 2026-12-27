@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { cookies } from "next/headers";
 import AdminDashboard from "@/components/admin/AdminDashboard";
 import AdminLogin from "@/components/admin/AdminLogin";
-import { adminReady, isAdmin } from "@/lib/adminAuth";
+import { adminProblems, isAdmin } from "@/lib/adminAuth";
 import { games } from "@/lib/games";
 import { statsReady } from "@/lib/statsStore";
 
@@ -21,7 +21,7 @@ export default function AdminPage() {
       {isAdmin(cookies()) ? (
         <AdminDashboard names={Object.fromEntries(games.map((g) => [g.slug, g.name]))} connected={statsReady} />
       ) : (
-        <AdminLogin ready={adminReady} />
+        <AdminLogin problems={adminProblems} />
       )}
     </div>
   );

@@ -5,12 +5,21 @@ import { limiter } from "@/lib/rateLimit";
 import { exec, statsReady } from "@/lib/statsStore";
 
 // Private settings. Make them with: node scripts/admin-password.mjs
-const email = process.env.ADMIN_EMAIL?.trim().toLowerCase() ?? "";
-const passwordHash = process.env.ADMIN_PASSWORD_HASH?.trim() ?? "";
-const secret = process.env.ADMIN_SESSION_SECRET?.trim() ?? "";
+// Forgives common paste mistakes: spaces, line breaks, quotes, or the whole NAME=value line.
+const setting = (name: string) =>
+  (process.env[name] ?? "").replace(/\s+/g, "").replace(new RegExp(`^${name}=`), "").replace(/^(["'])(.*)\1$/, "$2");
+const email = setting("ADMIN_EMAIL").toLowerCase();
+const passwordHash = setting("ADMIN_PASSWORD_HASH");
+const secret = setting("ADMIN_SESSION_SECRET");
 
 const [, N, r, p, salt, wanted] = /^scrypt:(\d+):(\d+):(\d+):([\w-]+):([\w-]+)$/.exec(passwordHash) ?? [];
-export const adminReady = !!email && !!wanted && secret.length >= 32;
+// Names of the settings that are missing or wrong. Never their values.
+export const adminProblems = [
+  !/^\S+@\S+\.\S+$/.test(email) && "ADMIN_EMAIL",
+  !wanted && "ADMIN_PASSWORD_HASH",
+  secret.length < 32 && "ADMIN_SESSION_SECRET",
+].filter((name): name is string => !!name);
+export const adminReady = !adminProblems.length;
 
 export const COOKIE = "devneon_session";
 const HOURS = 12;
