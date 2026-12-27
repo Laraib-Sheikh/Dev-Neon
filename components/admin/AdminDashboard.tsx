@@ -17,6 +17,9 @@ function time(ms: number) {
   const m = Math.floor(s / 60);
   return m < 60 ? `${m}m ${s % 60}s` : `${whole(Math.floor(m / 60))}h ${m % 60}m`;
 }
+const spent = (ms: number) => (ms < 1000 ? "Under 1s" : time(ms));
+const within = (ms: number) => spent(ms).replace("U", "u"); // in the middle of a sentence
+const many = (n: number, one: string) => `${whole(n)} ${one}${n === 1 ? "" : "s"}`;
 const clock = (t: number) => new Date(t).toLocaleTimeString("en", { hour: "numeric", minute: "2-digit" });
 const day = (t: number) => new Date(t).toLocaleDateString("en", { weekday: "short", day: "numeric", month: "short" });
 const moment = (t: number) => `${day(t)}, ${clock(t)}`;
@@ -44,13 +47,14 @@ function pageName(path: string, names: Names) {
 /* ---------- Dates ---------- */
 
 const midnight = (daysAgo: number, base = new Date()) => new Date(base.getFullYear(), base.getMonth(), base.getDate() - daysAgo).getTime();
-const presets: { name: string; range: () => Range }[] = [
-  { name: "Today", range: () => ({ from: midnight(0), to: midnight(-1) }) },
-  { name: "Yesterday", range: () => ({ from: midnight(1), to: midnight(0) }) },
-  { name: "7 days", range: () => ({ from: midnight(6), to: midnight(-1) }) },
-  { name: "30 days", range: () => ({ from: midnight(29), to: midnight(-1) }) },
-  { name: `${KEEP_DAYS} days`, range: () => ({ from: midnight(KEEP_DAYS - 1), to: midnight(-1) }) },
+const CUSTOM = "Choose dates";
+// "words" finishes the summary sentence: "3 visitors came ...".
+const presets: { name: string; words: string; range: () => Range }[] = [
+  { name: "Today", words: "today", range: () => ({ from: midnight(0), to: midnight(-1) }) },
+  { name: "Yesterday", words: "yesterday", range: () => ({ from: midnight(1), to: midnight(0) }) },
+  ...[7, 30, KEEP_DAYS].map((n) => ({ name: `Last ${n} days`, words: `in the last ${n} days`, range: () => ({ from: midnight(n - 1), to: midnight(-1) }) })),
 ];
+const shortDate = (t: number) => new Date(t).toLocaleDateString("en", { day: "numeric", month: "short" });
 const dateInput = (t: number) => new Date(t).toLocaleDateString("en-CA");
 const fromInput = (v: string, add = 0) => {
   const [y, m, d] = v.split("-").map(Number);
@@ -70,6 +74,38 @@ function Panel({ title, note, children }: { title: string; note?: ReactNode; chi
       {note && <p className="mt-1 max-w-[80ch] text-sm text-paper/65">{note}</p>}
       <div className="mt-3">{children}</div>
     </section>
+  );
+}
+
+type Bar = { id: string; name: string; value: number; shown: string; more?: string };
+
+// A ranked list. The bar under each name compares it with the biggest one.
+function Bars({ rows, empty }: { rows: Bar[]; empty: string }) {
+  const [all, setAll] = useState(false);
+  if (!rows.length) return <p className="py-2 text-sm text-paper/65">{empty}</p>;
+  const top = Math.max(1, ...rows.map((r) => r.value));
+  return (
+    <>
+      <ol className="grid gap-4">
+        {(all ? rows : rows.slice(0, 6)).map((r) => (
+          <li key={r.id} className="text-sm">
+            <div className="flex items-baseline justify-between gap-4">
+              <span className="min-w-0 break-words font-medium">{r.name}</span>
+              <span className="shrink-0 tabular-nums">{r.shown}</span>
+            </div>
+            <div aria-hidden className="mt-1.5 h-1.5 rounded-full bg-white/[0.07]">
+              <div className="h-full rounded-full bg-neon" style={{ width: r.value ? `max(6px, ${(r.value / top) * 100}%)` : 0 }} />
+            </div>
+            {r.more && <p className="mt-1.5 text-paper/65">{r.more}</p>}
+          </li>
+        ))}
+      </ol>
+      {rows.length > 6 && (
+        <button type="button" aria-expanded={all} onClick={() => setAll(!all)} className={`${quiet} mt-4`}>
+          {all ? "Show fewer" : `Show all ${whole(rows.length)}`}
+        </button>
+      )}
+    </>
   );
 }
 
@@ -112,7 +148,7 @@ function Table<T>({ rows, columns, id, empty, onPick }: { rows: T[]; columns: Co
 
 const measures = [
   { key: "visitors", name: "Visitors", show: whole },
-  { key: "plays", name: "Plays", show: whole },
+  { key: "plays", name: "Games started", show: whole },
   { key: "playMs", name: "Time played", show: time },
 ] as const;
 
@@ -122,51 +158,102 @@ function bucketName(key: string, long = false) {
   return new Date(fromInput(date)).toLocaleDateString("en", { day: "numeric", month: "short", ...(long && { weekday: "short" }) });
 }
 
+// Round steps for the scale: 1, 2, 5, 10... for counts, and whole minutes or hours for time.
+function scale(top: number, isTime: boolean) {
+  const steps = isTime
+    ? [15e3, 30e3, 60e3, 2 * 60e3, 5 * 60e3, 10 * 60e3, 15 * 60e3, 30 * 60e3, ...[1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000].map((h) => h * 36e5)]
+    : Array.from({ length: 21 }, (_, i) => [1, 2, 5][i % 3] * 10 ** Math.floor(i / 3));
+  const step = steps.find((x) => top / x <= 4) ?? top / 4;
+  return Array.from({ length: Math.max(1, Math.ceil(top / step)) + 1 }, (_, i) => i * step);
+}
+const tickName = (ms: number) => (ms === 0 ? "0" : ms < 60e3 ? `${ms / 1e3}s` : ms < 36e5 ? `${ms / 60e3}m` : `${whole(ms / 36e5)}h`);
+
 function Chart({ buckets }: { buckets: Bucket[] }) {
   const [measure, setMeasure] = useState<(typeof measures)[number]>(measures[0]);
   const [at, setAt] = useState<number | null>(null);
-  const top = Math.max(1, ...buckets.map((b) => b[measure.key]));
-  const over = at === null ? null : buckets[at];
-  const labels = Array.from(new Set([0, Math.floor((buckets.length - 1) / 2), buckets.length - 1]));
+  const highest = Math.max(0, ...buckets.map((b) => b[measure.key]));
+  const isTime = measure.key === "playMs";
+  const ticks = scale(highest, isTime);
+  const top = ticks[ticks.length - 1];
+  const few = buckets.length <= 7;
+  const every = few ? 1 : Math.ceil(buckets.length / 6);
+  const today = dateInput(Date.now());
 
   return (
-    <section className={`${card} p-4 sm:p-5`}>
+    <section className={`${card} min-w-0 p-4 sm:p-5`}>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h2 className="font-display text-lg font-semibold">
           {measure.name} by {buckets[0]?.key.includes(" ") ? "hour" : "day"}
         </h2>
-        <div className="flex gap-1">
+        <div className="flex rounded-lg bg-white/5">
           {measures.map((m) => (
-            <button key={m.key} type="button" aria-pressed={m === measure} onClick={() => setMeasure(m)} className={`${button} ${m === measure ? "bg-white/15 text-neon" : "text-paper/75 hover:bg-white/10"}`}>
+            <button key={m.key} type="button" aria-pressed={m === measure} onClick={() => setMeasure(m)} className={`${button} ${m === measure ? "bg-white/15" : "text-paper/70 hover:text-paper"}`}>
               {m.name}
             </button>
           ))}
         </div>
       </div>
-      <p aria-live="polite" className="mt-2 h-5 text-sm text-paper/75">
-        {over ? `${bucketName(over.key, true)}: ${measure.show(over[measure.key])}` : `Highest: ${measure.show(top === 1 && !buckets.some((b) => b[measure.key]) ? 0 : top)}`}
-      </p>
-      <div onPointerLeave={() => setAt(null)} className="mt-2 flex h-40 items-end border-b border-white/20">
-        {buckets.map((b, i) => (
-          <button
-            key={b.key}
-            type="button"
-            aria-label={`${bucketName(b.key, true)}: ${measure.show(b[measure.key])}`}
-            onPointerEnter={() => setAt(i)}
-            onFocus={() => setAt(i)}
-            onBlur={() => setAt(null)}
-            className="flex h-full min-w-0 flex-1 items-end justify-center px-px focus-visible:outline-neon"
-          >
-            <span
-              className={`block w-full max-w-6 rounded-t bg-neon ${at !== null && at !== i ? "opacity-50" : ""}`}
-              style={{ height: b[measure.key] ? `max(3px, ${(b[measure.key] / top) * 100}%)` : 0 }}
-            />
-          </button>
-        ))}
-      </div>
-      <div className="mt-1.5 flex justify-between text-xs text-paper/60">
-        {labels.map((i) => buckets[i] && <span key={i}>{bucketName(buckets[i].key)}</span>)}
-      </div>
+      {!highest ? (
+        <p className="grid h-40 place-items-center text-sm text-paper/65">
+          {{ visitors: "No visitors in these dates.", plays: "No games started in these dates.", playMs: "No playing time in these dates." }[measure.key]}
+        </p>
+      ) : (
+        <div className="mt-8 pl-9">
+          <div onPointerLeave={() => setAt(null)} className="relative flex h-48">
+            {ticks.map((t) => (
+              <div key={t} aria-hidden className={`pointer-events-none absolute inset-x-0 border-t ${t ? "border-white/[0.07]" : "border-white/25"}`} style={{ bottom: `${(t / top) * 100}%` }}>
+                <span className="absolute -left-9 w-7 -translate-y-1/2 text-right text-xs tabular-nums text-paper/60">{isTime ? tickName(t) : whole(t)}</span>
+              </div>
+            ))}
+            {buckets.map((b, i) => (
+              <button
+                key={b.key}
+                type="button"
+                aria-label={`${bucketName(b.key, true)}: ${many(b.visitors, "visitor")}, ${many(b.plays, "game")} started, ${time(b.playMs)} played`}
+                onPointerEnter={() => setAt(i)}
+                onFocus={() => setAt(i)}
+                onBlur={() => setAt(null)}
+                className={`relative flex h-full min-w-0 flex-1 items-end justify-center px-px focus-visible:outline-neon ${at === i ? "bg-white/5" : ""}`}
+              >
+                <span className="relative block w-full max-w-6 rounded-t bg-neon" style={{ height: b[measure.key] ? `max(3px, ${(b[measure.key] / top) * 100}%)` : 0 }}>
+                  {few && at !== i && b[measure.key] > 0 && (
+                    <span className="absolute bottom-full left-1/2 mb-1 -translate-x-1/2 whitespace-nowrap text-sm font-semibold">{measure.show(b[measure.key])}</span>
+                  )}
+                </span>
+                {at === i && (
+                  <span className={`pointer-events-none absolute top-0 z-10 whitespace-nowrap rounded-lg bg-[#22382f] px-3 py-2 text-left text-sm shadow-lg ring-1 ring-white/15 ${i < buckets.length / 2 ? "left-full ml-1" : "right-full mr-1"}`}>
+                    <span className="block font-semibold">{bucketName(b.key, true)}</span>
+                    <span className="block text-paper/80">{many(b.visitors, "visitor")}</span>
+                    <span className="block text-paper/80">{many(b.plays, "game")} started</span>
+                    <span className="block text-paper/80">{time(b.playMs)} played</span>
+                  </span>
+                )}
+              </button>
+            ))}
+          </div>
+          <div aria-hidden className="mt-2 flex h-8 text-xs text-paper/65">
+            {buckets.map((b, i) => (
+              <span key={b.key} className="flex min-w-0 flex-1 justify-center">
+                {i % every === 0 && (
+                  <span className="whitespace-nowrap text-center">
+                    {few && !b.key.includes(" ") && (
+                      <span className="block font-medium text-paper/85">{b.key === today ? "Today" : new Date(fromInput(b.key)).toLocaleDateString("en", { weekday: "short" })}</span>
+                    )}
+                    {few && !b.key.includes(" ") ? (
+                      <>
+                        <span className="hidden sm:inline">{bucketName(b.key)}</span>
+                        <span className="sm:hidden">{Number(b.key.slice(8))}</span>
+                      </>
+                    ) : (
+                      bucketName(b.key)
+                    )}
+                  </span>
+                )}
+              </span>
+            ))}
+          </div>
+        </div>
+      )}
     </section>
   );
 }
@@ -201,9 +288,9 @@ function Timeline({ visitor, range, names, onBack, load }: { visitor: VisitorRow
       </p>
       <Tiles
         items={[
-          ["Time on site", time(visitor.ms)],
+          ["Time on site", spent(visitor.ms)],
           ["Time played", time(visitor.playMs)],
-          ["Plays", whole(visitor.plays)],
+          ["Games started", whole(visitor.plays)],
           ["Pages opened", whole(visitor.views)],
         ]}
       />
@@ -224,7 +311,7 @@ function Timeline({ visitor, range, names, onBack, load }: { visitor: VisitorRow
                     {e.kind === "view" && <span className="block break-words text-paper/55">{e.name}</span>}
                     {e.source && <span className="block text-paper/70">Visit began here, from {e.source}{e.campaign && ` (${e.campaign})`}</span>}
                   </span>
-                  <span className="tabular-nums">{time(e.ms)}</span>
+                  <span className="tabular-nums">{spent(e.ms)}</span>
                 </li>
               ))}
             </ol>
@@ -235,12 +322,13 @@ function Timeline({ visitor, range, names, onBack, load }: { visitor: VisitorRow
   );
 }
 
-const Tiles = ({ items }: { items: [string, string][] }) => (
-  <dl className={`my-4 grid grid-cols-2 gap-3 ${items.length > 4 ? "sm:grid-cols-3 xl:grid-cols-6" : "sm:grid-cols-4"}`}>
-    {items.map(([name, value]) => (
-      <div key={name} className={`${card} flex flex-col p-4`}>
-        <dt className="text-sm text-paper/65">{name}</dt>
-        <dd className="mt-1 text-2xl font-semibold">{value}</dd>
+const Tiles = ({ items }: { items: [name: string, value: string, more?: string][] }) => (
+  <dl className="my-5 grid grid-cols-2 gap-3 lg:grid-cols-4">
+    {items.map(([name, value, more]) => (
+      <div key={name} className={`${card} p-4 sm:p-5`}>
+        <dt className="text-sm text-paper/75">{name}</dt>
+        <dd className="mt-1 text-3xl font-semibold">{value}</dd>
+        {more && <dd className="mt-1 text-sm text-paper/60">{more}</dd>}
       </div>
     ))}
   </dl>
@@ -252,7 +340,7 @@ type Load = <T>(range: Range, visitor?: string) => Promise<T>;
 
 export default function AdminDashboard({ names, connected }: { names: Names; connected: boolean }) {
   const router = useRouter();
-  const [preset, setPreset] = useState("7 days");
+  const [preset, setPreset] = useState("Last 7 days");
   const [range, setRange] = useState<Range | null>(null);
   const [report, setReport] = useState<ActivityReport | null>(null);
   const [visitor, setVisitor] = useState<VisitorRow | null>(null);
@@ -301,7 +389,7 @@ export default function AdminDashboard({ names, connected }: { names: Names; con
   };
   const setDates = (first: string, last: string) => {
     if (!first || !last) return;
-    pick("", first <= last ? { from: fromInput(first), to: fromInput(last, 1) } : { from: fromInput(last), to: fromInput(first, 1) });
+    pick(CUSTOM, first <= last ? { from: fromInput(first), to: fromInput(last, 1) } : { from: fromInput(last), to: fromInput(first, 1) });
   };
   const refresh = () => {
     const p = presets.find((x) => x.name === preset);
@@ -314,13 +402,22 @@ export default function AdminDashboard({ names, connected }: { names: Names; con
   };
 
   const t = report?.totals;
+  const words = presets.find((p) => p.name === preset)?.words ?? "in the dates you chose";
   const limits = useMemo(() => ({ min: dateInput(midnight(KEEP_DAYS - 1)), max: dateInput(Date.now()) }), []);
 
   return (
     <div className="mx-auto max-w-[1280px] px-3 pb-16 pt-5 sm:px-6">
       <header className="flex items-center justify-between gap-3">
-        <h1 className="font-display text-2xl font-semibold">Visitor activity</h1>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+          <h1 className="font-display text-2xl font-semibold">Visitor activity</h1>
+          {t && (
+            <p className="flex items-center gap-2 text-sm text-paper/75">
+              <span aria-hidden className={`h-2 w-2 rounded-full ${t.activeNow ? "bg-neon" : "bg-white/30"}`} />
+              {t.activeNow ? `${whole(t.activeNow)} on the site now` : "Nobody on the site now"}
+            </p>
+          )}
+        </div>
+        <div className="flex shrink-0 gap-2">
           <button type="button" onClick={refresh} disabled={busy} className={quiet}>{busy ? "Loading..." : "Refresh"}</button>
           <button type="button" onClick={signOut} className={quiet}>Sign out</button>
         </div>
@@ -336,11 +433,21 @@ export default function AdminDashboard({ names, connected }: { names: Names; con
               {p.name}
             </button>
           ))}
-          <div className="flex items-center gap-2 text-sm text-paper/70">
-            <input type="date" aria-label="First day" {...limits} value={dateInput(range.from)} onChange={(e) => setDates(e.target.value, dateInput(range.to - 1))} className="h-10 min-w-0 rounded-lg bg-white/10 px-2.5 text-paper focus-visible:outline-neon" />
-            to
-            <input type="date" aria-label="Last day" {...limits} value={dateInput(range.to - 1)} onChange={(e) => setDates(dateInput(range.from), e.target.value)} className="h-10 min-w-0 rounded-lg bg-white/10 px-2.5 text-paper focus-visible:outline-neon" />
-          </div>
+          <button type="button" aria-pressed={preset === CUSTOM} onClick={() => setPreset(CUSTOM)} className={`${button} ${preset === CUSTOM ? "bg-neon text-night" : "bg-white/10 hover:bg-white/20"}`}>
+            {CUSTOM}
+          </button>
+          {preset === CUSTOM ? (
+            <div className="flex items-center gap-2 text-sm text-paper/70">
+              <input type="date" aria-label="First day" {...limits} value={dateInput(range.from)} onChange={(e) => setDates(e.target.value, dateInput(range.to - 1))} className="h-10 min-w-0 rounded-lg bg-white/10 px-2.5 text-paper focus-visible:outline-neon" />
+              to
+              <input type="date" aria-label="Last day" {...limits} value={dateInput(range.to - 1)} onChange={(e) => setDates(dateInput(range.from), e.target.value)} className="h-10 min-w-0 rounded-lg bg-white/10 px-2.5 text-paper focus-visible:outline-neon" />
+            </div>
+          ) : (
+            <span className="px-1 text-sm text-paper/65">
+              {shortDate(range.from)}
+              {shortDate(range.from) !== shortDate(range.to - 1) && ` to ${shortDate(range.to - 1)}`}
+            </span>
+          )}
         </div>
       )}
 
@@ -351,21 +458,18 @@ export default function AdminDashboard({ names, connected }: { names: Names; con
       ) : (
         report && t && (
           <div className={busy ? "opacity-60 transition-opacity" : "transition-opacity"}>
+            <p className="mt-7 max-w-[70ch] font-display text-xl font-semibold leading-snug sm:text-2xl">
+              {t.visitors ? `${many(t.visitors, "visitor")} came ${words}. ` : `No visitors ${words}.`}
+              {t.visitors > 0 && (t.plays ? `They started ${many(t.plays, "game")}.` : "No games were started.")}
+            </p>
             <Tiles
               items={[
-                ["Visitors", whole(t.visitors)],
-                ["On the site now", whole(t.activeNow)],
-                ["Plays", whole(t.plays)],
-                ["Time played", time(t.playMs)],
-                ["Pages opened", whole(t.views)],
-                ["Time on site", time(t.ms)],
+                ["Visitors", whole(t.visitors), "Each browser counts once"],
+                ["Pages opened", whole(t.views), t.visitors ? `${(t.views / t.visitors).toLocaleString("en", { maximumFractionDigits: 1 })} per visitor` : undefined],
+                ["Average time on site", t.visitors ? spent(t.ms / t.visitors) : "-", t.ms >= 1000 ? `${time(t.ms)} in total` : undefined],
+                ["Games started", whole(t.plays), t.plays ? `${spent(t.playMs)} played in total` : "No playing time yet"],
               ]}
             />
-            <p className="mb-4 max-w-[90ch] text-sm text-paper/65">
-              A visitor is one browser, not a named person. The same person on a phone and a laptop counts as two. Times are in your
-              own time zone. Only time with the page on screen and in use is counted. Your own visits in this browser are left out,
-              some ad blockers hide visitors, and activity is deleted after {KEEP_DAYS} days.
-            </p>
             {report.dayFull && (
               <p className={`${card} mb-4 p-4 text-sm`}>One of these days reached its storage limit, so some later activity that day is missing.</p>
             )}
@@ -373,97 +477,105 @@ export default function AdminDashboard({ names, connected }: { names: Names; con
             <div className="grid gap-4">
               <Chart buckets={report.buckets} />
 
-              <Panel title="Visitors" note={`Newest first. Choose a visitor to see everything they did.${t.visitors > MAX_VISITORS ? ` Showing the latest ${whole(MAX_VISITORS)}.` : ""}`}>
+              <div className="grid gap-4 lg:grid-cols-2">
+                <Panel title="Most played games">
+                  <Bars
+                    empty="No games were started in these dates."
+                    rows={report.games.map((g) => ({
+                      id: g.slug,
+                      name: names[g.slug] ?? g.slug,
+                      value: g.ms,
+                      shown: spent(g.ms),
+                      more: `Started ${many(g.plays, "time")} by ${many(g.visitors, "visitor")}. Average ${within(g.ms / g.plays)}, longest ${within(g.longest)}.`,
+                    }))}
+                  />
+                </Panel>
+                <Panel title="Where visitors came from">
+                  <Bars
+                    empty="No visits in these dates."
+                    rows={report.sources.map((x) => ({
+                      id: `${x.name}|${x.campaign}`,
+                      name: x.campaign ? `${x.name} (${x.campaign})` : x.name,
+                      value: x.visitors,
+                      shown: many(x.visitors, "visitor"),
+                      more: `${many(x.visits, "visit")}, ${many(x.plays, "game")} started${x.plays ? `, ${within(x.playMs)} played` : ""}.`,
+                    }))}
+                  />
+                  <details className="mt-4 text-sm text-paper/65">
+                    <summary className="cursor-pointer hover:text-paper focus-visible:outline-neon">Why does it say &ldquo;{DIRECT}&rdquo;?</summary>
+                    <p className="mt-2 max-w-[70ch]">
+                      Apps often hide where a visitor came from. To be sure, put a tag on the links you share, for example{" "}
+                      <code className="break-all text-paper/85">/?utm_source=youtube&amp;utm_campaign=video-name</code>.
+                    </p>
+                  </details>
+                </Panel>
+              </div>
+
+              <Panel title="Each visitor" note={`Newest first. Choose one to see everything they did.${t.visitors > MAX_VISITORS ? ` Showing the latest ${whole(MAX_VISITORS)}.` : ""}`}>
                 <Table
                   rows={report.visitors}
                   id={(v) => v.id}
                   empty="No visitors in these dates."
                   onPick={setVisitor}
                   columns={[
-                    { head: "Visitor", cell: (v) => <button type="button" onClick={(e) => { e.stopPropagation(); setVisitor(v); }} className="font-medium text-neon underline-offset-4 hover:underline focus-visible:outline-neon">{label(v.id)}</button> },
+                    {
+                      head: "Visitor",
+                      cell: (v) => (
+                        <>
+                          <button type="button" onClick={(e) => { e.stopPropagation(); setVisitor(v); }} className="font-medium text-neon underline-offset-4 hover:underline focus-visible:outline-neon">{label(v.id)}</button>
+                          <span className="block text-paper/65">{[v.country ? country(v.country) : "Country unknown", v.device, v.browser].filter(Boolean).join(", ")}</span>
+                        </>
+                      ),
+                    },
                     { head: "Last seen", cell: (v) => moment(v.last) },
-                    { head: "Games played", cell: (v) => v.games.slice(0, 2).map((g) => names[g] ?? g).join(", ") + (v.games.length > 2 ? ` +${v.games.length - 2}` : "") || "None" },
-                    { head: "Time played", number: true, cell: (v) => time(v.playMs) },
-                    { head: "Time on site", number: true, cell: (v) => time(v.ms) },
-                    { head: "Pages", number: true, cell: (v) => whole(v.views) },
                     { head: "Came from", cell: (v) => v.source },
-                    { head: "Country", cell: (v) => country(v.country) },
-                    { head: "Device", cell: (v) => [v.device, v.browser].filter(Boolean).join(", ") },
+                    {
+                      head: "Games played",
+                      cell: (v) =>
+                        v.games.length ? (
+                          <>
+                            {v.games.slice(0, 2).map((g) => names[g] ?? g).join(", ")}
+                            {v.games.length > 2 && ` +${v.games.length - 2}`}
+                            <span className="block text-paper/65">{spent(v.playMs)} played</span>
+                          </>
+                        ) : (
+                          <span className="text-paper/65">None</span>
+                        ),
+                    },
+                    { head: "Time on site", number: true, cell: (v) => <>{spent(v.ms)}<span className="block text-paper/65">{many(v.views, "page")}</span></> },
                   ]}
                 />
               </Panel>
 
-              <Panel title="Games" note="Most played time first.">
-                <Table
-                  rows={report.games}
-                  id={(g) => g.slug}
-                  empty="No games played in these dates."
-                  columns={[
-                    { head: "Game", cell: (g) => names[g.slug] ?? g.slug },
-                    { head: "Plays", number: true, cell: (g) => whole(g.plays) },
-                    { head: "Visitors", number: true, cell: (g) => whole(g.visitors) },
-                    { head: "Time played", number: true, cell: (g) => time(g.ms) },
-                    { head: "Average play", number: true, cell: (g) => time(g.ms / g.plays) },
-                    { head: "Longest play", number: true, cell: (g) => time(g.longest) },
-                  ]}
-                />
-              </Panel>
-
-              <Panel
-                title="Where visitors came from"
-                note={
-                  <>
-                    Apps often hide this, and then it says &ldquo;{DIRECT}&rdquo;. Put a tag on the links you share to be sure, for example{" "}
-                    <code className="break-all text-paper/85">/?utm_source=youtube&amp;utm_campaign=video-name</code>.
-                  </>
-                }
-              >
-                <Table
-                  rows={report.sources}
-                  id={(s) => `${s.name}|${s.campaign}`}
-                  empty="No visits in these dates."
-                  columns={[
-                    { head: "Place", cell: (s) => s.name },
-                    { head: "Campaign", cell: (s) => s.campaign || "-" },
-                    { head: "Visitors", number: true, cell: (s) => whole(s.visitors) },
-                    { head: "Visits", number: true, cell: (s) => whole(s.visits) },
-                    { head: "Plays", number: true, cell: (s) => whole(s.plays) },
-                    { head: "Time played", number: true, cell: (s) => time(s.playMs) },
-                  ]}
-                />
-              </Panel>
-
-              <Panel title="Pages" note="The time on a game's page includes the time spent playing there.">
-                <Table
-                  rows={report.pages}
-                  id={(p) => p.path}
+              <Panel title="Most opened pages">
+                <Bars
                   empty="No pages opened in these dates."
-                  columns={[
-                    { head: "Page", cell: (p) => pageName(p.path, names) },
-                    { head: "Address", cell: (p) => <span className="text-paper/65">{p.path}</span> },
-                    { head: "Opened", number: true, cell: (p) => whole(p.views) },
-                    { head: "Visitors", number: true, cell: (p) => whole(p.visitors) },
-                    { head: "Total time", number: true, cell: (p) => time(p.ms) },
-                    { head: "Average time", number: true, cell: (p) => time(p.ms / p.views) },
-                  ]}
+                  rows={report.pages.map((p) => ({
+                    id: p.path,
+                    name: pageName(p.path, names),
+                    value: p.views,
+                    shown: `Opened ${many(p.views, "time")}`,
+                    more: `${many(p.visitors, "visitor")}, average ${within(p.ms / p.views)}${p.views > 1 ? `, ${within(p.ms)} in total` : ""}.`,
+                  }))}
                 />
               </Panel>
-
               <div className="grid gap-4 md:grid-cols-3">
                 {([["Countries", report.countries], ["Devices", report.devices], ["Browsers", report.browsers]] as const).map(([title, rows]) => (
                   <Panel key={title} title={title}>
-                    <Table
-                      rows={rows}
-                      id={(r) => r.name}
-                      empty="Nothing yet."
-                      columns={[
-                        { head: "Name", cell: (r) => (title === "Countries" ? country(r.name) : r.name) },
-                        { head: "Visitors", number: true, cell: (r) => whole(r.visitors) },
-                      ]}
-                    />
+                    <Bars empty="No visitors in these dates." rows={rows.map((r) => ({ id: r.name, name: title === "Countries" ? country(r.name) : r.name, value: r.visitors, shown: many(r.visitors, "visitor") }))} />
                   </Panel>
                 ))}
               </div>
+
+              <details className={`${card} p-4 text-sm text-paper/75 sm:p-5`}>
+                <summary className="cursor-pointer font-medium text-paper focus-visible:outline-neon">How these numbers are counted</summary>
+                <ul className="mt-3 grid max-w-[80ch] list-disc gap-1.5 pl-5">
+                  <li>A visitor is one browser, not a named person. The same person on a phone and a laptop counts as two.</li>
+                  <li>Time only counts while the page is on screen and in use. Time on a game&rsquo;s page includes playing there.</li>
+                  <li>Your own visits in this browser are left out. Some ad blockers hide visitors.</li>
+                  <li>Times are in your own time zone. Activity is deleted after {KEEP_DAYS} days.</li>
+                </ul>
+              </details>
             </div>
           </div>
         )
