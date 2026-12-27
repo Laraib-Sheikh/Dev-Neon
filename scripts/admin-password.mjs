@@ -3,7 +3,23 @@
 // a strong one is made and shown once, only in this window.
 import { spawnSync } from "node:child_process";
 import { randomBytes, randomInt, scryptSync } from "node:crypto";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { createInterface } from "node:readline";
+
+// The settings are kept in .env.local, which git ignores. Copy one again with:
+//   node scripts/admin-password.mjs copy hash     (or: email, secret)
+const FILE = ".env.local";
+const NAMES = { email: "ADMIN_EMAIL", hash: "ADMIN_PASSWORD_HASH", secret: "ADMIN_SESSION_SECRET" };
+const saved = () => (existsSync(FILE) ? readFileSync(FILE, "utf8").split(/\r?\n/) : []);
+const copy = (text) => process.platform === "win32" && spawnSync("clip", { input: text }).status === 0;
+
+if (process.argv[2] === "copy") {
+  const name = NAMES[process.argv[3]];
+  const value = name && saved().find((l) => l.startsWith(`${name}=`))?.slice(name.length + 1);
+  if (!value) console.log("Not found. Run this first: node scripts/admin-password.mjs");
+  else console.log(copy(value) ? `COPIED. Paste it (Ctrl+V) into the VALUE box of ${name} in Vercel.` : value);
+  process.exit(value ? 0 : 1);
+}
 
 if (!process.stdin.isTTY) {
   console.error("Please run this in a normal terminal window.");
@@ -14,7 +30,12 @@ let hidden = false;
 const rl = createInterface({ input: process.stdin, output: process.stdout, terminal: true });
 const write = rl._writeToOutput.bind(rl);
 rl._writeToOutput = (text) => !hidden && write(text);
-rl.on("SIGINT", () => process.exit(1));
+// People press Ctrl+C to copy. Once a password is made, that copies it instead of stopping the script.
+let made = "";
+rl.on("SIGINT", () => {
+  if (!made) process.exit(1);
+  if (copy(made)) write("\nPassword copied. Paste it somewhere safe, then press Enter here. ");
+});
 
 const ask = (question, secret = false) =>
   new Promise((done) => {
@@ -42,9 +63,10 @@ let password;
 for (;;) {
   password = await ask("Password: ", true);
   if (!password) {
-    password = make();
+    password = made = make();
     console.log(`\nYOUR PASSWORD:  ${password}\n\nWrite it down now. It is not shown again after you close this window.`);
     await ask("Press Enter when you have saved it. ");
+    made = "";
     break;
   }
   if (password.length < 12) console.log("Too short. Use at least 12 characters. Four or five random words work well.");
@@ -63,20 +85,17 @@ const settings = [
   ["ADMIN_SESSION_SECRET", randomBytes(32).toString("base64url")],
 ];
 
+const lines = settings.map(([name, value]) => `${name}=${value}`);
+const others = saved().filter((l) => l && !Object.values(NAMES).some((name) => l.startsWith(`${name}=`)));
+writeFileSync(FILE, [...others, ...lines].join("\n") + "\n");
+
 console.log(`
-Add these three in Vercel (Settings, Environment Variables, Production), then redeploy.
-For local use, put the same lines in .env.local. Do not share them.
+DONE. The three settings are saved in ${FILE} on this computer. Do not share that file.
+Copy each one into Vercel (Settings, Environment Variables, Production):
 
-${settings.map(([name, value]) => `${name}=${value}`).join("\n")}
-`);
+  node scripts/admin-password.mjs copy email
+  node scripts/admin-password.mjs copy hash
+  node scripts/admin-password.mjs copy secret
 
-// On Windows, hand over one value at a time, ready to paste.
-if (process.platform === "win32") {
-  for (const [i, [name, value]] of settings.entries()) {
-    if (spawnSync("clip", { input: value }).status !== 0) break;
-    console.log(`${i + 1} of 3. Copied. In Vercel, type the name ${name} and paste (Ctrl+V) into the value box.`);
-    await ask(i < 2 ? "   Press Enter for the next one. " : "   Press Enter to finish. ");
-  }
-  console.log("Done. Now redeploy the site in Vercel.");
-}
+Then redeploy. Do not run the setup again: a new run makes a new password.`);
 rl.close();
