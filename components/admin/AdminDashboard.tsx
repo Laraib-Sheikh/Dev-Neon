@@ -2,47 +2,17 @@
 
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import GamesManager from "@/components/admin/GamesManager";
+import LiveView from "@/components/admin/LiveView";
+import {
+  Bars, button, card, clock, country, day, label, many, moment, pageName, Panel, quiet, spent, Table, Tiles, time, whole, within,
+  type AdminGame, type Call, type Names,
+} from "@/components/admin/parts";
 import { DIRECT, KEEP_DAYS, MAX_VISITORS, type ActivityEvent, type ActivityReport, type Bucket, type VisitorRow } from "@/lib/activity";
 import { setActivityOff } from "@/lib/activityTracker";
+import { saveCsv } from "@/lib/csv";
 
-type Names = Record<string, string>;
 type Range = { from: number; to: number };
-
-/* ---------- Words and numbers ---------- */
-
-const whole = (n: number) => n.toLocaleString("en");
-function time(ms: number) {
-  const s = Math.round(ms / 1000);
-  if (s < 60) return `${s}s`;
-  const m = Math.floor(s / 60);
-  return m < 60 ? `${m}m ${s % 60}s` : `${whole(Math.floor(m / 60))}h ${m % 60}m`;
-}
-const spent = (ms: number) => (ms < 1000 ? "Under 1s" : time(ms));
-const within = (ms: number) => spent(ms).replace("U", "u"); // in the middle of a sentence
-const many = (n: number, one: string) => `${whole(n)} ${one}${n === 1 ? "" : "s"}`;
-const clock = (t: number) => new Date(t).toLocaleTimeString("en", { hour: "numeric", minute: "2-digit" });
-const day = (t: number) => new Date(t).toLocaleDateString("en", { weekday: "short", day: "numeric", month: "short" });
-const moment = (t: number) => `${day(t)}, ${clock(t)}`;
-const label = (id: string) => `Visitor ${id.slice(0, 6).toUpperCase()}`;
-
-const regions = new Intl.DisplayNames("en", { type: "region" });
-const country = (code?: string) => {
-  if (!code || code === "Unknown") return "Unknown";
-  try {
-    return regions.of(code) ?? code;
-  } catch {
-    return code;
-  }
-};
-
-function pageName(path: string, names: Names) {
-  if (path === "/") return "Home page";
-  const [where, query] = path.split("?genre=");
-  if (query) return `${query[0].toUpperCase()}${query.slice(1)} games`;
-  const [, folder, slug] = where.split("/");
-  if (slug && names[slug]) return folder === "fullscreen" ? `${names[slug]} (full screen)` : `${names[slug]} page`;
-  return ({ "/devsneongames": "All games", "/about": "About", "/privacy": "Privacy policy" } as Names)[where] ?? where;
-}
 
 /* ---------- Dates ---------- */
 
@@ -61,90 +31,7 @@ const fromInput = (v: string, add = 0) => {
   return new Date(y, m - 1, d + add).getTime();
 };
 
-/* ---------- Pieces ---------- */
-
-const card = "rounded-xl bg-[#10201a] ring-1 ring-white/10";
-const button = "h-10 rounded-lg px-3.5 text-sm font-medium transition-colors focus-visible:outline-neon";
-const quiet = `${button} bg-white/10 hover:bg-white/20`;
-
-function Panel({ title, note, children }: { title: string; note?: ReactNode; children: ReactNode }) {
-  return (
-    <section className={`${card} min-w-0 p-4 sm:p-5`}>
-      <h2 className="font-display text-lg font-semibold">{title}</h2>
-      {note && <p className="mt-1 max-w-[80ch] text-sm text-paper/65">{note}</p>}
-      <div className="mt-3">{children}</div>
-    </section>
-  );
-}
-
-type Bar = { id: string; name: string; value: number; shown: string; more?: string };
-
-// A ranked list. The bar under each name compares it with the biggest one.
-function Bars({ rows, empty }: { rows: Bar[]; empty: string }) {
-  const [all, setAll] = useState(false);
-  if (!rows.length) return <p className="py-2 text-sm text-paper/65">{empty}</p>;
-  const top = Math.max(1, ...rows.map((r) => r.value));
-  return (
-    <>
-      <ol className="grid gap-4">
-        {(all ? rows : rows.slice(0, 6)).map((r) => (
-          <li key={r.id} className="text-sm">
-            <div className="flex items-baseline justify-between gap-4">
-              <span className="min-w-0 break-words font-medium">{r.name}</span>
-              <span className="shrink-0 tabular-nums">{r.shown}</span>
-            </div>
-            <div aria-hidden className="mt-1.5 h-1.5 rounded-full bg-white/[0.07]">
-              <div className="h-full rounded-full bg-neon" style={{ width: r.value ? `max(6px, ${(r.value / top) * 100}%)` : 0 }} />
-            </div>
-            {r.more && <p className="mt-1.5 text-paper/65">{r.more}</p>}
-          </li>
-        ))}
-      </ol>
-      {rows.length > 6 && (
-        <button type="button" aria-expanded={all} onClick={() => setAll(!all)} className={`${quiet} mt-4`}>
-          {all ? "Show fewer" : `Show all ${whole(rows.length)}`}
-        </button>
-      )}
-    </>
-  );
-}
-
-type Column<T> = { head: string; cell: (row: T) => ReactNode; number?: boolean };
-
-function Table<T>({ rows, columns, id, empty, onPick }: { rows: T[]; columns: Column<T>[]; id: (row: T) => string; empty: string; onPick?: (row: T) => void }) {
-  const [shown, setShown] = useState(15);
-  if (!rows.length) return <p className="py-3 text-sm text-paper/65">{empty}</p>;
-  const side = (c: Column<T>) => (c.number ? "text-right tabular-nums" : "text-left");
-  return (
-    <>
-      <div className="overflow-x-auto" tabIndex={0} role="group" aria-label="Table, scroll sideways for more">
-        <table className="w-full whitespace-nowrap text-sm">
-          <thead>
-            <tr className="text-paper/60">
-              {columns.map((c) => (
-                <th key={c.head} scope="col" className={`border-b border-white/10 py-2 pr-5 font-medium last:pr-1 ${side(c)}`}>{c.head}</th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {rows.slice(0, shown).map((row) => (
-              <tr key={id(row)} onClick={onPick && (() => onPick(row))} className={onPick ? "cursor-pointer hover:bg-white/5" : ""}>
-                {columns.map((c) => (
-                  <td key={c.head} className={`border-b border-white/5 py-2.5 pr-5 last:pr-1 ${side(c)}`}>{c.cell(row)}</td>
-                ))}
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      {rows.length > shown && (
-        <button type="button" onClick={() => setShown(shown + 50)} className={`${quiet} mt-3`}>
-          Show more ({whole(rows.length - shown)} left)
-        </button>
-      )}
-    </>
-  );
-}
+/* ---------- Charts ---------- */
 
 const measures = [
   { key: "visitors", name: "Visitors", show: whole },
@@ -168,13 +55,56 @@ function scale(top: number, isTime: boolean) {
 }
 const tickName = (ms: number) => (ms === 0 ? "0" : ms < 60e3 ? `${ms / 1e3}s` : ms < 36e5 ? `${ms / 60e3}m` : `${whole(ms / 36e5)}h`);
 
-function Chart({ buckets }: { buckets: Bucket[] }) {
-  const [measure, setMeasure] = useState<(typeof measures)[number]>(measures[0]);
+type Column = { key: string; name: string; value: number; shown: string; tip: string[]; under?: ReactNode };
+
+// Columns on a scale. Pointing at one shows its details.
+function Plot({ columns, isTime = false, height, showValues = false }: { columns: Column[]; isTime?: boolean; height: string; showValues?: boolean }) {
   const [at, setAt] = useState<number | null>(null);
-  const highest = Math.max(0, ...buckets.map((b) => b[measure.key]));
-  const isTime = measure.key === "playMs";
-  const ticks = scale(highest, isTime);
+  const ticks = scale(Math.max(0, ...columns.map((c) => c.value)), isTime);
   const top = ticks[ticks.length - 1];
+  return (
+    <div className="mt-8 pl-9">
+      <div onPointerLeave={() => setAt(null)} className={`relative flex ${height}`}>
+        {ticks.map((t) => (
+          <div key={t} aria-hidden className={`pointer-events-none absolute inset-x-0 border-t ${t ? "border-white/[0.07]" : "border-white/25"}`} style={{ bottom: `${(t / top) * 100}%` }}>
+            <span className="absolute -left-9 w-7 -translate-y-1/2 text-right text-xs tabular-nums text-paper/60">{isTime ? tickName(t) : whole(t)}</span>
+          </div>
+        ))}
+        {columns.map((c, i) => (
+          <button
+            key={c.key}
+            type="button"
+            aria-label={`${c.name}: ${c.tip.join(", ")}`}
+            onPointerEnter={() => setAt(i)}
+            onFocus={() => setAt(i)}
+            onBlur={() => setAt(null)}
+            className={`relative flex h-full min-w-0 flex-1 items-end justify-center px-px focus-visible:outline-neon ${at === i ? "bg-white/5" : ""}`}
+          >
+            <span className="relative block w-full max-w-6 rounded-t bg-neon" style={{ height: c.value ? `max(3px, ${(c.value / top) * 100}%)` : 0 }}>
+              {showValues && at !== i && c.value > 0 && (
+                <span className="absolute bottom-full left-1/2 mb-1 -translate-x-1/2 whitespace-nowrap text-sm font-semibold">{c.shown}</span>
+              )}
+            </span>
+            {at === i && (
+              <span className={`pointer-events-none absolute top-0 z-10 whitespace-nowrap rounded-lg bg-[#22382f] px-3 py-2 text-left text-sm shadow-lg ring-1 ring-white/15 ${i < columns.length / 2 ? "left-full ml-1" : "right-full mr-1"}`}>
+                <span className="block font-semibold">{c.name}</span>
+                {c.tip.map((line) => <span key={line} className="block text-paper/80">{line}</span>)}
+              </span>
+            )}
+          </button>
+        ))}
+      </div>
+      <div aria-hidden className="mt-2 flex min-h-4 text-xs text-paper/65">
+        {columns.map((c) => (
+          <span key={c.key} className="flex min-w-0 flex-1 justify-center">{c.under && <span className="whitespace-nowrap text-center">{c.under}</span>}</span>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function Chart({ buckets, save }: { buckets: Bucket[]; save: () => void }) {
+  const [measure, setMeasure] = useState<(typeof measures)[number]>(measures[0]);
   const few = buckets.length <= 7;
   const every = few ? 1 : Math.ceil(buckets.length / 6);
   const today = dateInput(Date.now());
@@ -185,76 +115,68 @@ function Chart({ buckets }: { buckets: Bucket[] }) {
         <h2 className="font-display text-lg font-semibold">
           {measure.name} by {buckets[0]?.key.includes(" ") ? "hour" : "day"}
         </h2>
-        <div className="flex rounded-lg bg-white/5">
-          {measures.map((m) => (
-            <button key={m.key} type="button" aria-pressed={m === measure} onClick={() => setMeasure(m)} className={`${button} ${m === measure ? "bg-white/15" : "text-paper/70 hover:text-paper"}`}>
-              {m.name}
-            </button>
-          ))}
+        <div className="flex flex-wrap gap-2">
+          <div className="flex rounded-lg bg-white/5">
+            {measures.map((m) => (
+              <button key={m.key} type="button" aria-pressed={m === measure} onClick={() => setMeasure(m)} className={`${button} !px-3 ${m === measure ? "bg-white/15" : "text-paper/70 hover:text-paper"}`}>
+                {m.name}
+              </button>
+            ))}
+          </div>
+          <button type="button" onClick={save} aria-label="Download these numbers as a spreadsheet" className={quiet}>Download</button>
         </div>
       </div>
-      {!highest ? (
+      {buckets.every((b) => !b[measure.key]) ? (
         <p className="grid h-40 place-items-center text-sm text-paper/65">
           {{ visitors: "No visitors in these dates.", plays: "No games started in these dates.", playMs: "No playing time in these dates." }[measure.key]}
         </p>
       ) : (
-        <div className="mt-8 pl-9">
-          <div onPointerLeave={() => setAt(null)} className="relative flex h-48">
-            {ticks.map((t) => (
-              <div key={t} aria-hidden className={`pointer-events-none absolute inset-x-0 border-t ${t ? "border-white/[0.07]" : "border-white/25"}`} style={{ bottom: `${(t / top) * 100}%` }}>
-                <span className="absolute -left-9 w-7 -translate-y-1/2 text-right text-xs tabular-nums text-paper/60">{isTime ? tickName(t) : whole(t)}</span>
-              </div>
-            ))}
-            {buckets.map((b, i) => (
-              <button
-                key={b.key}
-                type="button"
-                aria-label={`${bucketName(b.key, true)}: ${many(b.visitors, "visitor")}, ${many(b.plays, "game")} started, ${time(b.playMs)} played`}
-                onPointerEnter={() => setAt(i)}
-                onFocus={() => setAt(i)}
-                onBlur={() => setAt(null)}
-                className={`relative flex h-full min-w-0 flex-1 items-end justify-center px-px focus-visible:outline-neon ${at === i ? "bg-white/5" : ""}`}
-              >
-                <span className="relative block w-full max-w-6 rounded-t bg-neon" style={{ height: b[measure.key] ? `max(3px, ${(b[measure.key] / top) * 100}%)` : 0 }}>
-                  {few && at !== i && b[measure.key] > 0 && (
-                    <span className="absolute bottom-full left-1/2 mb-1 -translate-x-1/2 whitespace-nowrap text-sm font-semibold">{measure.show(b[measure.key])}</span>
-                  )}
-                </span>
-                {at === i && (
-                  <span className={`pointer-events-none absolute top-0 z-10 whitespace-nowrap rounded-lg bg-[#22382f] px-3 py-2 text-left text-sm shadow-lg ring-1 ring-white/15 ${i < buckets.length / 2 ? "left-full ml-1" : "right-full mr-1"}`}>
-                    <span className="block font-semibold">{bucketName(b.key, true)}</span>
-                    <span className="block text-paper/80">{many(b.visitors, "visitor")}</span>
-                    <span className="block text-paper/80">{many(b.plays, "game")} started</span>
-                    <span className="block text-paper/80">{time(b.playMs)} played</span>
-                  </span>
-                )}
-              </button>
-            ))}
-          </div>
-          <div aria-hidden className="mt-2 flex h-8 text-xs text-paper/65">
-            {buckets.map((b, i) => (
-              <span key={b.key} className="flex min-w-0 flex-1 justify-center">
-                {i % every === 0 && (
-                  <span className="whitespace-nowrap text-center">
-                    {few && !b.key.includes(" ") && (
-                      <span className="block font-medium text-paper/85">{b.key === today ? "Today" : new Date(fromInput(b.key)).toLocaleDateString("en", { weekday: "short" })}</span>
-                    )}
-                    {few && !b.key.includes(" ") ? (
-                      <>
-                        <span className="hidden sm:inline">{bucketName(b.key)}</span>
-                        <span className="sm:hidden">{Number(b.key.slice(8))}</span>
-                      </>
-                    ) : (
-                      bucketName(b.key)
-                    )}
-                  </span>
-                )}
-              </span>
-            ))}
-          </div>
-        </div>
+        <Plot
+          height="h-48"
+          isTime={measure.key === "playMs"}
+          showValues={few}
+          columns={buckets.map((b, i) => ({
+            key: b.key,
+            name: bucketName(b.key, true),
+            value: b[measure.key],
+            shown: measure.show(b[measure.key]),
+            tip: [many(b.visitors, "visitor"), `${many(b.plays, "game")} started`, `${time(b.playMs)} played`],
+            under:
+              i % every !== 0 ? null : few ? (
+                <>
+                  <span className="block font-medium text-paper/85">{b.key === today ? "Today" : new Date(fromInput(b.key)).toLocaleDateString("en", { weekday: "short" })}</span>
+                  <span className="hidden sm:inline">{bucketName(b.key)}</span>
+                  <span className="sm:hidden">{Number(b.key.slice(8))}</span>
+                </>
+              ) : (
+                bucketName(b.key)
+              ),
+          }))}
+        />
       )}
     </section>
+  );
+}
+
+const hourName = (h: number) => new Date(2000, 0, 1, h % 24).toLocaleTimeString("en", { hour: "numeric" });
+
+function BusyHours({ hours }: { hours: number[] }) {
+  const most = Math.max(...hours);
+  const best = hours.flatMap((n, h) => (n === most ? [h] : []));
+  return (
+    <Panel
+      title="Busiest hours"
+      note={
+        !most ? "No visitors in these dates." : best.length > 3 ? "No hour stands out yet." : `Most visitors come at ${best.map((h) => `${hourName(h)} to ${hourName(h + 1)}`).join(" and ")}. A good time to share a new game is just before.`
+      }
+    >
+      {most > 0 && (
+        <Plot
+          height="h-32"
+          columns={hours.map((n, h) => ({ key: String(h), name: `${hourName(h)} to ${hourName(h + 1)}`, value: n, shown: whole(n), tip: [many(n, "visitor")], under: h % 4 === 0 ? hourName(h) : null }))}
+        />
+      )}
+    </Panel>
   );
 }
 
@@ -288,10 +210,10 @@ function Timeline({ visitor, range, names, onBack, load }: { visitor: VisitorRow
       </p>
       <Tiles
         items={[
-          ["Time on site", spent(visitor.ms)],
-          ["Time played", time(visitor.playMs)],
-          ["Games started", whole(visitor.plays)],
-          ["Pages opened", whole(visitor.views)],
+          { name: "Time on site", value: spent(visitor.ms) },
+          { name: "Time played", value: time(visitor.playMs) },
+          { name: "Games started", value: whole(visitor.plays) },
+          { name: "Pages opened", value: whole(visitor.views) },
         ]}
       />
       <Panel title="Timeline" note="Oldest first. The time on a game's page includes the time spent playing there.">
@@ -322,24 +244,20 @@ function Timeline({ visitor, range, names, onBack, load }: { visitor: VisitorRow
   );
 }
 
-const Tiles = ({ items }: { items: [name: string, value: string, more?: string][] }) => (
-  <dl className="my-5 grid grid-cols-2 gap-3 lg:grid-cols-4">
-    {items.map(([name, value, more]) => (
-      <div key={name} className={`${card} p-4 sm:p-5`}>
-        <dt className="text-sm text-paper/75">{name}</dt>
-        <dd className="mt-1 text-3xl font-semibold">{value}</dd>
-        {more && <dd className="mt-1 text-sm text-paper/60">{more}</dd>}
-      </div>
-    ))}
-  </dl>
-);
-
 /* ---------- The page ---------- */
 
 type Load = <T>(range: Range, visitor?: string) => Promise<T>;
 
-export default function AdminDashboard({ names, connected }: { names: Names; connected: boolean }) {
+const tabs = ["Activity", "Live now", "Games"] as const;
+
+// "Up from 29", compared with the period before.
+const compare = (now: number, before: number | undefined, show: (n: number) => string) =>
+  before === undefined ? undefined : show(now) === show(before) ? "Same as before" : `${now > before ? "\u25B2 Up" : "\u25BC Down"} from ${show(before)}`;
+
+export default function AdminDashboard({ games, connected }: { games: AdminGame[]; connected: boolean }) {
   const router = useRouter();
+  const names = useMemo<Names>(() => Object.fromEntries(games.map((g) => [g.slug, g.name])), [games]);
+  const [tab, setTab] = useState<(typeof tabs)[number]>("Activity");
   const [preset, setPreset] = useState("Last 7 days");
   const [range, setRange] = useState<Range | null>(null);
   const [report, setReport] = useState<ActivityReport | null>(null);
@@ -348,21 +266,27 @@ export default function AdminDashboard({ names, connected }: { names: Names; con
   const [error, setError] = useState("");
   const latest = useRef(0);
 
-  const load: Load = useCallback(
-    async (r, who) => {
-      const q = new URLSearchParams({
-        from: String(r.from),
-        to: String(r.to),
-        zone: Intl.DateTimeFormat().resolvedOptions().timeZone,
-        ...(who && { visitor: who }),
-      });
-      const res = await fetch(`/api/admin/activity?${q}`).catch(() => null);
+  const call: Call = useCallback(
+    async (path, body) => {
+      const res = await fetch(path, body && { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }).catch(() => null);
       if (res?.status === 401) router.refresh(); // the session ended: back to the sign-in page
       const data = await res?.json().catch(() => null);
       if (!res?.ok) throw new Error(data?.error ?? "No connection. Please try again.");
       return data;
     },
     [router],
+  );
+  const load: Load = useCallback(
+    (r, who) => {
+      const q = new URLSearchParams({
+        from: String(r.from),
+        to: String(r.to),
+        zone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+        ...(who && { visitor: who }),
+      });
+      return call(`/api/admin/activity?${q}`);
+    },
+    [call],
   );
 
   // Dates depend on this browser's clock, so they are chosen after the page loads.
@@ -403,30 +327,43 @@ export default function AdminDashboard({ names, connected }: { names: Names; con
 
   const t = report?.totals;
   const words = presets.find((p) => p.name === preset)?.words ?? "in the dates you chose";
+  const b = report?.before;
+  const dates = (from: number, to: number) => shortDate(from) + (shortDate(from) === shortDate(to - 1) ? "" : ` to ${shortDate(to - 1)}`);
+
+  // Downloads. Times are in minutes, so a spreadsheet can add them up.
+  const minutes = (ms: number) => Math.round(ms / 600) / 100;
+  const stamp = (at: number) => `${dateInput(at)} ${new Date(at).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })}`;
+  const save = (what: string, rows: (string | number)[][]) => range && saveCsv(`devneon-${what}-${dateInput(range.from)}-to-${dateInput(range.to - 1)}`, rows);
+
   const limits = useMemo(() => ({ min: dateInput(midnight(KEEP_DAYS - 1)), max: dateInput(Date.now()) }), []);
 
   return (
     <div className="mx-auto max-w-[1280px] px-3 pb-16 pt-5 sm:px-6">
       <header className="flex items-center justify-between gap-3">
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-          <h1 className="font-display text-2xl font-semibold">Visitor activity</h1>
-          {t && (
-            <p className="flex items-center gap-2 text-sm text-paper/75">
-              <span aria-hidden className={`h-2 w-2 rounded-full ${t.activeNow ? "bg-neon" : "bg-white/30"}`} />
-              {t.activeNow ? `${whole(t.activeNow)} on the site now` : "Nobody on the site now"}
-            </p>
-          )}
-        </div>
+        <h1 className="font-display text-2xl font-semibold">Dev Neon admin</h1>
         <div className="flex shrink-0 gap-2">
-          <button type="button" onClick={refresh} disabled={busy} className={quiet}>{busy ? "Loading..." : "Refresh"}</button>
+          {tab === "Activity" && <button type="button" onClick={refresh} disabled={busy} className={quiet}>{busy ? "Loading..." : "Refresh"}</button>}
           <button type="button" onClick={signOut} className={quiet}>Sign out</button>
         </div>
       </header>
 
+      {connected && (
+        <nav aria-label="Admin sections" className="mt-4 flex gap-1 border-b border-white/10">
+          {tabs.map((name) => (
+            <button key={name} type="button" aria-current={tab === name ? "page" : undefined} onClick={() => setTab(name)} className={`-mb-px border-b-2 px-3.5 py-2.5 text-sm font-medium focus-visible:outline-neon ${tab === name ? "border-neon text-paper" : "border-transparent text-paper/65 hover:text-paper"}`}>
+              {name}
+              {name === "Live now" && !!t?.activeNow && <span className="ml-2 rounded-full bg-neon px-2 py-0.5 text-xs font-semibold text-night">{whole(t.activeNow)}</span>}
+            </button>
+          ))}
+        </nav>
+      )}
+      {tab === "Live now" && <LiveView call={call} names={names} />}
+      {tab === "Games" && <GamesManager call={call} games={games} />}
+
       {!connected && <p className={`${card} mt-5 p-5`}>The database is not connected, so nothing is being saved yet.</p>}
       {error && <p role="alert" className={`${card} mt-5 p-4 text-[#ffb4a2]`}>{error}</p>}
 
-      {range && (
+      {range && tab === "Activity" && (
         <div className="mt-5 flex flex-wrap items-center gap-2">
           {presets.map((p) => (
             <button key={p.name} type="button" aria-pressed={preset === p.name} onClick={() => pick(p.name, p.range())} className={`${button} ${preset === p.name ? "bg-neon text-night" : "bg-white/10 hover:bg-white/20"}`}>
@@ -444,14 +381,13 @@ export default function AdminDashboard({ names, connected }: { names: Names; con
             </div>
           ) : (
             <span className="px-1 text-sm text-paper/65">
-              {shortDate(range.from)}
-              {shortDate(range.from) !== shortDate(range.to - 1) && ` to ${shortDate(range.to - 1)}`}
+              {dates(range.from, range.to)}
             </span>
           )}
         </div>
       )}
 
-      {visitor && range ? (
+      {tab !== "Activity" ? null : visitor && range ? (
         <div className="mt-6">
           <Timeline key={visitor.id} visitor={visitor} range={range} names={names} load={load} onBack={() => setVisitor(null)} />
         </div>
@@ -462,12 +398,38 @@ export default function AdminDashboard({ names, connected }: { names: Names; con
               {t.visitors ? `${many(t.visitors, "visitor")} came ${words}. ` : `No visitors ${words}.`}
               {t.visitors > 0 && (t.plays ? `They started ${many(t.plays, "game")}.` : "No games were started.")}
             </p>
+            {b && (
+              <p className="mt-1 text-sm text-paper/65">
+                Compared with {dates(b.from, b.to)}
+                {range && range.to > Date.now() && ", up to this time of day"}.
+              </p>
+            )}
             <Tiles
               items={[
-                ["Visitors", whole(t.visitors), "Each browser counts once"],
-                ["Pages opened", whole(t.views), t.visitors ? `${(t.views / t.visitors).toLocaleString("en", { maximumFractionDigits: 1 })} per visitor` : undefined],
-                ["Average time on site", t.visitors ? spent(t.ms / t.visitors) : "-", t.ms >= 1000 ? `${time(t.ms)} in total` : undefined],
-                ["Games started", whole(t.plays), t.plays ? `${spent(t.playMs)} played in total` : "No playing time yet"],
+                {
+                  name: "Visitors",
+                  value: whole(t.visitors),
+                  more: t.visitors ? `${whole(t.visitors - t.returning)} new, ${whole(t.returning)} came back` : "Each browser counts once",
+                  change: compare(t.visitors, b?.visitors, whole),
+                },
+                {
+                  name: "Pages opened",
+                  value: whole(t.views),
+                  more: t.visitors ? `${(t.views / t.visitors).toLocaleString("en", { maximumFractionDigits: 1 })} per visitor` : undefined,
+                  change: compare(t.views, b?.views, whole),
+                },
+                {
+                  name: "Average time on site",
+                  value: t.visitors ? spent(t.ms / t.visitors) : "-",
+                  more: t.ms >= 1000 ? `${time(t.ms)} in total` : undefined,
+                  change: t.visitors && b?.visitors ? compare(t.ms / t.visitors, b.ms / b.visitors, within) : undefined,
+                },
+                {
+                  name: "Games started",
+                  value: whole(t.plays),
+                  more: t.plays ? `${spent(t.playMs)} played in total` : "No playing time yet",
+                  change: compare(t.plays, b?.plays, whole),
+                },
               ]}
             />
             {report.dayFull && (
@@ -475,10 +437,17 @@ export default function AdminDashboard({ names, connected }: { names: Names; con
             )}
 
             <div className="grid gap-4">
-              <Chart buckets={report.buckets} />
+              <Chart
+                buckets={report.buckets}
+                save={() => save("by-day", [["When", "Visitors", "Games started", "Minutes played"], ...report.buckets.map((x) => [x.key.includes(" ") ? `${x.key}:00` : x.key, x.visitors, x.plays, minutes(x.playMs)])])}
+              />
+              {report.buckets.length > 1 && !report.buckets[0].key.includes(" ") && <BusyHours hours={report.hours} />}
 
               <div className="grid gap-4 lg:grid-cols-2">
-                <Panel title="Most played games">
+                <Panel
+                  title="Most played games"
+                  save={report.games.length ? () => save("games", [["Game", "Times started", "Visitors", "Minutes played", "Longest play (minutes)"], ...report.games.map((g) => [names[g.slug] ?? g.slug, g.plays, g.visitors, minutes(g.ms), minutes(g.longest)])]) : undefined}
+                >
                   <Bars
                     empty="No games were started in these dates."
                     rows={report.games.map((g) => ({
@@ -490,7 +459,10 @@ export default function AdminDashboard({ names, connected }: { names: Names; con
                     }))}
                   />
                 </Panel>
-                <Panel title="Where visitors came from">
+                <Panel
+                  title="Where visitors came from"
+                  save={report.sources.length ? () => save("sources", [["Place", "Campaign", "Visitors", "Visits", "Games started", "Minutes played"], ...report.sources.map((x) => [x.name, x.campaign, x.visitors, x.visits, x.plays, minutes(x.playMs)])]) : undefined}
+                >
                   <Bars
                     empty="No visits in these dates."
                     rows={report.sources.map((x) => ({
@@ -511,7 +483,21 @@ export default function AdminDashboard({ names, connected }: { names: Names; con
                 </Panel>
               </div>
 
-              <Panel title="Each visitor" note={`Newest first. Choose one to see everything they did.${t.visitors > MAX_VISITORS ? ` Showing the latest ${whole(MAX_VISITORS)}.` : ""}`}>
+              <Panel
+                title="Each visitor"
+                save={
+                  report.visitors.length
+                    ? () =>
+                        save("visitors", [
+                          ["Visitor", "First seen", "Last seen", "Came back", "Country", "Device", "Browser", "Came from", "Pages opened", "Minutes on site", "Games started", "Minutes played", "Games"],
+                          ...report.visitors.map((v) => [
+                            label(v.id), stamp(v.first), stamp(v.last), v.returning ? "Yes" : "No", country(v.country), v.device ?? "", v.browser ?? "", v.source,
+                            v.views, minutes(v.ms), v.plays, minutes(v.playMs), v.games.map((g) => names[g] ?? g).join(", "),
+                          ]),
+                        ])
+                    : undefined
+                }
+                note={`Newest first. Choose one to see everything they did.${t.visitors > MAX_VISITORS ? ` Showing the latest ${whole(MAX_VISITORS)}.` : ""}`}>
                 <Table
                   rows={report.visitors}
                   id={(v) => v.id}
@@ -523,6 +509,7 @@ export default function AdminDashboard({ names, connected }: { names: Names; con
                       cell: (v) => (
                         <>
                           <button type="button" onClick={(e) => { e.stopPropagation(); setVisitor(v); }} className="font-medium text-neon underline-offset-4 hover:underline focus-visible:outline-neon">{label(v.id)}</button>
+                          {v.returning && <span className="ml-2 rounded bg-white/10 px-1.5 py-0.5 text-xs">Came back</span>}
                           <span className="block text-paper/65">{[v.country ? country(v.country) : "Country unknown", v.device, v.browser].filter(Boolean).join(", ")}</span>
                         </>
                       ),
@@ -547,7 +534,10 @@ export default function AdminDashboard({ names, connected }: { names: Names; con
                 />
               </Panel>
 
-              <Panel title="Most opened pages">
+              <Panel
+                title="Most opened pages"
+                save={report.pages.length ? () => save("pages", [["Page", "Address", "Times opened", "Visitors", "Minutes in total"], ...report.pages.map((x) => [pageName(x.path, names), x.path, x.views, x.visitors, minutes(x.ms)])]) : undefined}
+              >
                 <Bars
                   empty="No pages opened in these dates."
                   rows={report.pages.map((p) => ({
@@ -573,6 +563,7 @@ export default function AdminDashboard({ names, connected }: { names: Names; con
                   <li>A visitor is one browser, not a named person. The same person on a phone and a laptop counts as two.</li>
                   <li>Time only counts while the page is on screen and in use. Time on a game&rsquo;s page includes playing there.</li>
                   <li>Your own visits in this browser are left out. Some ad blockers hide visitors.</li>
+                  <li>&ldquo;Came back&rdquo; means the visitor was here on more than one day, looking back at least 30 days when that is still saved.</li>
                   <li>Times are in your own time zone. Activity is deleted after {KEEP_DAYS} days.</li>
                 </ul>
               </details>

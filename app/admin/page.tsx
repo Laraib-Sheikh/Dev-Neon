@@ -19,7 +19,7 @@ export default function AdminPage() {
     // data-private keeps this page out of the visitor numbers.
     <div data-private className="games-shell min-h-[100svh] bg-night text-paper">
       {isAdmin(cookies()) ? (
-        <AdminDashboard names={Object.fromEntries(games.map((g) => [g.slug, g.name]))} connected={statsReady} />
+        <AdminDashboard games={games.map(({ slug, name, genre, cover }) => ({ slug, name, genre, cover }))} connected={statsReady} />
       ) : (
         <AdminLogin problems={adminProblems} />
       )}

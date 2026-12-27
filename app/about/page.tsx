@@ -3,7 +3,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import GamesLayout from "@/app/devsneongames/layout";
 import GameCard from "@/components/GameCard";
-import { games, genres } from "@/lib/games";
+import { games as allGames, genresOf } from "@/lib/games";
+import { visibleGames } from "@/lib/gameSettings";
 import { SITE_DESCRIPTION } from "@/lib/site";
 
 const title = "About Dev Neon | Gaming Startup";
@@ -12,14 +13,17 @@ export const metadata: Metadata = {
   title,
   description: SITE_DESCRIPTION,
   alternates: { canonical: "/about" },
-  openGraph: { title, description: SITE_DESCRIPTION, url: "/about", type: "website", siteName: "Dev Neon", images: [games[0].shareImage] },
+  openGraph: { title, description: SITE_DESCRIPTION, url: "/about", type: "website", siteName: "Dev Neon", images: [allGames[0].shareImage] },
   twitter: { card: "summary_large_image" },
 };
 
 const link = "text-neon underline underline-offset-4 hover:text-paper";
 const heading = "mt-9 mb-2 font-display text-xl font-semibold text-paper";
 
-export default function AboutPage() {
+export const revalidate = 300;
+
+export default async function AboutPage() {
+  const games = await visibleGames();
   return (
     <GamesLayout>
       <article className="leading-relaxed text-paper/80">
@@ -32,7 +36,7 @@ export default function AboutPage() {
 
           <h2 className={heading}>What we make</h2>
           <p>
-            There are {games.length} games on the site today, in {genres.length} categories, from puzzle and word
+            There are {games.length} games on the site today, in {genresOf(games).length} categories, from puzzle and word
             games to racing, flying and cooking. We design and build every one ourselves, and we keep adding
             new ones.
           </p>

@@ -1,4 +1,6 @@
-// HTML5 games shown on /devsneongames. The listing, play pages and sitemap all read this file.
+// HTML5 games shown on /devsneongames. The listing, play pages and sitemap all start from this file.
+// Public pages read it through visibleGames() in lib/gameSettings.ts, which leaves out the games hidden
+// on the admin page. In browser code, use useGames() from components/GamesContext.tsx.
 //
 // To add a game:
 //   1. Put its files in public/play/<slug>/ with an index.html as the entry point.
@@ -1181,11 +1183,12 @@ export const games: Game[] = [
   },
 ];
 
-export function randomGame(exceptPath = ""): Game {
-  const others = games.filter((g) => !exceptPath.endsWith(`/${g.slug}`));
-  const pool = others.length ? others : games;
+export function randomGame(list: Game[], exceptPath = ""): Game {
+  const others = list.filter((g) => !exceptPath.endsWith(`/${g.slug}`));
+  const pool = others.length ? others : list;
   return pool[Math.floor(Math.random() * pool.length)];
 }
 
-// Categories in the side menu, taken from the games above.
-export const genres = Array.from(new Set(games.map((g) => g.genre)));
+// Categories in the side menu that have a game in the list, in the order of the games above.
+export const genresOf = (list: Game[]) =>
+  Array.from(new Set(games.map((g) => g.genre))).filter((genre) => list.some((g) => g.genre === genre));

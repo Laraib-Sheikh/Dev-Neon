@@ -5,7 +5,8 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import Image from "next/image";
 import Logo from "@/components/Logo";
-import { games, genres, randomGame } from "@/lib/games";
+import { GamesProvider, useGames } from "@/components/GamesContext";
+import { genresOf, randomGame } from "@/lib/games";
 import { GAMES_PATH } from "@/lib/site";
 
 const icons: Record<string, ReactNode> = {
@@ -46,6 +47,7 @@ type MenuProps = { compact?: boolean; onNavigate?: () => void };
 function MenuItems({ active, compact, onNavigate }: MenuProps & { active: string | null }) {
   const router = useRouter();
   const pathname = usePathname();
+  const games = useGames();
   const item = (on: boolean) =>
     `flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-[0.95rem] transition-colors focus-visible:outline-neon ${
       on ? "bg-white/10 text-neon" : "text-paper/80 hover:bg-white/5 hover:text-paper"
@@ -53,7 +55,7 @@ function MenuItems({ active, compact, onNavigate }: MenuProps & { active: string
   const label = compact ? "sr-only" : "";
 
   const playRandom = () => {
-    router.push(`${GAMES_PATH}/${randomGame(pathname).slug}`);
+    router.push(`${GAMES_PATH}/${randomGame(games, pathname).slug}`);
     onNavigate?.();
   };
 
@@ -68,7 +70,7 @@ function MenuItems({ active, compact, onNavigate }: MenuProps & { active: string
         <span className={label}>Random game</span>
       </button>
       <div className="my-2 h-px bg-white/10" />
-      {genres.map((g) => (
+      {genresOf(games).map((g) => (
         <Link
           key={g}
           href={`/?genre=${g.toLowerCase()}`}
@@ -97,9 +99,10 @@ function MenuItems({ active, compact, onNavigate }: MenuProps & { active: string
 
 function ActiveMenu(props: MenuProps) {
   const genre = useSearchParams().get("genre");
+  const games = useGames();
   const pathname = usePathname();
   const onList = pathname === "/" || pathname === GAMES_PATH;
-  const active = onList ? genres.find((g) => g.toLowerCase() === genre) ?? "Home" : null;
+  const active = onList ? genresOf(games).find((g) => g.toLowerCase() === genre) ?? "Home" : null;
   return <MenuItems {...props} active={active} />;
 }
 
@@ -111,6 +114,7 @@ const Menu = (props: MenuProps) => (
 
 function Search() {
   const router = useRouter();
+  const games = useGames();
   const box = useRef<HTMLFormElement>(null);
   const [query, setQuery] = useState("");
   const [open, setOpen] = useState(false);
@@ -183,7 +187,15 @@ function Search() {
   );
 }
 
-export default function GamesShell({ children }: { children: ReactNode }) {
+export default function GamesShell({ slugs, children }: { slugs: string[]; children: ReactNode }) {
+  return (
+    <GamesProvider slugs={slugs}>
+      <Shell>{children}</Shell>
+    </GamesProvider>
+  );
+}
+
+function Shell({ children }: { children: ReactNode }) {
   const [drawer, setDrawer] = useState(false);
   const pathname = usePathname();
   // On a game page the menu shrinks to icons, so the game gets the room.

@@ -12,6 +12,8 @@ export const metadata: Metadata = {
 const link = "text-neon underline underline-offset-4 hover:text-paper";
 const heading = "mt-9 mb-2 font-display text-xl font-semibold text-paper";
 
+export const revalidate = 300;
+
 export default function PrivacyPage() {
   return (
     <GamesLayout>

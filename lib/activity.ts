@@ -36,10 +36,16 @@ export type VisitorRow = {
   device?: string;
   browser?: string;
   source: string;
+  returning: boolean; // was here on an earlier day too
 };
 
+export type Totals = { visitors: number; views: number; plays: number; ms: number; playMs: number };
+
 export type ActivityReport = {
-  totals: { visitors: number; views: number; plays: number; ms: number; playMs: number; activeNow: number };
+  totals: Totals & { activeNow: number; returning: number };
+  // The same length of time just before. Empty when it is too old, or when nothing was recorded then.
+  before: (Totals & { from: number; to: number }) | null;
+  hours: number[]; // visitors by hour of the day, 0 to 23, counting each visitor once a day
   buckets: Bucket[];
   games: GameRow[];
   pages: PageRow[];
@@ -51,3 +57,7 @@ export type ActivityReport = {
   dayFull: boolean; // a day reached its limit, so later activity that day was not saved
 };
 export const MAX_VISITORS = 1000;
+
+// Somebody on the site at this moment, and the page or game they have open.
+export const LIVE_MS = 2 * 60_000; // browsers report about once a minute
+export type LiveRow = Pick<ActivityEvent, "kind" | "name" | "start" | "ms" | "country" | "device" | "browser"> & { id: string };

@@ -2,24 +2,27 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import GameBrowser, { GameWall } from "@/components/GameBrowser";
-import { games } from "@/lib/games";
+import { visibleGames } from "@/lib/gameSettings";
+import type { Game } from "@/lib/games";
 import { GAMES_PATH, SITE_URL } from "@/lib/site";
 
 const title = "Free Online Games: Play in Your Browser | Dev Neon";
 const description =
   "Dev Neon is a gaming startup. Play our free online games in your browser: 3D, puzzle, racing, word, cooking and arcade. No download, no sign-up.";
 
-export const metadata: Metadata = {
+export const revalidate = 300;
+
+export const generateMetadata = async (): Promise<Metadata> => ({
   title,
   description,
   // PORTFOLIO HIDDEN: "/" shows this same page, so it is the main address for Google.
   // alternates: { canonical: GAMES_PATH },
   alternates: { canonical: "/" },
-  openGraph: { title, description, url: "/", type: "website", siteName: "Dev Neon", images: [games[0].shareImage] },
+  openGraph: { title, description, url: "/", type: "website", siteName: "Dev Neon", images: [(await visibleGames())[0].shareImage] },
   twitter: { card: "summary_large_image" },
-};
+});
 
-const listJsonLd = {
+const listJsonLd = (games: Game[]) => ({
   "@context": "https://schema.org",
   "@type": "ItemList",
   itemListElement: games.map((g, i) => ({
@@ -28,12 +31,13 @@ const listJsonLd = {
     name: g.name,
     url: `${SITE_URL}${GAMES_PATH}/${g.slug}`,
   })),
-};
+});
 
-export default function GamesPage() {
+export default async function GamesPage() {
+  const games = await visibleGames();
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(listJsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(listJsonLd(games)) }} />
 
       <Suspense fallback={<GameWall />}>
         <GameBrowser />

@@ -2,9 +2,10 @@
 // To bring the portfolio back, search the project for "PORTFOLIO HIDDEN" and
 // follow the note at each place. Here: delete the block below and uncomment the rest.
 import GamesLayout from "@/app/devsneongames/layout";
-import GamesPage, { metadata as gamesMetadata } from "@/app/devsneongames/page";
+import GamesPage, { generateMetadata as gamesMetadata } from "@/app/devsneongames/page";
 
-export const metadata = gamesMetadata;
+export const revalidate = 300;
+export const generateMetadata = gamesMetadata;
 
 export default function Home() {
   return (

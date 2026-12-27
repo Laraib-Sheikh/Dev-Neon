@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import GameCard from "@/components/GameCard";
 import GamePlayer from "@/components/GamePlayer";
 import { games } from "@/lib/games";
+import { visibleGames } from "@/lib/gameSettings";
 import { GAMES_PATH, SITE_URL } from "@/lib/site";
 import { statsReady } from "@/lib/statsStore";
 
@@ -11,12 +12,14 @@ import { statsReady } from "@/lib/statsStore";
 // in Vercel, redeploy the site.
 const feedback = !!process.env.RESEND_API_KEY && !!process.env.FEEDBACK_TO;
 
+export const revalidate = 300;
+
 export function generateStaticParams() {
   return games.map((g) => ({ slug: g.slug }));
 }
 
-export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
-  const g = games.find((x) => x.slug === params.slug);
+export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
+  const g = (await visibleGames()).find((x) => x.slug === params.slug);
   if (!g) return {};
   const title = `${g.name}: Play Free Online ${g.genre} Game | Dev Neon`;
   const description = `${g.tagline} Play ${g.name} free in your browser, with no download.`;
@@ -30,13 +33,14 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   };
 }
 
-export default function GamePage({ params }: { params: { slug: string } }) {
-  const g = games.find((x) => x.slug === params.slug);
+export default async function GamePage({ params }: { params: { slug: string } }) {
+  const shown = await visibleGames();
+  const g = shown.find((x) => x.slug === params.slug);
   if (!g) notFound();
 
   // Start after the current game, so every game gets linked from the others.
-  const at = games.indexOf(g);
-  const next = [...games.slice(at + 1), ...games.slice(0, at)].slice(0, 6);
+  const at = shown.indexOf(g);
+  const next = [...shown.slice(at + 1), ...shown.slice(0, at)].slice(0, 6);
   const url = `${SITE_URL}${GAMES_PATH}/${g.slug}`;
 
   const jsonLd = [

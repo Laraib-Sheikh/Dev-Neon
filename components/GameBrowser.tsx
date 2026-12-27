@@ -3,7 +3,8 @@
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import GameCard from "@/components/GameCard";
-import { games, genres, randomGame, type Game } from "@/lib/games";
+import { useGames } from "@/components/GamesContext";
+import { genresOf, randomGame, type Game } from "@/lib/games";
 import { recentGames, savedGames } from "@/lib/deviceList";
 import { GAMES_PATH } from "@/lib/site";
 
@@ -13,6 +14,7 @@ const grid = "grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4";
 // loads, so search engines always see the full list.
 export function GameWall() {
   const router = useRouter();
+  const games = useGames();
   const [first, ...rest] = games;
   return (
     <section>
@@ -26,7 +28,7 @@ export function GameWall() {
         ))}
         <button
           type="button"
-          onClick={() => router.push(`${GAMES_PATH}/${randomGame().slug}`)}
+          onClick={() => router.push(`${GAMES_PATH}/${randomGame(games).slug}`)}
           className="flex min-h-24 flex-col sm:col-span-2 lg:col-span-3 justify-end rounded-xl bg-neon p-3 text-left text-night transition-colors hover:bg-paper focus-visible:outline-neon"
         >
           <span className="font-display text-lg font-semibold leading-tight sm:text-xl">Random game</span>
@@ -39,7 +41,8 @@ export function GameWall() {
 
 export default function GameBrowser() {
   const wanted = useSearchParams().get("genre");
-  const genre = genres.find((g) => g.toLowerCase() === wanted);
+  const games = useGames();
+  const genre = genresOf(games).find((g) => g.toLowerCase() === wanted);
   const [mine, setMine] = useState<{ title: string; list: Game[] }[]>([]);
 
   useEffect(() => {
@@ -48,7 +51,7 @@ export default function GameBrowser() {
       { title: "Saved games", list: find(savedGames()) },
       { title: "Continue playing", list: find(recentGames()).slice(0, 4) },
     ]);
-  }, []);
+  }, [games]);
 
   if (genre)
     return (

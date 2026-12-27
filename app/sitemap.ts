@@ -1,13 +1,16 @@
 // PORTFOLIO HIDDEN: only the games are listed. To restore every page, delete this
 // block and uncomment the original below.
 import type { MetadataRoute } from "next";
-import { games } from "@/lib/games";
+import { visibleGames } from "@/lib/gameSettings";
 import { GAMES_PATH, SITE_URL } from "@/lib/site";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+// Made on each request, so a hidden game leaves the list at once.
+export const dynamic = "force-dynamic";
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     { url: SITE_URL, changeFrequency: "weekly", priority: 1 },
-    ...games.map((g) => ({
+    ...(await visibleGames()).map((g) => ({
       url: `${SITE_URL}${GAMES_PATH}/${g.slug}`,
       changeFrequency: "monthly" as const,
       priority: 0.8,

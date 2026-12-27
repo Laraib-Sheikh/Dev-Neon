@@ -2,13 +2,16 @@ import "server-only";
 import {
   DIRECT,
   KEEP_DAYS,
+  LIVE_MS,
   MAX_VISITORS,
   type ActivityEvent,
   type ActivityReport,
   type CountRow,
   type GameRow,
+  type LiveRow,
   type PageRow,
   type SourceRow,
+  type Totals,
   type VisitorRow,
 } from "@/lib/activity";
 import { exec, type Command } from "@/lib/statsStore";
@@ -71,11 +74,11 @@ async function readEvents(from: number, to: number) {
   const days = (await Promise.all(groups.map((g) => exec(g.map((k) => ["HGETALL", k]))))).flat() as string[][];
 
   const events: ActivityEvent[] = [];
-  let dayFull = false;
-  for (const flat of days) {
+  const fullDays: string[] = [];
+  days.forEach((flat, n) => {
     const fields = new Map<string, string>();
     for (let i = 0; i + 1 < (flat?.length ?? 0); i += 2) fields.set(flat[i], String(flat[i + 1]));
-    if (fields.size >= MAX_EVENTS_PER_DAY * FIELDS) dayFull = true;
+    if (fields.size >= MAX_EVENTS_PER_DAY * FIELDS) fullDays.push(keys[n]);
     fields.forEach((value, field) => {
       const [visitor, id, extra] = field.split("|");
       if (extra) return;
@@ -90,8 +93,23 @@ async function readEvents(from: number, to: number) {
         // One damaged row must not hide the rest.
       }
     });
+  });
+  return { events: events.sort((a, b) => a.start - b.start), fullDays };
+}
+
+// Who is here now: the newest thing each visitor has open.
+export async function readLive(): Promise<LiveRow[]> {
+  const now = Date.now();
+  const newest = new Map<string, ActivityEvent>();
+  for (const e of (await readEvents(now - DAY, now + DAY)).events) {
+    if (now - e.last >= LIVE_MS) continue;
+    const other = newest.get(e.visitor);
+    // A game and its page report together, and then the game is the interesting one.
+    if (!other || e.last > other.last || (e.last === other.last && e.kind === "play")) newest.set(e.visitor, e);
   }
-  return { events: events.sort((a, b) => a.start - b.start), dayFull };
+  return Array.from(newest.values())
+    .sort((a, b) => b.start - a.start)
+    .map(({ visitor, kind, name, start, ms, country, device, browser }) => ({ id: visitor, kind, name, start, ms, country, device, browser }));
 }
 
 export const readVisitor = async (visitor: string, from: number, to: number) =>
@@ -119,24 +137,47 @@ function bucketNamer(from: number, to: number, timeZone: string) {
     year: "numeric",
     month: "2-digit",
     day: "2-digit",
-    ...(hourly && { hour: "2-digit", hourCycle: "h23" }),
+    hour: "2-digit",
+    hourCycle: "h23",
   });
-  const name = (t: number) => {
-    const p = Object.fromEntries(format.formatToParts(t).map((x) => [x.type, x.value]));
-    return `${p.year}-${p.month}-${p.day}${hourly ? ` ${p.hour}` : ""}`;
+  // Every time zone changes on a quarter hour, so each quarter only needs working out once.
+  const known = new Map<number, { day: string; hour: string }>();
+  const at = (t: number) => {
+    const quarter = Math.floor(t / (15 * 60_000));
+    let found = known.get(quarter);
+    if (!found) {
+      const p = Object.fromEntries(format.formatToParts(t).map((x) => [x.type, x.value]));
+      known.set(quarter, (found = { day: `${p.year}-${p.month}-${p.day}`, hour: p.hour }));
+    }
+    return found;
   };
+  const name = (t: number) => (hourly ? `${at(t).day} ${at(t).hour}` : at(t).day);
   const all = new Set<string>();
   for (let t = from; t < to; t += hourly ? DAY / 48 : DAY / 4) all.add(name(t));
-  return { name, all: Array.from(all) };
+  return { at, name, all: Array.from(all) };
 }
 
 export async function readReport(from: number, to: number, timeZone: string): Promise<ActivityReport> {
-  const { events, dayFull } = await readEvents(from, to);
+  const now = Date.now();
+  const oldest = now - KEEP_DAYS * DAY;
+  // Compared with the same length of time just before. A day that is still running is
+  // compared with the same hours, not with a whole day.
+  const past = { from: from - (to - from), to: from - Math.max(0, to - Math.max(now, from)) };
+  // Reads at least 30 days back, to know who has been here before.
+  const read = await readEvents(Math.min(from, Math.max(oldest, Math.min(past.from, from - 30 * DAY))), to);
+  const events = read.events.filter((e) => e.start >= from);
+  const dayFull = read.fullDays.some((key) => key >= keyOf(dayOf(from)) && key <= keyOf(dayOf(to - 1)));
   const when = bucketNamer(from, to, timeZone);
 
   const buckets = group(() => ({ plays: 0, playMs: 0 }));
   const games = group(() => ({ plays: 0, ms: 0, longest: 0 }));
   const pages = group(() => ({ views: 0, ms: 0 }));
+  const hours = Array.from({ length: 24 }, () => new Set<string>());
+  const daysHere = new Map<string, Set<string>>();
+  for (const e of read.events) {
+    const seen = daysHere.get(e.visitor) ?? new Set();
+    daysHere.set(e.visitor, seen.add(when.at(e.start).day));
+  }
   const visitors = new Map<string, VisitorRow & { campaign: string; visits: number }>();
 
   for (const e of events) {
@@ -144,12 +185,15 @@ export async function readReport(from: number, to: number, timeZone: string): Pr
     if (!v)
       visitors.set(e.visitor, (v = {
         id: e.visitor, first: e.start, last: e.last, views: 0, plays: 0, ms: 0, playMs: 0, games: [], source: "", campaign: "", visits: 0,
+        returning: daysHere.get(e.visitor)!.size > 1,
       }));
     v.last = Math.max(v.last, e.last);
     v.country = e.country ?? v.country;
     v.device = e.device ?? v.device;
     v.browser = e.browser ?? v.browser;
 
+    const { day, hour } = when.at(e.start);
+    hours[Number(hour)].add(`${e.visitor}|${day}`);
     const bucket = buckets.at(when.name(e.start), e.visitor);
     if (e.kind === "play") {
       const g = games.at(e.name, e.visitor);
@@ -195,6 +239,16 @@ export async function readReport(from: number, to: number, timeZone: string): Pr
     s.playMs += v.playMs;
   }
 
+  const earlier = past.from < oldest ? [] : read.events.filter((e) => e.start >= past.from && e.start < past.to);
+  const add = (kind: ActivityEvent["kind"]) => earlier.filter((e) => e.kind === kind).reduce((n, e) => n + e.ms, 0);
+  const before: Totals = {
+    visitors: new Set(earlier.map((e) => e.visitor)).size,
+    views: earlier.filter((e) => e.kind === "view").length,
+    plays: earlier.filter((e) => e.kind === "play").length,
+    ms: add("view"),
+    playMs: add("play"),
+  };
+
   const found = new Map(buckets.list().map((b) => [b.key, b]));
   const sum = (pick: (v: VisitorRow) => number) => people.reduce((n, v) => n + pick(v), 0);
   return {
@@ -204,8 +258,11 @@ export async function readReport(from: number, to: number, timeZone: string): Pr
       plays: sum((v) => v.plays),
       ms: sum((v) => v.ms),
       playMs: sum((v) => v.playMs),
-      activeNow: people.filter((v) => Date.now() - v.last < 2 * 60_000).length,
+      activeNow: people.filter((v) => now - v.last < LIVE_MS).length,
+      returning: people.filter((v) => v.returning).length,
     },
+    before: earlier.length ? { ...before, ...past } : null,
+    hours: hours.map((h) => h.size),
     buckets: when.all.map((key) => found.get(key) ?? { key, visitors: 0, plays: 0, playMs: 0 }),
     games: games.list().map(({ key, ...g }): GameRow => ({ slug: key, ...g })).sort((a, b) => b.ms - a.ms || b.plays - a.plays),
     pages: pages.list().map(({ key, ...p }): PageRow => ({ path: key, ...p })).sort((a, b) => b.views - a.views).slice(0, 200),

@@ -10,13 +10,14 @@ export const statsReady = !!url && !!token;
 
 export type Command = (string | number)[];
 
-// Runs the commands as one transaction and returns the raw answers.
-export async function exec(commands: Command[]): Promise<unknown[]> {
+// Runs the commands as one transaction and returns the raw answers. Answers are always fresh,
+// unless `remember` says how long pages may reuse them.
+export async function exec(commands: Command[], remember?: { tags: string[]; revalidate: number }): Promise<unknown[]> {
   const res = await fetch(`${url!.replace(/\/$/, "")}/multi-exec`, {
     method: "POST",
     headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
     body: JSON.stringify(commands),
-    cache: "no-store",
+    ...(remember ? { next: remember } : { cache: "no-store" as const }),
     signal: AbortSignal.timeout(5000),
   });
   if (!res.ok) throw new Error(`store answered ${res.status}`);
