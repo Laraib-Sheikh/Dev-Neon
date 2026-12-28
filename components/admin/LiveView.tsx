@@ -2,11 +2,11 @@
 
 import { useCallback, useEffect, useState } from "react";
 import type { LiveRow } from "@/lib/activity";
-import { card, country, label, many, pageName, Panel, spent, type Call, type Names } from "@/components/admin/parts";
+import { card, country, Cover, label, many, pageName, spent, type AdminGame, type Call, type Names } from "@/components/admin/parts";
 
 const EVERY = 20_000;
 
-export default function LiveView({ call, names }: { call: Call; names: Names }) {
+export default function LiveView({ call, names, games }: { call: Call; names: Names; games: AdminGame[] }) {
   const [rows, setRows] = useState<LiveRow[] | null>(null);
   const [error, setError] = useState("");
 
@@ -34,32 +34,36 @@ export default function LiveView({ call, names }: { call: Call; names: Names }) 
     };
   }, [load]);
 
+  const game = (r: LiveRow) => games.find((g) => g.slug === (r.kind === "play" ? r.name : r.name.split("/")[2]));
+
   return (
-    <>
-      <p aria-live="polite" className="mt-7 font-display text-xl font-semibold leading-snug sm:text-2xl">
-        {rows ? (rows.length ? `${many(rows.length, "visitor")} on the site now.` : "Nobody is on the site right now.") : error ? "" : "Loading..."}
-      </p>
-      <p className="mb-5 mt-1 text-sm text-paper/65">Updates by itself every 20 seconds. Someone who leaves can stay on this list for up to 2 minutes.</p>
+    <div className="mt-5">
       {error && <p role="alert" className={`${card} mb-4 p-4 text-[#ffb4a2]`}>{error}</p>}
-      {!!rows?.length && (
-        <Panel title="What they are doing">
-          <ul>
-            {rows.map((r) => (
-              <li key={r.id} className="flex items-start justify-between gap-4 border-b border-white/5 py-3 text-sm last:border-0">
-                <span className="min-w-0">
-                  <span className={`block font-medium ${r.kind === "play" ? "text-neon" : ""}`}>
-                    {r.kind === "play" ? `Playing ${names[r.name] ?? r.name}` : `Looking at ${pageName(r.name, names)}`}
+      {(rows || !error) && (
+        <section className={`${card} p-4 sm:p-5`}>
+          <p aria-live="polite" className="flex items-center gap-3 font-display text-xl font-semibold">
+            {!!rows?.length && <span aria-hidden className="h-2.5 w-2.5 rounded-full bg-neon" />}
+            {!rows ? "Loading..." : rows.length ? `${many(rows.length, "visitor")} on the site now` : "Nobody is on the site right now"}
+          </p>
+          {!!rows?.length && (
+            <ul className="mt-3 divide-y divide-white/[0.07]">
+              {rows.map((r) => (
+                <li key={r.id} className="flex items-center gap-3 py-3 text-sm">
+                  <Cover game={game(r)} />
+                  <span className="min-w-0 flex-1">
+                    <span className="block font-medium">{r.kind === "play" ? `Playing ${names[r.name] ?? r.name}` : `Looking at ${pageName(r.name, names)}`}</span>
+                    <span className="mt-0.5 block text-paper/65">
+                      {[label(r.id), r.country ? country(r.country) : "Country unknown", r.device, r.browser].filter(Boolean).join(", ")}
+                    </span>
                   </span>
-                  <span className="mt-0.5 block text-paper/65">
-                    {[label(r.id), r.country ? country(r.country) : "Country unknown", r.device, r.browser].filter(Boolean).join(", ")}
-                  </span>
-                </span>
-                <span className="shrink-0 tabular-nums">{r.ms < 1000 ? "Just arrived" : spent(r.ms)}</span>
-              </li>
-            ))}
-          </ul>
-        </Panel>
+                  <span className="shrink-0 tabular-nums">{r.ms < 1000 ? "Just arrived" : spent(r.ms)}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
       )}
-    </>
+      <p className="mt-4 text-sm text-paper/65">Updates by itself every 20 seconds. Someone who leaves can stay on this list for up to 2 minutes.</p>
+    </div>
   );
 }

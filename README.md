@@ -31,9 +31,10 @@ Open http://localhost:3000
 `app/api/activity`. They are stored in the same Redis database as the play counts and deleted
 after 90 days. The owner reads them on the private page in `app/admin`.
 
-That page has three tabs: Activity (numbers, comparisons and spreadsheet downloads), Live now, and
-Games, where a game can be hidden from the site or featured on the home page. Those choices are kept
-in the same database. Public pages must read games through `visibleGames()` in `lib/gameSettings.ts`.
+That page has five sections: Overview (the main numbers), Games (how much each one is played, and
+buttons to hide it or feature it on the home page), Traffic (where visitors come from, pages and busy
+hours), Visitors (countries, devices and what each visitor did) and Live now. The hide and feature
+choices are kept in the same database. Public pages must read games through `visibleGames()` in `lib/gameSettings.ts`.
 
 Run `node scripts/admin-password.mjs` to make the three settings it needs, then add them to
 `.env.local` and to Vercel (Settings, Environment Variables), and redeploy:

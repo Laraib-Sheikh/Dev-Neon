@@ -243,6 +243,7 @@ export async function readReport(from: number, to: number, timeZone: string): Pr
   const add = (kind: ActivityEvent["kind"]) => earlier.filter((e) => e.kind === kind).reduce((n, e) => n + e.ms, 0);
   const before: Totals = {
     visitors: new Set(earlier.map((e) => e.visitor)).size,
+    players: new Set(earlier.filter((e) => e.kind === "play").map((e) => e.visitor)).size,
     views: earlier.filter((e) => e.kind === "view").length,
     plays: earlier.filter((e) => e.kind === "play").length,
     ms: add("view"),
@@ -254,6 +255,7 @@ export async function readReport(from: number, to: number, timeZone: string): Pr
   return {
     totals: {
       visitors: people.length,
+      players: people.filter((v) => v.plays > 0).length,
       views: sum((v) => v.views),
       plays: sum((v) => v.plays),
       ms: sum((v) => v.ms),

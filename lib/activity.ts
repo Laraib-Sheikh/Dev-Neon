@@ -39,7 +39,8 @@ export type VisitorRow = {
   returning: boolean; // was here on an earlier day too
 };
 
-export type Totals = { visitors: number; views: number; plays: number; ms: number; playMs: number };
+// "players" are the visitors who started a game.
+export type Totals = { visitors: number; players: number; views: number; plays: number; ms: number; playMs: number };
 
 export type ActivityReport = {
   totals: Totals & { activeNow: number; returning: number };
