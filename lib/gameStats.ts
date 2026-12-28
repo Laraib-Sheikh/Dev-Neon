@@ -3,6 +3,8 @@ export type Vote = "like" | "dislike" | null;
 
 // A rating from one or two votes says nothing, so it waits for a few.
 export const MIN_VOTES = 5;
+// "0 plays" puts people off a new game, so the number also waits.
+export const MIN_PLAYS = 20;
 
 export function ratingOf({ likes, dislikes }: GameStats): string | null {
   const votes = likes + dislikes;

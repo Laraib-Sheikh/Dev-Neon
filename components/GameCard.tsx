@@ -23,7 +23,7 @@ export default function GameCard({ game, sizes, featured = false }: Props) {
         className="object-cover transition-transform duration-300 group-hover:scale-[1.04]"
         sizes={sizes ?? "(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"}
       />
-      <span className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-night/85 to-transparent" />
+      <span className={`absolute inset-x-0 bottom-0 bg-gradient-to-t to-transparent ${featured ? "h-4/5 from-night" : "h-1/2 from-night/85"}`} />
       {game.isNew && (
         <span className="absolute left-2 top-2 text-xs font-medium text-night bg-neon px-2 py-0.5 rounded">New</span>
       )}
@@ -32,7 +32,10 @@ export default function GameCard({ game, sizes, featured = false }: Props) {
           {game.name}
         </span>
         {featured && (
-          <span className="mt-1.5 hidden max-w-[44ch] text-sm leading-relaxed text-paper/80 sm:block">{game.tagline}</span>
+          <>
+            <span className="mt-1.5 hidden max-w-[44ch] text-sm leading-relaxed text-paper/80 sm:block">{game.tagline}</span>
+            <span className="mt-3 inline-block rounded-md bg-neon px-5 py-2.5 text-sm font-semibold text-night transition-colors group-hover:bg-paper">Play now</span>
+          </>
         )}
       </span>
     </Link>

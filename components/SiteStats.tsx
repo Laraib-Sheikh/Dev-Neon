@@ -5,6 +5,7 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import { usePathname, useSearchParams } from "next/navigation";
 import { Suspense, useEffect } from "react";
 import { trackPage } from "@/lib/activityTracker";
+import "@/lib/firstPage"; // must load with the first page
 
 // Private pages carry a data-private mark and are left out of every count.
 const skipPrivate = <T,>(event: T) => (document.querySelector("[data-private]") ? null : event);

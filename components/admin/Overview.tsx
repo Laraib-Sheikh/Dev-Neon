@@ -30,7 +30,7 @@ export default function Overview({ report, games, names, save, open }: Props) {
   const facts: { title: string; text: ReactNode }[] = [];
   if (top) facts.push({ title: `${names[top.slug] ?? top.slug} is the favourite`, text: `${spent(top.ms)} played by ${many(top.visitors, "visitor")}.` });
   if (from) facts.push({ title: `${from[0]} brings the most visitors`, text: `${whole(from[1])} of ${whole(t.visitors)}, not counting visits from an unknown place.` });
-  if (left > 0) facts.push({ title: `${many(left, "visitor")} left without playing`, text: `That is ${percent(left, t.visitors)} of everyone who came.` });
+  if (left > 0) facts.push({ title: `${many(left, "visitor")} did not play`, text: `That is ${percent(left, t.visitors)} of everyone who came.` });
   if (t.visitors >= 10 && best.length) facts.push({ title: `Busiest time: ${hoursText(best)}`, text: "Share a new game just before." });
 
   return (

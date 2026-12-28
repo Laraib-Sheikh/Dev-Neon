@@ -136,7 +136,16 @@ export function bestHours(hours: number[]) {
   const best = most ? hours.flatMap((n, h) => (n === most ? [h] : [])) : [];
   return best.length > 3 ? [] : best;
 }
-export const hoursText = (best: number[]) => best.map((h) => `${hourName(h)} to ${hourName(h + 1)}`).join(" and ");
+// "1 PM to 3 PM and 8 PM to 9 PM". Hours that follow each other are joined.
+export const hoursText = (best: number[]) =>
+  best
+    .filter((h) => !best.includes(h - 1))
+    .map((h) => {
+      let end = h + 1;
+      while (best.includes(end)) end++;
+      return `${hourName(h)} to ${hourName(end)}`;
+    })
+    .join(" and ");
 
 export function BusyHours({ hours }: { hours: number[] }) {
   const most = Math.max(...hours);

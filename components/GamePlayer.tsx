@@ -1,26 +1,33 @@
 "use client";
 
 import Image from "next/image";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import GameBar from "@/components/GameBar";
 import GameFrame from "@/components/GameFrame";
 import type { Game } from "@/lib/games";
 import { rememberGame } from "@/lib/deviceList";
+import { cameFromSite } from "@/lib/firstPage";
 
 type Props = Pick<Game, "slug" | "name" | "genre" | "src" | "cover" | "controls"> & { feedback: boolean; counts: boolean };
 
-// The game only downloads once the visitor presses Play, so the page stays fast
-// even for large games.
+// Somebody who picks a game on the site gets it at once. Somebody who arrives on this page from
+// outside sees the cover first, and the game downloads when they press Play, so the page opens fast.
 export default function GamePlayer({ slug, name, genre, src, cover, controls, feedback, counts }: Props) {
-  const [playing, setPlaying] = useState(false);
+  const [playing, setPlaying] = useState(false); // the game is open
+  const [played, setPlayed] = useState(false); // the visitor did something in it
   const frame = useRef<HTMLIFrameElement>(null);
   const stage = useRef<HTMLDivElement>(null);
 
   const focusGame = () => frame.current?.contentWindow?.focus();
 
-  const start = () => {
+  const start = () => setPlaying(true);
+  useEffect(() => {
+    if (cameFromSite()) start();
+  }, []);
+
+  const onPlay = () => {
     rememberGame(slug);
-    setPlaying(true);
+    setPlayed(true);
   };
 
   const goFullscreen = async () => {
@@ -37,7 +44,7 @@ export default function GamePlayer({ slug, name, genre, src, cover, controls, fe
     <div className="overflow-hidden rounded-xl bg-[#10201a] ring-1 ring-white/10">
       <div ref={stage} className="relative w-full aspect-[5/8] sm:aspect-[16/10] max-h-[calc(100svh-11rem)] min-h-[380px] bg-night">
         {playing ? (
-          <GameFrame ref={frame} slug={slug} name={name} src={src} counted={counts} />
+          <GameFrame ref={frame} slug={slug} name={name} src={src} counted={counts} onPlay={onPlay} />
         ) : (
           <button
             type="button"
@@ -74,7 +81,7 @@ export default function GamePlayer({ slug, name, genre, src, cover, controls, fe
         controls={controls}
         feedback={feedback}
         counts={counts}
-        playing={playing}
+        played={played}
         onFullscreen={goFullscreen}
         onDone={focusGame}
       />

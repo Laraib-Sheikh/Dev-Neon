@@ -17,7 +17,8 @@ function GameWall() {
   const [first, ...rest] = games;
   return (
     <section>
-      <h1 className="mb-3 font-display text-xl font-semibold">Free online games</h1>
+      <h1 className="font-display text-xl font-semibold sm:text-2xl">Free online games</h1>
+      <p className="mb-4 mt-1 text-paper/75">Tap a game to play. No download, no sign-up.</p>
       <div className={grid}>
         <div className="col-span-2 sm:col-span-3 lg:col-span-2 lg:row-span-2">
           <GameCard game={first} featured sizes="(max-width: 1024px) 100vw, 50vw" />

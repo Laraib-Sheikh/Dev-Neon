@@ -4,12 +4,12 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import FeedbackDialog from "@/components/FeedbackDialog";
 import { keepVote, myVote, saveGame, savedGames, visitorId } from "@/lib/deviceList";
 import type { Game } from "@/lib/games";
-import { ratingOf, shortNumber, type GameStats, type Vote } from "@/lib/gameStats";
+import { MIN_PLAYS, ratingOf, shortNumber, type GameStats, type Vote } from "@/lib/gameStats";
 
 type Props = Pick<Game, "slug" | "name" | "genre" | "controls"> & {
   feedback: boolean;
   counts: boolean;
-  playing: boolean;
+  played: boolean; // the visitor started playing
   onFullscreen: () => void;
   onDone: () => void; // hands the keyboard back to the game
 };
@@ -36,7 +36,7 @@ const base =
 const round = `${base} w-9 rounded-full sm:w-11`;
 const tint = (on: boolean) => (on ? "text-neon" : "text-paper");
 
-export default function GameBar({ slug, name, genre, controls, feedback, counts, playing, onFullscreen, onDone }: Props) {
+export default function GameBar({ slug, name, genre, controls, feedback, counts, played, onFullscreen, onDone }: Props) {
   const [stats, setStats] = useState<GameStats | null>(null);
   const [vote, setVote] = useState<Vote>(null);
   const [saved, setSaved] = useState(false);
@@ -77,11 +77,11 @@ export default function GameBar({ slug, name, genre, controls, feedback, counts,
   }, [slug]);
 
   useEffect(() => {
-    if (!playing || counted.current) return;
+    if (!played || counted.current) return;
     counted.current = true;
     ask({ action: "play" });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [playing]);
+  }, [played]);
 
   useEffect(() => {
     if (!note) return;
@@ -137,22 +137,18 @@ export default function GameBar({ slug, name, genre, controls, feedback, counts,
     <div className="relative flex flex-wrap items-center justify-between gap-x-6 gap-y-3 px-3 py-3 sm:px-4">
       <div className="min-w-0">
         <h1 className="font-display text-xl font-semibold leading-tight">{name}</h1>
-        {stats ? (
-          <p className="mt-0.5 flex items-center gap-1.5 text-sm text-paper/70">
-            <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" className="fill-[#ffb02e]">
-              <path d="m12 2.5 2.9 6 6.6.9-4.8 4.6 1.2 6.6-5.9-3.2-5.9 3.2 1.2-6.6L2.5 9.4l6.6-.9Z" />
-            </svg>
-            {rating ? (
+        <p className="mt-0.5 flex items-center gap-1.5 text-sm text-paper/70">
+          {rating && (
+            <>
+              <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" className="fill-[#ffb02e]">
+                <path d="m12 2.5 2.9 6 6.6.9-4.8 4.6 1.2 6.6-5.9-3.2-5.9 3.2 1.2-6.6L2.5 9.4l6.6-.9Z" />
+              </svg>
               <span className="font-semibold text-paper">{rating}<span className="sr-only"> out of 10</span></span>
-            ) : (
-              <span>No rating yet</span>
-            )}
-            <span aria-hidden="true">·</span>
-            <span>{shortNumber(stats.plays)} {stats.plays === 1 ? "play" : "plays"}</span>
-          </p>
-        ) : (
-          <p className="mt-0.5 text-sm text-paper/60">Free {genre.toLowerCase()} game</p>
-        )}
+              <span aria-hidden="true">·</span>
+            </>
+          )}
+          <span>{stats && stats.plays >= MIN_PLAYS ? `${shortNumber(stats.plays)} plays` : `Free ${genre.toLowerCase()} game`}</span>
+        </p>
       </div>
 
       <div className="flex flex-wrap items-center gap-1 sm:gap-2">
