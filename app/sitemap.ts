@@ -2,15 +2,24 @@
 // block and uncomment the original below.
 import type { MetadataRoute } from "next";
 import { visibleGames } from "@/lib/gameSettings";
-import { GAMES_PATH, SITE_URL } from "@/lib/site";
+import { MIN_LISTED } from "@/lib/categories";
+import { genresOf } from "@/lib/games";
+import { GAMES_PATH, SITE_URL, categoryPath } from "@/lib/site";
 
 // Made on each request, so a hidden game leaves the list at once.
 export const dynamic = "force-dynamic";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const games = await visibleGames();
+  const categories = genresOf(games).filter((genre) => games.filter((g) => g.genre === genre).length >= MIN_LISTED);
   return [
     { url: SITE_URL, changeFrequency: "weekly", priority: 1 },
-    ...(await visibleGames()).map((g) => ({
+    ...categories.map((genre) => ({
+      url: `${SITE_URL}${categoryPath(genre)}`,
+      changeFrequency: "weekly" as const,
+      priority: 0.9,
+    })),
+    ...games.map((g) => ({
       url: `${SITE_URL}${GAMES_PATH}/${g.slug}`,
       changeFrequency: "monthly" as const,
       priority: 0.8,

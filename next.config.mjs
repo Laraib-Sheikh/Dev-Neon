@@ -1,4 +1,8 @@
 const hiddenPages = ["services", "work", "templates", "blog", "contact"];
+const oldGenres = [
+  "puzzle", "strategy", "arcade", "aiming", "adventure", "word", "sport", "runner", "reflex", "racing",
+  "platform", "number", "music", "memory", "flying", "balance", "crossing", "cooking", "board",
+];
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
@@ -29,6 +33,14 @@ const nextConfig = {
     return [
       { source: "/games", destination: "/devsneongames", permanent: true },
       { source: "/games/:slug", destination: "/devsneongames/:slug", permanent: true },
+
+      // Categories were first shown at /?genre=puzzle.
+      ...["/", "/devsneongames"].map((source) => ({
+        source,
+        has: [{ type: "query", key: "genre", value: `(?<genre>${oldGenres.join("|")})` }],
+        destination: "/category/:genre-games",
+        permanent: true,
+      })),
 
       // PORTFOLIO HIDDEN: these pages still exist but send visitors to the games.
       // Comment out this line to show them again. The redirects are temporary (307),

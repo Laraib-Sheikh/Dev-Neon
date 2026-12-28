@@ -49,5 +49,8 @@ export const ADSENSE_CLIENT = "ca-pub-6409571054352762";
 // and update the redirects in next.config.mjs.
 export const GAMES_PATH = "/devsneongames";
 
+// Address of a category page, for example /category/puzzle-games.
+export const categoryPath = (genre: string) => `/category/${genre.toLowerCase()}-games`;
+
 // Longest feedback message a player can send.
 export const MAX_FEEDBACK = 1000;

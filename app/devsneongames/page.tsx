@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Suspense } from "react";
-import GameBrowser, { GameWall } from "@/components/GameBrowser";
+import GameBrowser from "@/components/GameBrowser";
 import { visibleGames } from "@/lib/gameSettings";
 import type { Game } from "@/lib/games";
 import { GAMES_PATH, SITE_URL } from "@/lib/site";
@@ -39,9 +38,7 @@ export default async function GamesPage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(listJsonLd(games)) }} />
 
-      <Suspense fallback={<GameWall />}>
-        <GameBrowser />
-      </Suspense>
+      <GameBrowser />
 
       <section className="mt-12 max-w-[68ch] text-paper/75 leading-relaxed">
         <h2 className="font-display text-xl font-semibold text-paper mb-3">Games made by Dev Neon</h2>

@@ -41,6 +41,7 @@ export function pageName(path: string, names: Names) {
   const [where, query] = path.split("?genre=");
   if (query) return `${query[0].toUpperCase()}${query.slice(1)} games`;
   const [, folder, slug] = where.split("/");
+  if (folder === "category" && slug) return `${slug[0].toUpperCase()}${slug.slice(1).replace(/-/g, " ")}`;
   if (slug && names[slug]) return folder === "fullscreen" ? `${names[slug]} (full screen)` : `${names[slug]} page`;
   return ({ "/devsneongames": "All games", "/about": "About", "/privacy": "Privacy policy" } as Names)[where] ?? where;
 }

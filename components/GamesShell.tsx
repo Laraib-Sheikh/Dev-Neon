@@ -1,13 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { Suspense, useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { usePathname, useRouter } from "next/navigation";
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import Image from "next/image";
 import Logo from "@/components/Logo";
 import { GamesProvider, useGames } from "@/components/GamesContext";
 import { genresOf, randomGame } from "@/lib/games";
-import { GAMES_PATH } from "@/lib/site";
+import { GAMES_PATH, categoryPath } from "@/lib/site";
 
 const icons: Record<string, ReactNode> = {
   Home: <path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1Z" />,
@@ -44,10 +44,12 @@ function Icon({ name }: { name: string }) {
 
 type MenuProps = { compact?: boolean; onNavigate?: () => void };
 
-function MenuItems({ active, compact, onNavigate }: MenuProps & { active: string | null }) {
+function Menu({ compact, onNavigate }: MenuProps) {
   const router = useRouter();
   const pathname = usePathname();
   const games = useGames();
+  const onList = pathname === "/" || pathname === GAMES_PATH;
+  const active = onList ? "Home" : genresOf(games).find((g) => categoryPath(g) === pathname);
   const item = (on: boolean) =>
     `flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-[0.95rem] transition-colors focus-visible:outline-neon ${
       on ? "bg-white/10 text-neon" : "text-paper/80 hover:bg-white/5 hover:text-paper"
@@ -73,7 +75,7 @@ function MenuItems({ active, compact, onNavigate }: MenuProps & { active: string
       {genresOf(games).map((g) => (
         <Link
           key={g}
-          href={`/?genre=${g.toLowerCase()}`}
+          href={categoryPath(g)}
           onClick={onNavigate}
           title={`${g} games`}
           className={item(active === g)}
@@ -96,21 +98,6 @@ function MenuItems({ active, compact, onNavigate }: MenuProps & { active: string
     </nav>
   );
 }
-
-function ActiveMenu(props: MenuProps) {
-  const genre = useSearchParams().get("genre");
-  const games = useGames();
-  const pathname = usePathname();
-  const onList = pathname === "/" || pathname === GAMES_PATH;
-  const active = onList ? genresOf(games).find((g) => g.toLowerCase() === genre) ?? "Home" : null;
-  return <MenuItems {...props} active={active} />;
-}
-
-const Menu = (props: MenuProps) => (
-  <Suspense fallback={<MenuItems {...props} active={null} />}>
-    <ActiveMenu {...props} />
-  </Suspense>
-);
 
 function Search() {
   const router = useRouter();

@@ -5,7 +5,8 @@ import GameCard from "@/components/GameCard";
 import GamePlayer from "@/components/GamePlayer";
 import { games } from "@/lib/games";
 import { visibleGames } from "@/lib/gameSettings";
-import { GAMES_PATH, SITE_URL } from "@/lib/site";
+import { categoryOf } from "@/lib/categories";
+import { GAMES_PATH, SITE_URL, categoryPath } from "@/lib/site";
 import { statsReady } from "@/lib/statsStore";
 
 // The feedback form only opens once the private email settings exist. After changing them
@@ -38,9 +39,11 @@ export default async function GamePage({ params }: { params: { slug: string } })
   const g = shown.find((x) => x.slug === params.slug);
   if (!g) notFound();
 
-  // Start after the current game, so every game gets linked from the others.
+  // Up to three from the same category, then the games after this one, so every game gets linked from the others.
   const at = shown.indexOf(g);
-  const next = [...shown.slice(at + 1), ...shown.slice(0, at)].slice(0, 6);
+  const others = [...shown.slice(at + 1), ...shown.slice(0, at)];
+  const next = Array.from(new Set([...others.filter((x) => x.genre === g.genre).slice(0, 3), ...others])).slice(0, 6);
+  const category = `${categoryOf(g.genre).label} games`;
   const url = `${SITE_URL}${GAMES_PATH}/${g.slug}`;
 
   const jsonLd = [
@@ -61,8 +64,9 @@ export default async function GamePage({ params }: { params: { slug: string } })
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Games", item: `${SITE_URL}${GAMES_PATH}` },
-        { "@type": "ListItem", position: 2, name: g.name, item: url },
+        { "@type": "ListItem", position: 1, name: "Games", item: SITE_URL },
+        { "@type": "ListItem", position: 2, name: category, item: `${SITE_URL}${categoryPath(g.genre)}` },
+        { "@type": "ListItem", position: 3, name: g.name, item: url },
       ],
     },
   ];
@@ -72,7 +76,9 @@ export default async function GamePage({ params }: { params: { slug: string } })
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
       <nav aria-label="Breadcrumb" className="mb-4 text-sm text-paper/60">
-        <Link href={GAMES_PATH} className="hover:text-neon">Games</Link>
+        <Link href="/" className="hover:text-neon">Games</Link>
+        <span aria-hidden="true" className="mx-2">/</span>
+        <Link href={categoryPath(g.genre)} className="hover:text-neon">{category}</Link>
         <span aria-hidden="true" className="mx-2">/</span>
         <span className="text-paper">{g.name}</span>
       </nav>
