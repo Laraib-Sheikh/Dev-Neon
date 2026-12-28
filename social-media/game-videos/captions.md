@@ -535,3 +535,14 @@ File: `48-saltwind.mp4`
 > #browsergames #freegames #indiegames #sailing #strategygame
 
 Link: https://devsneon.com/devsneongames/saltwind
+
+## 49. Baagh Boss
+File: `49-baagh-boss.mp4`
+
+> One tiger. One phone. One whole island. 🐯👑
+> What would you call first: the car, the bike or the plane?
+> Free in your browser, no download: devsneon.com
+>
+> #browsergames #freegames #indiegames #openworld #tiger
+
+Link: https://devsneon.com/devsneongames/baagh-boss
