@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import GameBrowser from "@/components/GameBrowser";
+import HighScoreBoard from "@/components/HighScoreBoard";
 import { visibleGames } from "@/lib/gameSettings";
 import type { Game } from "@/lib/games";
+import { readBoards } from "@/lib/highScoreStore";
 import { GAMES_PATH, SITE_URL } from "@/lib/site";
+import { statsReady } from "@/lib/statsStore";
 
 const title = "Free Online Games: Play in Your Browser | Dev Neon";
 const description =
@@ -34,11 +37,18 @@ const listJsonLd = (games: Game[]) => ({
 
 export default async function GamesPage() {
   const games = await visibleGames();
+  // The home page must keep working without the database.
+  const boards = statsReady
+    ? await readBoards().catch((e) => {
+        console.error("High scores not read:", e instanceof Error ? e.message : "unknown");
+        return null;
+      })
+    : null;
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(listJsonLd(games)) }} />
 
-      <GameBrowser />
+      <GameBrowser board={boards && <HighScoreBoard boards={boards} games={games} />} />
 
       <section className="mt-12 max-w-[68ch] text-paper/75 leading-relaxed">
         <h2 className="font-display text-xl font-semibold text-paper mb-3">Games made by Dev Neon</h2>

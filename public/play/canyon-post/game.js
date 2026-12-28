@@ -629,6 +629,7 @@ function finish() {
   state = "over";
   const record = run.score > best;
   if (record) { best = run.score; write(BEST_KEY, best); }
+  parent.postMessage({ type: "devneon:score", score: run.score }, location.origin); // for the high score board
   const count = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
   openMenu(record ? `New best: ${run.score}` : `Score: ${run.score}`,
     `You flew ${(run.s / 1000).toFixed(1)} km, delivered ${count(run.delivered, "parcel")} and went through ${count(run.rings, "ring")}.${record ? "" : ` Your best score is ${best}.`}`, "Fly again");

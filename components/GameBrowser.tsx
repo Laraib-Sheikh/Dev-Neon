@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import GameCard from "@/components/GameCard";
 import { useGames } from "@/components/GamesContext";
 import { randomGame, type Game } from "@/lib/games";
@@ -11,7 +11,7 @@ import { GAMES_PATH } from "@/lib/site";
 const grid = "grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4";
 
 // Every game, with the first one large.
-function GameWall() {
+function GameWall({ board }: { board: ReactNode }) {
   const router = useRouter();
   const games = useGames();
   const [first, ...rest] = games;
@@ -19,6 +19,7 @@ function GameWall() {
     <section>
       <h1 className="font-display text-xl font-semibold sm:text-2xl">Free online games</h1>
       <p className="mb-4 mt-1 text-paper/75">Tap a game to play. No download, no sign-up.</p>
+      {board}
       <div className={grid}>
         <div className="col-span-2 sm:col-span-3 lg:col-span-2 lg:row-span-2">
           <GameCard game={first} featured sizes="(max-width: 1024px) 100vw, 50vw" />
@@ -39,7 +40,7 @@ function GameWall() {
   );
 }
 
-export default function GameBrowser() {
+export default function GameBrowser({ board }: { board?: ReactNode }) {
   const games = useGames();
   const [mine, setMine] = useState<{ title: string; list: Game[] }[]>([]);
 
@@ -53,7 +54,7 @@ export default function GameBrowser() {
 
   return (
     <>
-      <GameWall />
+      <GameWall board={board} />
       {mine.filter((row) => row.list.length > 0).map((row) => (
         <section key={row.title} className="mt-10">
           <h2 className="mb-3 font-display text-xl font-semibold">{row.title}</h2>

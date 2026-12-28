@@ -19,17 +19,17 @@ export default function PrivacyPage() {
     <GamesLayout>
       <article className="max-w-[68ch] leading-relaxed text-paper/80">
         <h1 className="font-display text-3xl font-semibold text-paper">Privacy policy</h1>
-        <p className="mt-2 text-sm text-paper/60">Last updated 27 December 2026</p>
+        <p className="mt-2 text-sm text-paper/60">Last updated 28 December 2026</p>
 
         <p className="mt-6">
           Dev Neon runs this website and its games. You can play without an account, and we never ask for your
-          name, email address or payment details to play.
+          name, email address or payment details to play. If you reach a high score, you can choose to add your name to our board.
         </p>
 
         <h2 className={heading}>What stays on your device</h2>
         <p>
-          The games save your best scores, current level, sound setting, saved games, likes and recently played games in your
-          browser&apos;s local storage. Only likes, play counts and activity statistics are sent to us, as described below. You can remove it at any time by
+          The games save your best scores, current level, sound setting, saved games, likes, recently played games and the name and country you use on the high score board in your
+          browser&apos;s local storage. Only likes, play counts, activity statistics and scores you add to the high score board are sent to us, as described below. You can remove it at any time by
           clearing the site data in your browser.
         </p>
 
@@ -89,6 +89,19 @@ export default function PrivacyPage() {
           number made by your browser, so that it counts only once. The number does not contain your name or
           tell us who you are. The counts are stored in a database run by Upstash. Your IP address is used for a
           short time to stop spam and is not stored with your vote.
+        </p>
+
+        <h2 className={heading}>High score board</h2>
+        <p>
+          When you reach the top three of a game, we ask if you want to be on the board. This is your choice, and you can use a
+          nickname. If you add your score, everybody can see your name, your score and your country if you chose one. Your
+          email address is optional. It is never shown on the site, only the site owner can see it, and we use it only to contact you about your score.
+        </p>
+        <p className="mt-3">
+          We store these with a random number made by your browser, in a database run by Upstash. The number is not the one used for likes
+          or activity statistics. Your entry and email are deleted when better scores push you out of the top three. To
+          have them removed sooner, email us at the address below. If you are a child, ask a parent before you
+          add your details.
         </p>
 
         <h2 className={heading}>Feedback</h2>

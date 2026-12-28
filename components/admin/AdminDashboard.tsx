@@ -7,6 +7,7 @@ import { CUSTOM, dateInput, dateRange, fromInput, midnight, presets, START, type
 import GamesManager from "@/components/admin/GamesManager";
 import LiveView from "@/components/admin/LiveView";
 import Overview from "@/components/admin/Overview";
+import ScoresView from "@/components/admin/ScoresView";
 import TrafficView from "@/components/admin/TrafficView";
 import VisitorsView from "@/components/admin/VisitorsView";
 import { card, clock, many, quiet, segment, whole, type AdminGame, type Call, type Load, type Names, type Save } from "@/components/admin/parts";
@@ -20,6 +21,7 @@ const sections = [
   { id: "games", name: "Games", icon: <><path d="M7 8h10a4 4 0 0 1 4 4.5l-.5 3.5a2.3 2.3 0 0 1-4 1l-1.5-2H9l-1.5 2a2.3 2.3 0 0 1-4-1L3 12.5A4 4 0 0 1 7 8Z" /><path d="M8 10.5v3M6.5 12h3M16 12h.01" /></> },
   { id: "traffic", name: "Traffic", icon: <><circle cx="6" cy="6" r="2.5" /><circle cx="18" cy="12" r="2.5" /><circle cx="6" cy="18" r="2.5" /><path d="m8.3 7.1 7.4 3.8M8.3 16.9l7.4-3.8" /></> },
   { id: "visitors", name: "Visitors", icon: <><circle cx="9" cy="8" r="3.5" /><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.2a6.5 6.5 0 0 1 3.5 5.8" /></> },
+  { id: "scores", name: "Scores", icon: <path d="M7 4h10v5a5 5 0 0 1-10 0ZM12 14v4M8.5 20h7M7 6H4a3 3 0 0 0 3.5 4M17 6h3a3 3 0 0 1-3.5 4" /> },
   { id: "live", name: "Live now", icon: <><circle cx="12" cy="12" r="2" /><path d="M8 16a5.7 5.7 0 0 1 0-8M16 8a5.7 5.7 0 0 1 0 8M5 19a10 10 0 0 1 0-14M19 5a10 10 0 0 1 0 14" /></> },
 ] as const;
 type Section = (typeof sections)[number]["id"];
@@ -129,8 +131,10 @@ export default function AdminDashboard({ games, connected }: { games: AdminGame[
     games: report ? `${whole(report.games.length)} of ${many(games.length, "game")} played ${words}.` : "",
     traffic: t ? `${many(t.views, "page")} opened by ${many(t.visitors, "visitor")} ${words}.` : "",
     visitors: !t ? "" : !t.visitors ? `No visitors ${words}.` : `${whole(t.visitors - t.returning)} new and ${whole(t.returning)} returning ${words}.`,
+    scores: "The top three players of each game, and how to reach them.",
     live: "Who is on the site at this moment, and what they are doing.",
   };
+  const dated = section !== "live" && section !== "scores"; // the other sections follow the chosen dates
   const inputs = "h-10 min-w-0 rounded-lg bg-white/10 px-2.5 text-sm text-paper focus-visible:outline-neon";
 
   const menu = (phone: boolean) =>
@@ -180,7 +184,7 @@ export default function AdminDashboard({ games, connected }: { games: AdminGame[
               <h1 className="font-display text-2xl font-semibold sm:text-3xl">{sections.find((s) => s.id === section)!.name}</h1>
               <p className="mt-1 min-h-6 text-paper/75">{summary[section]}</p>
             </div>
-            {section !== "live" && connected && (
+            {dated && connected && (
               <div className="flex shrink-0 items-center gap-3">
                 {updated > 0 && <span className="hidden text-sm text-paper/60 sm:inline">Updated {clock(updated)}</span>}
                 <button type="button" onClick={refresh} disabled={busy} className={quiet}>{busy ? "Loading..." : "Refresh"}</button>
@@ -193,7 +197,9 @@ export default function AdminDashboard({ games, connected }: { games: AdminGame[
 
           {connected && section === "live" && <LiveView call={call} names={names} games={games} />}
 
-          {connected && section !== "live" && range && (
+          {connected && section === "scores" && <ScoresView call={call} games={games} />}
+
+          {connected && dated && range && (
             <>
               <div className="my-5 flex flex-wrap items-center gap-x-4 gap-y-3">
                 <div role="group" aria-label="Dates" className="flex flex-wrap rounded-lg bg-white/5 p-1">

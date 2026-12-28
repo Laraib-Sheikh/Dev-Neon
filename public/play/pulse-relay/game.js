@@ -167,6 +167,7 @@
     overAt = performance.now();
     const record = score > best;
     if (record) { best = score; save(BEST_KEY, String(best)); }
+    parent.postMessage({ type: "devneon:score", score: score }, location.origin); // for the high score board
     ui.best.textContent = `Best ${best}`;
     burst(pulse.x, pulse.y, RUST, 30);
     tone(240, 0.45, "sawtooth", 0.07, 60);

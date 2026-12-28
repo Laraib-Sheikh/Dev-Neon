@@ -51,6 +51,7 @@
         kit.levelDone();
         const record = score > kit.best;
         if (record) { kit.best = score; save(bestKey, score); }
+        parent.postMessage({ type: "devneon:score", score: score }, location.origin); // for the high score board
         kit.hud(score);
         kit.tone(240, 0.45, "sawtooth", 0.07, 60);
         kit.show(record ? `New best: ${score}` : `Score: ${score}`, reason, "Tap or press Space to play again");

@@ -314,6 +314,7 @@ export function createGame(cfg) {
     ending = 0;
     const record = score > best;
     if (record) { best = score; save(`${cfg.id}:best`, best); }
+    parent.postMessage({ type: "devneon:score", score: score }, location.origin); // for the high score board
     menuTitle.textContent = record ? `New best: ${score}` : `Score: ${score}`;
     menuText.textContent = record ? endText : `${endText} Your best score is ${best}.`;
     $("play").textContent = "Play again";

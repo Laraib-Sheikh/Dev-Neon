@@ -31,9 +31,10 @@ Open http://localhost:3000
 `app/api/activity`. They are stored in the same Redis database as the play counts and deleted
 after 90 days. The owner reads them on the private page in `app/admin`.
 
-That page has five sections: Overview (the main numbers), Games (how much each one is played, and
+That page has six sections: Overview (the main numbers), Games (how much each one is played, and
 buttons to hide it or feature it on the home page), Traffic (where visitors come from, pages and busy
-hours), Visitors (countries, devices and what each visitor did) and Live now. The hide and feature
+hours), Visitors (countries, devices and what each visitor did), Scores (the high score board, with
+private emails and a button to remove an entry) and Live now. The hide and feature
 choices are kept in the same database. Public pages must read games through `visibleGames()` in `lib/gameSettings.ts`.
 
 Run `node scripts/admin-password.mjs` to make the three settings it needs, then add them to
@@ -42,6 +43,16 @@ Run `node scripts/admin-password.mjs` to make the three settings it needs, then 
 - `ADMIN_EMAIL`
 - `ADMIN_PASSWORD_HASH`
 - `ADMIN_SESSION_SECRET`
+
+## High score board
+
+When a run reaches the top three of a game, `components/HighScoreDialog.tsx` asks for a name, and a country and
+email if the player wants to give them. The home page shows the board (`components/HighScoreBoard.tsx`).
+Entries live in the same Redis database, in one hash called `high-scores`. Emails must never leave
+`lib/highScoreStore.ts` except for the admin page.
+
+A new game joins the board by sending its score when a run ends. `kit.js` and `kit3d.js` do this already:
+`parent.postMessage({ type: "devneon:score", score }, location.origin)`. Games without a score do not take part.
 
 ## Editing content
 
