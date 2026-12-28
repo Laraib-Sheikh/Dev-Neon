@@ -33,9 +33,9 @@ const categories: Record<string, Category> = {
   },
   Adventure: {
     label: "Adventure",
-    description: "Play free online adventure games in your browser: light a 3D island, escape a dark maze or slip past a dragon. No download, no sign-up.",
+    description: "Play free online adventure games in your browser: rule a 3D open world, escape a dark maze or slip past a dragon. No download, no sign-up.",
     intro:
-      "Explore an island and light its old lighthouse, find gems in a maze before your torch burns out, or tiptoe past a sleeping dragon. Every adventure here is in 3D.",
+      "Run a whole island as a tiger with a phone full of cars, light an old lighthouse, find gems in a maze before your torch burns out, or tiptoe past a sleeping dragon. Every adventure here is in 3D.",
   },
   Word: {
     label: "Word",

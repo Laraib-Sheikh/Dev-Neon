@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<!-- The /devsneongames/baagh-boss page is the one search engines should list. -->
+<meta name="robots" content="noindex">
+<title>Baagh Boss — Dev Neon</title>
+<link rel="stylesheet" href="style.css">
+<link rel="modulepreload" href="../shared/three-hd/three.module.min.js">
+</head>
+<body>
+<canvas id="view" aria-label="Baagh Boss, a 3D open world game. Walk with W A S D, press E to get in a vehicle and P to open the phone."></canvas>
+
+<div id="hud" hidden>
+  <canvas id="map" width="280" height="280" aria-hidden="true"></canvas>
+  <div id="money"><b id="cash">₹0</b><span id="fame">0 fame</span><span id="heat" hidden></span></div>
+  <div id="goal"><p id="goalName"></p><p id="goalHint"></p></div>
+  <p id="speed" hidden><b>0</b> km/h<span id="height"></span></p>
+  <div id="pin" hidden><i></i><span></span></div>
+  <p id="toast" role="status"></p>
+  <button id="prompt" type="button" hidden></button>
+</div>
+
+<div id="touch" hidden>
+  <div id="stick"><i></i></div>
+  <button id="tUp" type="button">Jump</button>
+  <button id="tDown" type="button">Run</button>
+  <button id="tUse" type="button">Get in</button>
+</div>
+<div id="tools" hidden>
+  <button id="bPhone" type="button">Phone</button>
+  <button id="bCash" type="button">Throw cash</button>
+  <button id="bMute" type="button">Sound on</button>
+</div>
+
+<div id="phone" hidden role="dialog" aria-label="Phone"><div id="screen"></div></div>
+<div id="shutter" hidden>
+  <button id="sFlip" type="button">Flip</button><button id="sTake" type="button" aria-label="Take photo"></button><button id="sClose" type="button">Close</button>
+</div>
+<div id="flash"></div>
+<div id="fade"></div>
+
+<div id="menu">
+  <h1>Baagh Boss</h1>
+  <p id="menuText">You are the boss of the whole island. Drive, fly, dress up, take jobs, buy businesses and throw cash in the air.</p>
+  <button id="play" type="button" disabled>Loading</button>
+  <p id="controls"></p>
+</div>
+
+<script src="../shared/ads.js"></script>
+<script type="module" src="game.js"></script>
+</body>
+</html>

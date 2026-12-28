@@ -29,6 +29,35 @@ export type Game = {
 
 export const games: Game[] = [
   {
+    slug: "baagh-boss",
+    name: "Baagh Boss",
+    genre: "Adventure",
+    tagline: "Be the tiger who runs the whole island in a 3D open world. Drive, fly and make it rain cash.",
+    description:
+      "Live like a boss on your own 3D island. Walk through your golden haveli, pick a new suit in the wardrobe, then open your phone and call a car, a superbike, a helicopter or a jet. Drive VIPs around, race the ring road and fly through rings in the sky to earn money, and buy businesses that pay you while you play. Throw cash to your fans, take selfies at famous places, and outrun the police if you drive badly. Day turns to night, the rain comes and goes, and your progress is saved in this browser.",
+    cover: "/play/baagh-boss/cover.jpg",
+    shareImage: "/play/baagh-boss/share.png",
+    src: "/play/baagh-boss/index.html",
+    controls: [
+      { input: "W A S D or arrow keys", action: "Walk, drive and fly" },
+      { input: "E", action: "Get in, get out and use things" },
+      { input: "P", action: "Open the phone" },
+      { input: "Shift", action: "Run, or fly lower" },
+      { input: "Space", action: "Jump, drift or climb" },
+      { input: "G", action: "Throw cash" },
+      { input: "Drag", action: "Look around" },
+      { input: "Touch: left side", action: "Walk and steer" },
+      { input: "M", action: "Sound on or off" },
+    ],
+    tips: [
+      "Buy the chai stall early. Businesses pay you every minute while you play.",
+      "To take off, speed up along the runway first, then climb.",
+      "Police on your tail? Get far away or take to the air until they give up.",
+    ],
+    builtWith: ["Three.js", "WebGL", "Web Audio"],
+    isNew: true,
+  },
+  {
     slug: "sneaky-pages",
     name: "Sneaky Pages",
     genre: "Puzzle",
