@@ -29,6 +29,32 @@ export type Game = {
 
 export const games: Game[] = [
   {
+    slug: "jam-jar",
+    name: "Jam Jar",
+    genre: "Arcade",
+    tagline: "Drop fruit into the jar, join matching ones and grow a giant watermelon.",
+    description:
+      "Two blueberries make a cherry, two cherries make a lime, and so on up to a giant watermelon. The fruit rolls, stacks and squeezes, so every drop matters. Plan ahead to set off chains for extra points, and give the jar a shake when things get stuck. If fruit stays above the rim, the game is over. Your best score is saved in our database, not in your browser.",
+    cover: "/play/jam-jar/cover.jpg",
+    shareImage: "/play/jam-jar/share.png",
+    src: "/play/jam-jar/index.html",
+    controls: [
+      { input: "Move the mouse, then click", action: "Aim and drop" },
+      { input: "Touch: slide, then let go", action: "Aim and drop" },
+      { input: "Left and right arrow keys", action: "Aim" },
+      { input: "Space", action: "Drop" },
+      { input: "Arrow up, or the Shake button", action: "Shake the jar" },
+      { input: "M", action: "Sound on or off" },
+    ],
+    tips: [
+      "Keep the big fruit at one side and build down to small ones at the other.",
+      "Look at the next fruit before you drop this one.",
+      "You start with two shakes. Making a dragon fruit or a watermelon gives you one more.",
+    ],
+    builtWith: ["HTML5 Canvas", "JavaScript", "Web Audio"],
+    isNew: true,
+  },
+  {
     slug: "baagh-boss",
     name: "Baagh Boss",
     genre: "Adventure",

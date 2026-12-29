@@ -54,6 +54,12 @@ Entries live in the same Redis database, in one hash called `high-scores`. Email
 A new game joins the board by sending its score when a run ends. `kit.js` and `kit3d.js` do this already:
 `parent.postMessage({ type: "devneon:score", score }, location.origin)`. Games without a score do not take part.
 
+## Saving progress in the database
+
+Most games keep the best score in the browser. A game can keep it in Redis instead: load
+`public/play/shared/cloud.js` and pass `store: Cloud("<slug>")` to `Arcade` (see Jam Jar). It uses
+`app/api/progress`, with one hash per player and a cookie that only holds a random number.
+
 ## Editing content
 
 All copy for services, case studies, and pricing packages lives in one file:

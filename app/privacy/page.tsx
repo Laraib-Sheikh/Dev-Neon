@@ -19,7 +19,7 @@ export default function PrivacyPage() {
     <GamesLayout>
       <article className="max-w-[68ch] leading-relaxed text-paper/80">
         <h1 className="font-display text-3xl font-semibold text-paper">Privacy policy</h1>
-        <p className="mt-2 text-sm text-paper/60">Last updated 28 December 2026</p>
+        <p className="mt-2 text-sm text-paper/60">Last updated 29 December 2026</p>
 
         <p className="mt-6">
           Dev Neon runs this website and its games. You can play without an account, and we never ask for your
@@ -31,6 +31,11 @@ export default function PrivacyPage() {
           The games save your best scores, current level, sound setting, saved games, likes, recently played games and the name and country you use on the high score board in your
           browser&apos;s local storage. Only likes, play counts, activity statistics and scores you add to the high score board are sent to us, as described below. You can remove it at any time by
           clearing the site data in your browser.
+        </p>
+        <p className="mt-3">
+          Jam Jar is different: it saves your best score and sound setting in our database, run by Upstash. A cookie with a random
+          number lets us find them when you come back. The number does not tell us who you are and is not used for anything else.
+          Both are deleted one year after your last save. Your IP address is used for a short time to stop spam and is not stored with them.
         </p>
 
         <h2 className={heading}>Advertising</h2>

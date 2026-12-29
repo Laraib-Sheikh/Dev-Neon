@@ -21,9 +21,9 @@ const categories: Record<string, Category> = {
   },
   Arcade: {
     label: "Arcade",
-    description: "Play free online arcade games in your browser: stack a tower, swing a frog, grow a fish or sling a signal. No download, no sign-up.",
+    description: "Play free online arcade games in your browser: join fruit in a jar, stack a tower, swing a frog or grow a fish. No download, no sign-up.",
     intro:
-      "Quick to learn and hard to put down. Stack slabs, swing over the water, eat your way up the reef or sling a signal between nodes, then try to beat your own best score.",
+      "Quick to learn and hard to put down. Join fruit in a jam jar, stack slabs, swing over the water, eat your way up the reef or sling a signal between nodes, then try to beat your own best score.",
   },
   Aiming: {
     label: "Aiming",

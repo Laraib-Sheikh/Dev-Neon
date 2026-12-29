@@ -6,7 +6,7 @@ import { askedScore, keepAskedScore, keepPlayerDetails, playerDetails, playerId 
 import { MAX_EMAIL, MAX_NAME, PLACES, placeOf, validScore, type HighScore } from "@/lib/highScores";
 
 type Props = { slug: string; name: string; onDone: () => void };
-type Offer = { score: number; place: number };
+type Offer = { score: number; place: number; inBrowser: boolean };
 
 const places = ["", "1st", "2nd", "3rd"];
 const field = "mt-1.5 block h-12 w-full rounded-lg bg-black/25 px-3 text-base text-paper ring-1 ring-white/20 focus-visible:outline-neon";
@@ -40,12 +40,14 @@ export default function HighScoreDialog({ slug, name, onDone }: Props) {
     const listen = (e: MessageEvent) => {
       if (e.origin !== location.origin || e.data?.type !== "devneon:score" || !top.current || dialog.current?.open) return;
       const score = Math.round(Number(e.data.score));
-      if (!validScore(score) || score <= askedScore(slug)) return;
+      // Games that save in the database say which score there was to beat, so the browser keeps nothing.
+      const inBrowser = typeof e.data.best !== "number";
+      if (!validScore(score) || score <= (inBrowser ? askedScore(slug) : e.data.best)) return;
       const place = placeOf(score, top.current);
       if (place > PLACES) return;
       setStatus("idle");
       setError("");
-      setOffer({ score, place });
+      setOffer({ score, place, inBrowser });
     };
     window.addEventListener("message", listen);
     return () => window.removeEventListener("message", listen);
@@ -63,7 +65,7 @@ export default function HighScoreDialog({ slug, name, onDone }: Props) {
 
   const close = () => dialog.current?.close();
   const closed = () => {
-    if (offer) keepAskedScore(slug, offer.score);
+    if (offer?.inBrowser) keepAskedScore(slug, offer.score);
     setOffer(null);
     onDone();
   };

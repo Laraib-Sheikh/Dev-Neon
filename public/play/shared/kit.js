@@ -8,10 +8,12 @@
   const MUTE_KEY = "devneon-games:muted";
 
   // Storage can throw in private windows or when site data is blocked.
-  const load = (key) => { try { return localStorage.getItem(key); } catch { return null; } };
-  const save = (key, value) => { try { localStorage.setItem(key, String(value)); } catch { /* play on without saving */ } };
+  const browserLoad = (key) => { try { return localStorage.getItem(key); } catch { return null; } };
+  const browserSave = (key, value) => { try { localStorage.setItem(key, String(value)); } catch { /* play on without saving */ } };
 
+  // A game may bring its own `store` (see cloud.js). Then nothing of it is kept in the browser.
   window.Arcade = function Arcade(game) {
+    const load = game.store?.load ?? browserLoad, save = game.store?.save ?? browserSave;
     document.body.insertAdjacentHTML("beforeend", `
       <canvas id="game" role="img"></canvas>
       <div id="hud">
@@ -49,9 +51,10 @@
       // Ends a run: saves a new best and shows the result.
       end(score, reason) {
         kit.levelDone();
-        const record = score > kit.best;
+        const before = kit.best, record = score > before;
         if (record) { kit.best = score; save(bestKey, score); }
-        parent.postMessage({ type: "devneon:score", score: score }, location.origin); // for the high score board
+        // For the high score board. With its own store, the game also says which score there was to beat.
+        parent.postMessage({ type: "devneon:score", score: score, ...(game.store && { best: before }) }, location.origin);
         kit.hud(score);
         kit.tone(240, 0.45, "sawtooth", 0.07, 60);
         kit.show(record ? `New best: ${score}` : `Score: ${score}`, reason, "Tap or press Space to play again");
@@ -100,6 +103,11 @@
         setMuted(muted);
         resize();
         requestAnimationFrame(frame);
+        game.store?.ready.then(() => {
+          kit.best = Math.max(kit.best, Number(load(bestKey)) || 0);
+          setMuted(load(MUTE_KEY) === "1");
+          if (/^Best /.test($("best").textContent)) $("best").textContent = `Best ${kit.best}`;
+        });
       },
     };
 
