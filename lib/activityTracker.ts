@@ -1,6 +1,8 @@
 // Measures how long pages and games are really used, and sends it to /api/activity.
 // Time only counts while the tab is on screen and the visitor did something in the
 // last few minutes, so a forgotten open tab does not count as hours of play.
+import { randomId } from "@/lib/randomId";
+
 const IDLE = 5 * 60_000;
 const NEW_VISIT = 30 * 60_000; // away this long: coming back is a new visit
 const FIRST_BEAT = 15_000;
@@ -47,15 +49,15 @@ export function setActivityOff(off: boolean) {
 function visitor() {
   try {
     let id = localStorage.getItem(VISITOR);
-    if (!id) localStorage.setItem(VISITOR, (id = crypto.randomUUID()));
+    if (!id) localStorage.setItem(VISITOR, (id = randomId()));
     return id;
   } catch {
-    return (spare ??= crypto.randomUUID());
+    return (spare ??= randomId());
   }
 }
 
 const newItem = (kind: Item["kind"], name: string, landing?: Landing): Item => ({
-  id: crypto.randomUUID().replace(/-/g, "").slice(0, 16),
+  id: randomId().replace(/-/g, "").slice(0, 16),
   kind,
   name,
   begun: Date.now(),
@@ -170,8 +172,16 @@ const pageName = () => {
   return location.pathname + (genre && /^[a-z]{1,20}$/i.test(genre) ? `?genre=${genre.toLowerCase()}` : "");
 };
 
-// Call when the address changes. Leaving a page also ends the game on it.
-export function trackPage() {
+// Counting must never break the page for a visitor, whatever their browser is missing.
+const safely = (count: () => void) => {
+  try {
+    count();
+  } catch (e) {
+    console.warn("Visit not counted:", e);
+  }
+};
+
+function countPage() {
   // Private pages carry this mark and are never counted.
   if (navigator.webdriver || activityOff() || document.querySelector("[data-private]")) return;
   start();
@@ -183,10 +193,14 @@ export function trackPage() {
   if (since !== null) send();
 }
 
-export function trackPlay(slug: string) {
-  trackPage(); // makes sure the page itself is counted first
+function countPlay(slug: string) {
+  countPage(); // makes sure the page itself is counted first
   if (!view || play?.name === slug) return;
   settle();
   play = newItem("play", slug);
   if (since !== null) send();
 }
+
+// Call when the address changes. Leaving a page also ends the game on it.
+export const trackPage = () => safely(countPage);
+export const trackPlay = (slug: string) => safely(() => countPlay(slug));

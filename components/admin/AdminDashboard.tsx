@@ -26,6 +26,8 @@ const sections = [
 ] as const;
 type Section = (typeof sections)[number]["id"];
 
+const EVERY = 2 * 60_000; // the numbers load again this often while the page is on screen
+
 const Icon = ({ children }: { children: ReactNode }) => (
   <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="shrink-0">{children}</svg>
 );
@@ -116,6 +118,17 @@ export default function AdminDashboard({ games, connected }: { games: AdminGame[
     const p = presets.find((x) => x.name === preset);
     setRange((r) => (p ? p.range() : r && { ...r }));
   };
+  useEffect(() => {
+    if (!updated || busy || section === "live" || section === "scores") return;
+    const look = () => document.visibilityState === "visible" && Date.now() - updated >= EVERY && refresh();
+    const timer = setInterval(look, 15_000);
+    document.addEventListener("visibilitychange", look);
+    return () => {
+      clearInterval(timer);
+      document.removeEventListener("visibilitychange", look);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [updated, busy, section, preset]);
   const signOut = async () => {
     const res = await fetch("/api/admin/logout", { method: "POST" }).catch(() => null);
     if (res?.ok) router.refresh();

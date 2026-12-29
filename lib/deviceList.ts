@@ -1,3 +1,5 @@
+import { randomId } from "@/lib/randomId";
+
 // Lists of game slugs kept only in the visitor's own browser, newest first.
 const read = (key: string): string[] => {
   try {
@@ -41,7 +43,7 @@ export function myVote(slug: string) {
 }
 export const keepVote = (slug: string, vote: string | null) => write(voteKey(slug), vote ?? "");
 
-function randomId(key: string) {
+function keptId(key: string) {
   let id: string | null = null;
   try {
     id = localStorage.getItem(key);
@@ -49,17 +51,17 @@ function randomId(key: string) {
     // Storage blocked: this visit gets its own number.
   }
   if (!id) {
-    id = crypto.randomUUID();
+    id = randomId();
     write(key, id);
   }
   return id;
 }
 
 // A random number that stops one visitor's vote from counting twice. Made on the first vote.
-export const visitorId = () => randomId("devneon-games:visitor");
+export const visitorId = () => keptId("devneon-games:visitor");
 // Marks this browser's places on the high score board. It is a different number, so a name on the
 // board can never be matched with votes or activity.
-export const playerId = () => randomId("devneon-games:player");
+export const playerId = () => keptId("devneon-games:player");
 
 // The last score the visitor was asked about, so only a better one asks again.
 const askedKey = (slug: string) => `devneon-games:asked:${slug}`;
