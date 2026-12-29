@@ -95,7 +95,7 @@ export default function HighScoreBoard({ boards, games }: { boards: Board[]; gam
   const more = rest.slice(ROWS);
 
   return (
-    <section id="high-scores" aria-labelledby="high-scores-title" className="mb-5 scroll-mt-20 overflow-hidden rounded-xl bg-[#0c1814] ring-1 ring-[#ffb02e]/35">
+    <section id="high-scores" aria-labelledby="high-scores-title" className="scroll-mt-20 overflow-hidden rounded-xl bg-[#0c1814] ring-1 ring-[#ffb02e]/35">
       {/* A row of light bulbs, like the sign above an arcade machine. */}
       <div aria-hidden className="h-3.5 bg-[#ffb02e]/10 bg-[radial-gradient(circle,#ffd48a_0_2px,rgba(255,176,46,0.35)_2.5px_4px,transparent_5px)] bg-[length:18px_14px] bg-center" />
       <div className="p-3 sm:p-4">

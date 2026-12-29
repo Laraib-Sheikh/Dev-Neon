@@ -10,7 +10,10 @@ import { GAMES_PATH } from "@/lib/site";
 
 const grid = "grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4";
 
-// Every game, with the first one large.
+const BEFORE_BOARD = 6; // fills whole rows with two or three games side by side
+
+// Every game, with the first one large. On a computer the high score board is at the top. On smaller
+// screens it would hide the games, so there it comes after the first few.
 function GameWall({ board }: { board: ReactNode }) {
   const router = useRouter();
   const games = useGames();
@@ -19,12 +22,15 @@ function GameWall({ board }: { board: ReactNode }) {
     <section>
       <h1 className="font-display text-xl font-semibold sm:text-2xl">Free online games</h1>
       <p className="mb-4 mt-1 text-paper/75">Tap a game to play. No download, no sign-up.</p>
-      {board}
       <div className={grid}>
         <div className="col-span-2 sm:col-span-3 lg:col-span-2 lg:row-span-2">
           <GameCard game={first} featured sizes="(max-width: 1024px) 100vw, 50vw" />
         </div>
-        {rest.map((g) => (
+        {rest.slice(0, BEFORE_BOARD).map((g) => (
+          <GameCard key={g.slug} game={g} />
+        ))}
+        {board && <div className="col-span-full min-w-0 lg:order-first">{board}</div>}
+        {rest.slice(BEFORE_BOARD).map((g) => (
           <GameCard key={g.slug} game={g} />
         ))}
         <button
