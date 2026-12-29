@@ -12,6 +12,7 @@ export default function AdminLogin({ problems }: { problems: string[] }) {
   const router = useRouter();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const [shown, setShown] = useState(false); // the password can be read
 
   const submit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -42,10 +43,23 @@ export default function AdminLogin({ problems }: { problems: string[] }) {
           Email
           <input name="email" type="email" autoComplete="username" required maxLength={200} className={input} />
         </label>
-        <label className="mt-4 block text-sm font-medium">
-          Password
-          <input name="password" type="password" autoComplete="current-password" required maxLength={200} className={input} />
-        </label>
+        <label htmlFor="password" className="mt-4 block text-sm font-medium">Password</label>
+        <div className="relative">
+          <input id="password" name="password" type={shown ? "text" : "password"} autoComplete="current-password" autoCapitalize="none" autoCorrect="off" spellCheck={false} required maxLength={200} className={`${input} pr-14`} />
+          <button
+            type="button"
+            onClick={() => setShown(!shown)}
+            aria-label={shown ? "Hide password" : "Show password"}
+            title={shown ? "Hide password" : "Show password"}
+            className="absolute bottom-0 right-0 grid h-12 w-12 place-items-center rounded-lg text-paper/70 hover:text-paper focus-visible:outline-neon"
+          >
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z" />
+              <circle cx="12" cy="12" r="3" />
+              {shown && <path d="M4 20 20 4" />}
+            </svg>
+          </button>
+        </div>
         <p role="alert" className="mt-3 min-h-5 text-sm text-[#ffb4a2]">{error}</p>
         <button disabled={busy || !ready} className="mt-2 h-12 w-full rounded-md bg-neon font-semibold text-night hover:bg-paper focus-visible:outline-neon disabled:opacity-60">
           {busy ? "Signing in..." : "Sign in"}
