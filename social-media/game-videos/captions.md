@@ -5,7 +5,8 @@ There is one vertical video (1080 x 1920) for each game, for Instagram Reels, Ti
 - On Instagram and TikTok, links in captions can't be clicked. Put https://devsneon.com in your profile bio.
 - On Facebook, put the link under each caption in your post.
 - YouTube Shorts links can't be clicked in the description or comments. Put https://devsneon.com on your channel profile.
-- Post one or two a day instead of all at once. The newest games are at the end, numbers 44 to 48.
+- Post one or two a day instead of all at once. The newest games are at the end, numbers 44 to 50.
+- Videos 10 to 50 each have their own music, so no two sound the same.
 - The music and sounds were made for these videos, so there is no song licence to worry about.
 
 ## 01. Duck Parade
@@ -546,3 +547,14 @@ File: `49-baagh-boss.mp4`
 > #browsergames #freegames #indiegames #openworld #tiger
 
 Link: https://devsneon.com/devsneongames/baagh-boss
+
+## 50. Jam Jar
+File: `50-jam-jar.mp4`
+
+> One tiny cherry. Watch what happens next. 🍒🍉
+> Can you grow the watermelon? Comment your best score.
+> Free in your browser, no download: devsneon.com
+>
+> #browsergames #freegames #indiegames #fruitgame #satisfying
+
+Link: https://devsneon.com/devsneongames/jam-jar
