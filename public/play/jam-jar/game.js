@@ -10,6 +10,7 @@
   const kit = Arcade({
     id: "jam-jar",
     label: "Jam Jar fruit game. Move with the mouse, a finger or the left and right arrow keys, and drop with Space. Arrow up shakes the jar.",
+    labelColor: "#6b2f2a", // white does not show on the light wall
     store: Cloud("jam-jar"), // the best score and the sound setting live in the site's database
     update, draw, press, move, release, key,
   });

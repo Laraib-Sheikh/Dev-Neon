@@ -200,7 +200,7 @@
       ctx.textBaseline = "alphabetic";
       ctx.font = "600 14px ui-monospace, Menlo, Consolas, monospace";
       ctx.textAlign = "center";
-      ctx.fillStyle = COLORS.paper;
+      ctx.fillStyle = game.labelColor ?? COLORS.paper;
       for (const l of labels) { ctx.globalAlpha = Math.min(1, l.life * 2); ctx.fillText(l.text, l.x, l.y); }
       ctx.globalAlpha = 1;
       requestAnimationFrame(frame);
