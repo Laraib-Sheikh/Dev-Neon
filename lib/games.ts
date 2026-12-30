@@ -29,6 +29,31 @@ export type Game = {
 
 export const games: Game[] = [
   {
+    slug: "planet-parade",
+    name: "Planet Parade",
+    genre: "Puzzle",
+    tagline: "Swap little planets, line up three and travel the stars through endless levels.",
+    description:
+      "Fire planets, ice crystals and sleepy moons are waiting to line up. Swap two neighbours to match three, or make bigger groups for comets, novas, rocket ships and black holes, then swap two of those together. Break rocks, free frozen planets, sweep up stardust and bring lost probes home. Charge the gravity pull to drag the whole sky to one side. The star map never ends, every level is tested by a bot, and there are no lives to wait for. Your progress is saved in this browser.",
+    cover: "/play/planet-parade/cover.jpg",
+    shareImage: "/play/planet-parade/share.png",
+    src: "/play/planet-parade/index.html",
+    controls: [
+      { input: "Drag, or tap two neighbours", action: "Swap planets" },
+      { input: "Arrow keys and Space", action: "Move, pick and swap" },
+      { input: "Pull", action: "Drag everything to one side" },
+      { input: "Meteor, Trade and Stir", action: "Help when you are stuck" },
+      { input: "M", action: "Sound on or off" },
+    ],
+    tips: [
+      "Four in a line makes a comet, a square makes a ship, an L or T makes a nova and five in a line makes a black hole.",
+      "Swap two powers with each other for a much bigger effect.",
+      "Moves you have left at the end turn into comets and give extra points.",
+    ],
+    builtWith: ["HTML5 Canvas", "JavaScript", "Web Audio"],
+    isNew: true,
+  },
+  {
     slug: "jam-jar",
     name: "Jam Jar",
     genre: "Arcade",

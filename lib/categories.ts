@@ -9,9 +9,9 @@ export type Category = {
 const categories: Record<string, Category> = {
   Puzzle: {
     label: "Puzzle",
-    description: "Play free online puzzle games in your browser: brain teasers, arrows, pins, sorting and block puzzles. No download, no sign-up.",
+    description: "Play free online puzzle games in your browser: match three, brain teasers, arrows, pins and sorting. No download, no sign-up.",
     intro:
-      "Pull pins, sort birds, turn tiles, roll a block or outsmart a notebook full of trick questions. These puzzle games start easy and get harder as you go, so they suit a short break as well as a long evening.",
+      "Line up planets, pull pins, sort birds, turn tiles, roll a block or outsmart a notebook full of trick questions. These puzzle games start easy and get harder as you go, so they suit a short break as well as a long evening.",
   },
   Strategy: {
     label: "Strategy",
