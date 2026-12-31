@@ -10,6 +10,8 @@
 // Large 3D strategy games (First Rain, Highline, Saltwind) build on shared/realm, which also uses
 // Afterworld's paint.js, textures.js, buildings.js and style.css. Keep those files in place.
 //
+// Burger Catch and nine other simple games draw with shared/toon.js. Two of them use jam-jar/fruits.js.
+//
 // Only add games you made or have a licence to host.
 
 export type Game = {
@@ -28,6 +30,246 @@ export type Game = {
 };
 
 export const games: Game[] = [
+  {
+    slug: "burger-catch",
+    name: "Burger Catch",
+    genre: "Cooking",
+    tagline: "Catch what the customer ordered, stack the burger and leave the smelly socks.",
+    description:
+      "A hungry animal shows you an order. Move your plate and catch only that food: patty, cheese, tomato, lettuce, onion or egg. When the order is full, the bun drops on top and the next customer comes. Wrong food costs a heart, and you have three. Food you do not need can simply fall past, so you only have to watch the order and move.",
+    cover: "/play/burger-catch/cover.jpg",
+    shareImage: "/play/burger-catch/share.png",
+    src: "/play/burger-catch/index.html",
+    controls: [
+      { input: "Move the mouse, or slide a finger", action: "Move the plate" },
+      { input: "Left and right arrow keys", action: "Move the plate" },
+      { input: "Space", action: "Start" },
+      { input: "M", action: "Sound on or off" },
+    ],
+    tips: [
+      "A tick on the order means you already have that food, so do not catch it twice.",
+      "Food that falls past the plate costs nothing. Wait for the right one.",
+      "A burger without a mistake gives extra points.",
+    ],
+    builtWith: ["HTML5 Canvas", "JavaScript", "Web Audio"],
+    isNew: true,
+  },
+  {
+    slug: "bunny-up",
+    name: "Bunny Up",
+    genre: "Platform",
+    tagline: "The bunny jumps by itself. You steer it from cloud to cloud, as high as you can.",
+    description:
+      "There is no jump button. The bunny bounces off every cloud, and you only slide left or right. Collect stars for extra points and land on a carrot for a super jump. Higher up the clouds get smaller, start to move, and some of them break. Miss a cloud and the climb is over, but the next one starts in a second.",
+    cover: "/play/bunny-up/cover.jpg",
+    shareImage: "/play/bunny-up/share.png",
+    src: "/play/bunny-up/index.html",
+    controls: [
+      { input: "Move the mouse, or slide a finger", action: "Steer" },
+      { input: "Left and right arrow keys", action: "Steer" },
+      { input: "Space", action: "Start" },
+      { input: "M", action: "Sound on or off" },
+    ],
+    tips: [
+      "Look at the next cloud while the bunny is still going up.",
+      "Pink clouds move. Aim for where they will be.",
+      "Cracked clouds hold for one jump only.",
+    ],
+    builtWith: ["HTML5 Canvas", "JavaScript", "Web Audio"],
+    isNew: true,
+  },
+  {
+    slug: "splash-roller",
+    name: "Splash Roller",
+    genre: "Puzzle",
+    tagline: "Swipe to roll the ball and paint every tile. It stops only at a wall.",
+    description:
+      "Swipe and the ball rolls until it hits a wall, painting the floor on its way. Paint every white tile to finish the level. The first levels take a few swipes, and later ones make you think. You can never get stuck, there is no timer, and every level can be finished. Your level is saved in this browser.",
+    cover: "/play/splash-roller/cover.jpg",
+    shareImage: "/play/splash-roller/share.png",
+    src: "/play/splash-roller/index.html",
+    controls: [
+      { input: "Swipe, or drag with the mouse", action: "Roll the ball" },
+      { input: "Arrow keys", action: "Roll the ball" },
+      { input: "Round arrow button", action: "Start the level again" },
+      { input: "Space", action: "Next level" },
+      { input: "M", action: "Sound on or off" },
+    ],
+    tips: [
+      "Look for the wall that will stop the ball before you swipe.",
+      "You can roll over painted tiles as often as you like.",
+      "For the last tile, work backwards: from which side can the ball reach it?",
+    ],
+    builtWith: ["HTML5 Canvas", "JavaScript", "Web Audio"],
+    isNew: true,
+  },
+  {
+    slug: "slice-party",
+    name: "Slice Party",
+    genre: "Reflex",
+    tagline: "Swipe through the flying fruit, but do not touch the cactus.",
+    description:
+      "Fruit flies up from below and you slice it before it falls. Cut three or more in one swipe for extra points. The party gets faster, and soon a cactus joins in. Slicing it costs a heart, and so does every fruit you miss. Three hearts, one finger, and it is hard to stop after one go.",
+    cover: "/play/slice-party/cover.jpg",
+    shareImage: "/play/slice-party/share.png",
+    src: "/play/slice-party/index.html",
+    controls: [
+      { input: "Hold and swipe", action: "Slice the fruit" },
+      { input: "Hold the mouse button and move", action: "Slice the fruit" },
+      { input: "M", action: "Sound on or off" },
+    ],
+    tips: [
+      "Wait for the top of the throw. Fruit is slowest there.",
+      "Let several fruits come together, then cut them in one long swipe.",
+      "The cactus has a red ring around it. You can let it fall, that costs nothing.",
+    ],
+    builtWith: ["HTML5 Canvas", "JavaScript", "Web Audio"],
+    isNew: true,
+  },
+  {
+    slug: "candy-bricks",
+    name: "Candy Bricks",
+    genre: "Arcade",
+    tagline: "Bounce the ball off the paddle and break every candy on the wall.",
+    description:
+      "Move the paddle, keep the ball in the air and break all the candies. Catch the gifts that fall: a wide paddle, more balls or an extra life. Toffees need two hits. Each new wall is a bit faster, and when only a few candies are left, the ball helps you find them.",
+    cover: "/play/candy-bricks/cover.jpg",
+    shareImage: "/play/candy-bricks/share.png",
+    src: "/play/candy-bricks/index.html",
+    controls: [
+      { input: "Move the mouse, or slide a finger", action: "Move the paddle" },
+      { input: "Left and right arrow keys", action: "Move the paddle" },
+      { input: "Space", action: "Send the ball at once" },
+      { input: "M", action: "Sound on or off" },
+    ],
+    tips: [
+      "Hit the ball with the edge of the paddle to send it sideways.",
+      "Break a way through at the side and let the ball bounce above the wall.",
+      "Several candies in a row without touching the paddle are worth more.",
+    ],
+    builtWith: ["HTML5 Canvas", "JavaScript", "Web Audio"],
+    isNew: true,
+  },
+  {
+    slug: "wiggle-worm",
+    name: "Wiggle Worm",
+    genre: "Arcade",
+    tagline: "Steer the worm, eat the fruit and grow as long as you can.",
+    description:
+      "Swipe to turn the worm towards the fruit. Every fruit makes it longer and a little faster. After every fifth fruit a star appears for a few seconds and gives five points. The game ends when the worm bumps into the fence or into itself, and a short moment of grace lets you turn away at the last second.",
+    cover: "/play/wiggle-worm/cover.jpg",
+    shareImage: "/play/wiggle-worm/share.png",
+    src: "/play/wiggle-worm/index.html",
+    controls: [
+      { input: "Swipe, or drag with the mouse", action: "Turn the worm" },
+      { input: "Arrow keys", action: "Turn the worm" },
+      { input: "Space", action: "Start" },
+      { input: "M", action: "Sound on or off" },
+    ],
+    tips: [
+      "You do not have to lift your finger. One long drag can hold many turns.",
+      "Move along the fence and keep the middle free.",
+      "Follow your own tail when you need time to think.",
+    ],
+    builtWith: ["HTML5 Canvas", "JavaScript", "Web Audio"],
+    isNew: true,
+  },
+  {
+    slug: "honey-slide",
+    name: "Honey Slide",
+    genre: "Number",
+    tagline: "Slide the honey pots, join equal numbers and double your way to 2048.",
+    description:
+      "Swipe and all the pots slide together. Two pots with the same number become one with double the number. Start with twos and fours and try to reach 2048, then keep going. You can take back three moves in each game. There is no timer, and your game is saved in this browser, so you can go on later.",
+    cover: "/play/honey-slide/cover.jpg",
+    shareImage: "/play/honey-slide/share.png",
+    src: "/play/honey-slide/index.html",
+    controls: [
+      { input: "Swipe, or drag with the mouse", action: "Slide all pots" },
+      { input: "Arrow keys", action: "Slide all pots" },
+      { input: "Curved arrow button", action: "Take back a move" },
+      { input: "Round arrow button", action: "New game" },
+      { input: "M", action: "Sound on or off" },
+    ],
+    tips: [
+      "Keep your biggest pot in one corner.",
+      "Use two directions most of the time and a third only when you must.",
+      "Build a row that goes from big to small, so the pots join one after another.",
+    ],
+    builtWith: ["HTML5 Canvas", "JavaScript", "Web Audio"],
+    isNew: true,
+  },
+  {
+    slug: "cake-candles",
+    name: "Cake Candles",
+    genre: "Aiming",
+    tagline: "Tap to throw candles into a turning cake without hitting another one.",
+    description:
+      "One tap throws one candle into the turning cake. Find a free spot, because two candles must never bump. Hit a berry for three extra points. When all candles are in, the next cake comes, and it may turn faster, slow down or change direction.",
+    cover: "/play/cake-candles/cover.jpg",
+    shareImage: "/play/cake-candles/share.png",
+    src: "/play/cake-candles/index.html",
+    controls: [
+      { input: "Tap or click", action: "Throw a candle" },
+      { input: "Space", action: "Throw a candle" },
+      { input: "M", action: "Sound on or off" },
+    ],
+    tips: [
+      "Watch one full turn first. There is no timer.",
+      "The candle lands at the bottom of the cake, so watch that spot.",
+      "On cakes that change direction, throw just after the turn.",
+    ],
+    builtWith: ["HTML5 Canvas", "JavaScript", "Web Audio"],
+    isNew: true,
+  },
+  {
+    slug: "busy-bee",
+    name: "Busy Bee",
+    genre: "Flying",
+    tagline: "Tap to flap, fly between the flowers and collect the honey.",
+    description:
+      "Every tap makes the bee flap its wings once. Fly through the gaps between the flowers and pick up honey on the way for two extra points. The gaps start wide and slowly get smaller. A game takes a minute, and you will want one more try.",
+    cover: "/play/busy-bee/cover.jpg",
+    shareImage: "/play/busy-bee/share.png",
+    src: "/play/busy-bee/index.html",
+    controls: [
+      { input: "Tap or click", action: "Flap" },
+      { input: "Space or arrow up", action: "Flap" },
+      { input: "M", action: "Sound on or off" },
+    ],
+    tips: [
+      "Short, even taps keep the bee level.",
+      "Aim for the lower half of the gap, because a flap lifts you up.",
+      "Leave the honey if it takes you too close to a flower.",
+    ],
+    builtWith: ["HTML5 Canvas", "JavaScript", "Web Audio"],
+    isNew: true,
+  },
+  {
+    slug: "four-frogs",
+    name: "Four Frogs",
+    genre: "Board",
+    tagline: "Drop frogs into the pond and get four in a row before the other side does.",
+    description:
+      "Tap a column and your frog drops to the lowest free place. Four in a row wins: across, up or diagonal. Play against the computer on Easy, Medium or Hard, or choose 2 players and pass the phone to a friend. The games you win are counted in this browser.",
+    cover: "/play/four-frogs/cover.jpg",
+    shareImage: "/play/four-frogs/share.png",
+    src: "/play/four-frogs/index.html",
+    controls: [
+      { input: "Tap or click a column", action: "Drop a frog" },
+      { input: "Left and right arrow keys", action: "Choose a column" },
+      { input: "Space", action: "Drop a frog" },
+      { input: "Buttons at the top", action: "Easy, Medium, Hard or 2 players" },
+      { input: "M", action: "Sound on or off" },
+    ],
+    tips: [
+      "Start in the middle. It is part of the most rows.",
+      "When the other side has three in a row, block it at once.",
+      "Try to build two threes at the same time. Only one can be blocked.",
+    ],
+    builtWith: ["HTML5 Canvas", "JavaScript", "Web Audio"],
+    isNew: true,
+  },
   {
     slug: "planet-parade",
     name: "Planet Parade",

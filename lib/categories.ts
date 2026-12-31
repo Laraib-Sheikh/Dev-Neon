@@ -9,9 +9,9 @@ export type Category = {
 const categories: Record<string, Category> = {
   Puzzle: {
     label: "Puzzle",
-    description: "Play free online puzzle games in your browser: match three, brain teasers, arrows, pins and sorting. No download, no sign-up.",
+    description: "Play free online puzzle games in your browser: match three, brain teasers, painting mazes and sorting. No download, no sign-up.",
     intro:
-      "Line up planets, pull pins, sort birds, turn tiles, roll a block or outsmart a notebook full of trick questions. These puzzle games start easy and get harder as you go, so they suit a short break as well as a long evening.",
+      "Line up planets, paint a maze, pull pins, sort birds, turn tiles, roll a block or outsmart a notebook full of trick questions. These puzzle games start easy and get harder as you go, so they suit a short break as well as a long evening.",
   },
   Strategy: {
     label: "Strategy",
@@ -21,15 +21,15 @@ const categories: Record<string, Category> = {
   },
   Arcade: {
     label: "Arcade",
-    description: "Play free online arcade games in your browser: join fruit in a jar, stack a tower, swing a frog or grow a fish. No download, no sign-up.",
+    description: "Play free online arcade games in your browser: break candy bricks, steer a worm, join fruit or stack a tower. No download, no sign-up.",
     intro:
-      "Quick to learn and hard to put down. Join fruit in a jam jar, stack slabs, swing over the water, eat your way up the reef or sling a signal between nodes, then try to beat your own best score.",
+      "Quick to learn and hard to put down. Break a wall of candy, steer a hungry worm, join fruit in a jam jar, stack slabs, swing over the water, eat your way up the reef or sling a signal between nodes, then try to beat your own best score.",
   },
   Aiming: {
     label: "Aiming",
-    description: "Play free online aiming games in your browser: 3D archery, a bubble shooter and trick shots off the walls. No download, no sign-up.",
+    description: "Play free online aiming games in your browser: 3D archery, a bubble shooter, trick shots and cake candles. No download, no sign-up.",
     intro:
-      "Line it up and let go. Read the wind in 3D archery, match colours in a bubble shooter, or bounce a single shot off the walls to hit every target.",
+      "Line it up and let go. Read the wind in 3D archery, match colours in a bubble shooter, throw candles into a turning cake, or bounce a single shot off the walls to hit every target.",
   },
   Adventure: {
     label: "Adventure",
@@ -57,9 +57,9 @@ const categories: Record<string, Category> = {
   },
   Reflex: {
     label: "Reflex",
-    description: "Play free online reflex games in your browser: bonk moles in a 3D garden or spin a shield to stop threats. No download, no sign-up.",
+    description: "Play free online reflex games in your browser: slice flying fruit, bonk 3D moles or spin a shield. No download, no sign-up.",
     intro:
-      "Test how fast you react, and how well you hold back. Bonk the moles but spare the rabbits, or block the threats and still let the good data through.",
+      "Test how fast you react, and how well you hold back. Slice the fruit but not the cactus, bonk the moles but spare the rabbits, or block the threats and still let the good data through.",
   },
   Racing: {
     label: "Racing",
@@ -69,15 +69,15 @@ const categories: Record<string, Category> = {
   },
   Platform: {
     label: "Platform",
-    description: "Play free online platform games in your browser: jump across 3D sky islands or guide a walking robot. No download, no sign-up.",
+    description: "Play free online platform games in your browser: bounce a bunny up the clouds or jump across 3D sky islands. No download, no sign-up.",
     intro:
-      "Jump between islands in the sky and collect the stars, or time every jump for a robot that never stops walking.",
+      "Bounce a bunny from cloud to cloud, jump between islands in the sky, or time every jump for a robot that never stops walking.",
   },
   Number: {
     label: "Number",
-    description: "Play free online number games in your browser: join and double number blocks or link numbers to reach a target. No download, no sign-up.",
+    description: "Play free online number games in your browser: slide and double to 2048 or link numbers to reach a target. No download, no sign-up.",
     intro:
-      "Drop equal blocks together to double them, or link neighbouring numbers that add up to the target. A little mental arithmetic, with a score to beat.",
+      "Slide honey pots to 2048, drop equal blocks together to double them, or link neighbouring numbers that add up to the target. A little mental arithmetic, with a score to beat.",
   },
   Music: {
     label: "Music",
@@ -93,9 +93,9 @@ const categories: Record<string, Category> = {
   },
   Flying: {
     label: "Flying",
-    description: "Play free online flying games in your browser: pilot a 3D mail plane or drift in a hot-air balloon. No download, no sign-up.",
+    description: "Play free online flying games in your browser: flap a busy bee, pilot a 3D mail plane or drift in a balloon. No download, no sign-up.",
     intro:
-      "Fly a mail plane through a canyon and drop a parcel on every dock, or take up a hot-air balloon that only the wind can steer.",
+      "Flap a bee between the flowers, fly a mail plane through a canyon and drop a parcel on every dock, or take up a hot-air balloon that only the wind can steer.",
   },
   Balance: {
     label: "Balance",
@@ -110,13 +110,13 @@ const categories: Record<string, Category> = {
   },
   Cooking: {
     label: "Cooking",
-    description: "Play a free online cooking game in your browser and run a 3D bakery for hungry animals. No download, no sign-up.",
-    intro: "Take the orders, bake them in time and keep the whole queue happy.",
+    description: "Play free online cooking games in your browser: catch burgers to order or run a 3D bakery. No download, no sign-up.",
+    intro: "Catch the right food for a burger, or take the orders in a bakery and bake them in time. Hungry animals are waiting in both games.",
   },
   Board: {
     label: "Board",
-    description: "Play a free online board game in your browser, alone or with a friend on the same device. No download, no sign-up.",
-    intro: "Take turns on a farm board and close off fields to claim them, alone or with a second player.",
+    description: "Play free online board games in your browser, alone or with a friend: four in a row and a farm game. No download, no sign-up.",
+    intro: "Get four frogs in a row, or close off fields on a farm board to claim them. Play alone or with a second player on the same device.",
   },
 };
 
