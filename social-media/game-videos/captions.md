@@ -2,11 +2,11 @@
 
 There is one vertical video (1080 x 1920) for each game, for Instagram Reels, TikTok, YouTube Shorts and Facebook Reels.
 
-- On Instagram and TikTok, links in captions can't be clicked. Put https://devsneon.com in your profile bio.
-- On Facebook, put the link under each caption in your post.
-- YouTube Shorts links can't be clicked in the description or comments. Put https://devsneon.com on your channel profile.
-- Post one or two a day instead of all at once. The newest games are at the end, numbers 44 to 50.
-- Videos 10 to 50 each have their own music, so no two sound the same.
+- On Instagram and TikTok, links in captions can't be clicked. Put https://devsneon.com/ig in your Instagram bio and https://devsneon.com/tt in your TikTok bio.
+- On Facebook, put the link under each caption in your post. These links start with /fb, so the admin page can count visitors from Facebook.
+- YouTube Shorts links can't be clicked in the description or comments. Put https://devsneon.com/yt on your channel profile.
+- Post one or two a day instead of all at once. The newest games are at the end, numbers 51 to 60.
+- Videos 10 to 60 each have their own music, so no two sound the same.
 - The music and sounds were made for these videos, so there is no song licence to worry about.
 
 ## 01. Duck Parade
@@ -18,7 +18,7 @@ File: `01-duck-parade.mp4`
 >
 > #browsergames #freegames #indiegames #ducks #crossyroad
 
-Link: https://devsneon.com/devsneongames/duck-parade
+Link: https://devsneon.com/fb/duck-parade
 
 ## 02. Marble Tilt
 File: `02-marble-tilt.mp4`
@@ -29,7 +29,7 @@ File: `02-marble-tilt.mp4`
 >
 > #browsergames #freegames #indiegames #puzzlegame #maze
 
-Link: https://devsneon.com/devsneongames/marble-tilt
+Link: https://devsneon.com/fb/marble-tilt
 
 ## 03. Penguin Slide
 File: `03-penguin-slide.mp4`
@@ -40,7 +40,7 @@ File: `03-penguin-slide.mp4`
 >
 > #browsergames #freegames #indiegames #penguin #curling
 
-Link: https://devsneon.com/devsneongames/penguin-slide
+Link: https://devsneon.com/fb/penguin-slide
 
 ## 04. Canyon Post
 File: `04-canyon-post.mp4`
@@ -51,7 +51,7 @@ File: `04-canyon-post.mp4`
 >
 > #browsergames #freegames #indiegames #flyinggame #3dgame
 
-Link: https://devsneon.com/devsneongames/canyon-post
+Link: https://devsneon.com/fb/canyon-post
 
 ## 05. Snow Rally
 File: `05-snow-rally.mp4`
@@ -62,7 +62,7 @@ File: `05-snow-rally.mp4`
 >
 > #browsergames #freegames #indiegames #racinggame #rally
 
-Link: https://devsneon.com/devsneongames/snow-rally
+Link: https://devsneon.com/fb/snow-rally
 
 ## 06. Fox Dash
 File: `06-fox-dash.mp4`
@@ -73,7 +73,7 @@ File: `06-fox-dash.mp4`
 >
 > #browsergames #freegames #indiegames #endlessrunner #fox
 
-Link: https://devsneon.com/devsneongames/fox-dash
+Link: https://devsneon.com/fb/fox-dash
 
 ## 07. Torch Maze
 File: `07-torch-maze.mp4`
@@ -84,7 +84,7 @@ File: `07-torch-maze.mp4`
 >
 > #browsergames #freegames #indiegames #mazegame #adventuregame
 
-Link: https://devsneon.com/devsneongames/torch-maze
+Link: https://devsneon.com/fb/torch-maze
 
 ## 08. Double Drop
 File: `08-double-drop.mp4`
@@ -95,7 +95,7 @@ File: `08-double-drop.mp4`
 >
 > #browsergames #freegames #indiegames #numbergame #puzzlegame
 
-Link: https://devsneon.com/devsneongames/double-drop
+Link: https://devsneon.com/fb/double-drop
 
 ## 09. Cloud Steps
 File: `09-cloud-steps.mp4`
@@ -106,7 +106,7 @@ File: `09-cloud-steps.mp4`
 >
 > #browsergames #freegames #indiegames #platformer #3dgame
 
-Link: https://devsneon.com/devsneongames/cloud-steps
+Link: https://devsneon.com/fb/cloud-steps
 
 ## 10. Spell Train
 File: `10-spell-train.mp4`
@@ -117,7 +117,7 @@ File: `10-spell-train.mp4`
 >
 > #browsergames #freegames #indiegames #wordgame #spelling
 
-Link: https://devsneon.com/devsneongames/spell-train
+Link: https://devsneon.com/fb/spell-train
 
 ## 11. Drum Road
 File: `11-drum-road.mp4`
@@ -128,7 +128,7 @@ File: `11-drum-road.mp4`
 >
 > #browsergames #freegames #indiegames #rhythmgame #drums
 
-Link: https://devsneon.com/devsneongames/drum-road
+Link: https://devsneon.com/fb/drum-road
 
 ## 12. Tumble Block
 File: `12-tumble-block.mp4`
@@ -139,7 +139,7 @@ File: `12-tumble-block.mp4`
 >
 > #browsergames #freegames #indiegames #puzzlegame #brainteaser
 
-Link: https://devsneon.com/devsneongames/tumble-block
+Link: https://devsneon.com/fb/tumble-block
 
 ## 13. Mole Patch
 File: `13-mole-patch.mp4`
@@ -150,7 +150,7 @@ File: `13-mole-patch.mp4`
 >
 > #browsergames #freegames #indiegames #reflexgame #whackamole
 
-Link: https://devsneon.com/devsneongames/mole-patch
+Link: https://devsneon.com/fb/mole-patch
 
 ## 14. Toy Pairs
 File: `14-toy-pairs.mp4`
@@ -161,7 +161,7 @@ File: `14-toy-pairs.mp4`
 >
 > #browsergames #freegames #indiegames #memorygame #braintraining
 
-Link: https://devsneon.com/devsneongames/toy-pairs
+Link: https://devsneon.com/fb/toy-pairs
 
 ## 15. Slab Tower
 File: `15-slab-tower.mp4`
@@ -172,7 +172,7 @@ File: `15-slab-tower.mp4`
 >
 > #browsergames #freegames #indiegames #stackgame #arcade
 
-Link: https://devsneon.com/devsneongames/slab-tower
+Link: https://devsneon.com/fb/slab-tower
 
 ## 16. Windy Arrow
 File: `16-windy-arrow.mp4`
@@ -183,7 +183,7 @@ File: `16-windy-arrow.mp4`
 >
 > #browsergames #freegames #indiegames #archery #aimgame
 
-Link: https://devsneon.com/devsneongames/windy-arrow
+Link: https://devsneon.com/fb/windy-arrow
 
 ## 17. Drift Balloon
 File: `17-drift-balloon.mp4`
@@ -194,7 +194,7 @@ File: `17-drift-balloon.mp4`
 >
 > #browsergames #freegames #indiegames #hotairballoon #relaxinggame
 
-Link: https://devsneon.com/devsneongames/drift-balloon
+Link: https://devsneon.com/fb/drift-balloon
 
 ## 18. Lantern Isle
 File: `18-lantern-isle.mp4`
@@ -205,7 +205,7 @@ File: `18-lantern-isle.mp4`
 >
 > #browsergames #freegames #indiegames #adventuregame #3dgame
 
-Link: https://devsneon.com/devsneongames/lantern-isle
+Link: https://devsneon.com/fb/lantern-isle
 
 ## 19. Bank Shot
 File: `19-bank-shot.mp4`
@@ -216,7 +216,7 @@ File: `19-bank-shot.mp4`
 >
 > #browsergames #freegames #indiegames #aimgame #trickshot
 
-Link: https://devsneon.com/devsneongames/bank-shot
+Link: https://devsneon.com/fb/bank-shot
 
 ## 20. Beat Circle
 File: `20-beat-circle.mp4`
@@ -227,7 +227,7 @@ File: `20-beat-circle.mp4`
 >
 > #browsergames #freegames #indiegames #rhythmgame #music
 
-Link: https://devsneon.com/devsneongames/beat-circle
+Link: https://devsneon.com/fb/beat-circle
 
 ## 21. Sum Path
 File: `21-sum-path.mp4`
@@ -238,7 +238,7 @@ File: `21-sum-path.mp4`
 >
 > #browsergames #freegames #indiegames #mathgame #numbergame
 
-Link: https://devsneon.com/devsneongames/sum-path
+Link: https://devsneon.com/fb/sum-path
 
 ## 22. Apex Loop
 File: `22-apex-loop.mp4`
@@ -249,7 +249,7 @@ File: `22-apex-loop.mp4`
 >
 > #browsergames #freegames #indiegames #racinggame #drift
 
-Link: https://devsneon.com/devsneongames/apex-loop
+Link: https://devsneon.com/fb/apex-loop
 
 ## 23. Word Unlock
 File: `23-word-unlock.mp4`
@@ -260,7 +260,7 @@ File: `23-word-unlock.mp4`
 >
 > #browsergames #freegames #indiegames #wordgame #anagram
 
-Link: https://devsneon.com/devsneongames/word-unlock
+Link: https://devsneon.com/fb/word-unlock
 
 ## 24. Trace Back
 File: `24-trace-back.mp4`
@@ -271,7 +271,7 @@ File: `24-trace-back.mp4`
 >
 > #browsergames #freegames #indiegames #memorygame #braintraining
 
-Link: https://devsneon.com/devsneongames/trace-back
+Link: https://devsneon.com/fb/trace-back
 
 ## 25. Exit Node
 File: `25-exit-node.mp4`
@@ -282,7 +282,7 @@ File: `25-exit-node.mp4`
 >
 > #browsergames #freegames #indiegames #platformer #onebutton
 
-Link: https://devsneon.com/devsneongames/exit-node
+Link: https://devsneon.com/fb/exit-node
 
 ## 26. Pulse Relay
 File: `26-pulse-relay.mp4`
@@ -293,7 +293,7 @@ File: `26-pulse-relay.mp4`
 >
 > #browsergames #freegames #indiegames #arcade #onebutton
 
-Link: https://devsneon.com/devsneongames/pulse-relay
+Link: https://devsneon.com/fb/pulse-relay
 
 ## 27. Circuit Weave
 File: `27-circuit-weave.mp4`
@@ -304,7 +304,7 @@ File: `27-circuit-weave.mp4`
 >
 > #browsergames #freegames #indiegames #puzzlegame #satisfying
 
-Link: https://devsneon.com/devsneongames/circuit-weave
+Link: https://devsneon.com/fb/circuit-weave
 
 ## 28. Core Guard
 File: `28-core-guard.mp4`
@@ -315,7 +315,7 @@ File: `28-core-guard.mp4`
 >
 > #browsergames #freegames #indiegames #reflexgame #arcade
 
-Link: https://devsneon.com/devsneongames/core-guard
+Link: https://devsneon.com/fb/core-guard
 
 ## 29. Split Signal
 File: `29-split-signal.mp4`
@@ -326,7 +326,7 @@ File: `29-split-signal.mp4`
 >
 > #browsergames #freegames #indiegames #onebutton #arcade
 
-Link: https://devsneon.com/devsneongames/split-signal
+Link: https://devsneon.com/fb/split-signal
 
 ## 30. Bear Bakery
 File: `30-bear-bakery.mp4`
@@ -337,7 +337,7 @@ File: `30-bear-bakery.mp4`
 >
 > #browsergames #freegames #indiegames #cookinggame #cozygames
 
-Link: https://devsneon.com/devsneongames/bear-bakery
+Link: https://devsneon.com/fb/bear-bakery
 
 ## 31. Dragon Nap
 File: `31-dragon-nap.mp4`
@@ -348,7 +348,7 @@ File: `31-dragon-nap.mp4`
 >
 > #browsergames #freegames #indiegames #dragon #sneaky
 
-Link: https://devsneon.com/devsneongames/dragon-nap
+Link: https://devsneon.com/fb/dragon-nap
 
 ## 32. Curve Kick
 File: `32-curve-kick.mp4`
@@ -359,7 +359,7 @@ File: `32-curve-kick.mp4`
 >
 > #browsergames #freegames #indiegames #football #freekick
 
-Link: https://devsneon.com/devsneongames/curve-kick
+Link: https://devsneon.com/fb/curve-kick
 
 ## 33. Cabbage Patrol
 File: `33-cabbage-patrol.mp4`
@@ -370,7 +370,7 @@ File: `33-cabbage-patrol.mp4`
 >
 > #browsergames #freegames #indiegames #towerdefense #strategygame
 
-Link: https://devsneon.com/devsneongames/cabbage-patrol
+Link: https://devsneon.com/fb/cabbage-patrol
 
 ## 34. Fence Farm
 File: `34-fence-farm.mp4`
@@ -381,7 +381,7 @@ File: `34-fence-farm.mp4`
 >
 > #browsergames #freegames #indiegames #boardgames #strategygame
 
-Link: https://devsneon.com/devsneongames/fence-farm
+Link: https://devsneon.com/fb/fence-farm
 
 ## 35. Bubble Bay
 File: `35-bubble-bay.mp4`
@@ -392,7 +392,7 @@ File: `35-bubble-bay.mp4`
 >
 > #browsergames #freegames #indiegames #bubbleshooter #satisfying
 
-Link: https://devsneon.com/devsneongames/bubble-bay
+Link: https://devsneon.com/fb/bubble-bay
 
 ## 36. Snack Reef
 File: `36-snack-reef.mp4`
@@ -403,7 +403,7 @@ File: `36-snack-reef.mp4`
 >
 > #browsergames #freegames #indiegames #fishgame #arcade
 
-Link: https://devsneon.com/devsneongames/snack-reef
+Link: https://devsneon.com/fb/snack-reef
 
 ## 37. Pumpkin Haul
 File: `37-pumpkin-haul.mp4`
@@ -414,7 +414,7 @@ File: `37-pumpkin-haul.mp4`
 >
 > #browsergames #freegames #indiegames #drivinggame #physicsgame
 
-Link: https://devsneon.com/devsneongames/pumpkin-haul
+Link: https://devsneon.com/fb/pumpkin-haul
 
 ## 38. Ribbit Swing
 File: `38-ribbit-swing.mp4`
@@ -425,7 +425,7 @@ File: `38-ribbit-swing.mp4`
 >
 > #browsergames #freegames #indiegames #onebutton #arcade
 
-Link: https://devsneon.com/devsneongames/ribbit-swing
+Link: https://devsneon.com/fb/ribbit-swing
 
 ## 39. Quilt Day
 File: `39-quilt-day.mp4`
@@ -436,7 +436,7 @@ File: `39-quilt-day.mp4`
 >
 > #browsergames #freegames #indiegames #blockpuzzle #cozygames
 
-Link: https://devsneon.com/devsneongames/quilt-day
+Link: https://devsneon.com/fb/quilt-day
 
 ## 40. Hedgehog Hearts
 File: `40-hedgehog-hearts.mp4`
@@ -447,7 +447,7 @@ File: `40-hedgehog-hearts.mp4`
 >
 > #browsergames #freegames #indiegames #pullthepin #puzzlegame
 
-Link: https://devsneon.com/devsneongames/hedgehog-hearts
+Link: https://devsneon.com/fb/hedgehog-hearts
 
 ## 41. Thirsty Sprout
 File: `41-thirsty-sprout.mp4`
@@ -458,7 +458,7 @@ File: `41-thirsty-sprout.mp4`
 >
 > #browsergames #freegames #indiegames #puzzlegame #drawinggame
 
-Link: https://devsneon.com/devsneongames/thirsty-sprout
+Link: https://devsneon.com/fb/thirsty-sprout
 
 ## 42. Perch Pals
 File: `42-perch-pals.mp4`
@@ -469,7 +469,7 @@ File: `42-perch-pals.mp4`
 >
 > #browsergames #freegames #indiegames #sortinggame #puzzlegame
 
-Link: https://devsneon.com/devsneongames/perch-pals
+Link: https://devsneon.com/fb/perch-pals
 
 ## 43. Arrow Unwind
 File: `43-arrow-unwind.mp4`
@@ -480,7 +480,7 @@ File: `43-arrow-unwind.mp4`
 >
 > #browsergames #freegames #indiegames #puzzlegame #satisfying
 
-Link: https://devsneon.com/devsneongames/arrow-unwind
+Link: https://devsneon.com/fb/arrow-unwind
 
 ## 44. Sneaky Pages
 File: `44-sneaky-pages.mp4`
@@ -491,7 +491,7 @@ File: `44-sneaky-pages.mp4`
 >
 > #browsergames #freegames #indiegames #puzzlegame #brainteaser
 
-Link: https://devsneon.com/devsneongames/sneaky-pages
+Link: https://devsneon.com/fb/sneaky-pages
 
 ## 45. Afterworld
 File: `45-afterworld.mp4`
@@ -502,7 +502,7 @@ File: `45-afterworld.mp4`
 >
 > #browsergames #freegames #indiegames #citybuilder #strategygame
 
-Link: https://devsneon.com/devsneongames/afterworld
+Link: https://devsneon.com/fb/afterworld
 
 ## 46. First Rain
 File: `46-first-rain.mp4`
@@ -513,7 +513,7 @@ File: `46-first-rain.mp4`
 >
 > #browsergames #freegames #indiegames #mars #strategygame
 
-Link: https://devsneon.com/devsneongames/first-rain
+Link: https://devsneon.com/fb/first-rain
 
 ## 47. Highline
 File: `47-highline.mp4`
@@ -524,7 +524,7 @@ File: `47-highline.mp4`
 >
 > #browsergames #freegames #indiegames #trains #strategygame
 
-Link: https://devsneon.com/devsneongames/highline
+Link: https://devsneon.com/fb/highline
 
 ## 48. Saltwind
 File: `48-saltwind.mp4`
@@ -535,7 +535,7 @@ File: `48-saltwind.mp4`
 >
 > #browsergames #freegames #indiegames #sailing #strategygame
 
-Link: https://devsneon.com/devsneongames/saltwind
+Link: https://devsneon.com/fb/saltwind
 
 ## 49. Baagh Boss
 File: `49-baagh-boss.mp4`
@@ -546,7 +546,7 @@ File: `49-baagh-boss.mp4`
 >
 > #browsergames #freegames #indiegames #openworld #tiger
 
-Link: https://devsneon.com/devsneongames/baagh-boss
+Link: https://devsneon.com/fb/baagh-boss
 
 ## 50. Jam Jar
 File: `50-jam-jar.mp4`
@@ -557,4 +557,114 @@ File: `50-jam-jar.mp4`
 >
 > #browsergames #freegames #indiegames #fruitgame #satisfying
 
-Link: https://devsneon.com/devsneongames/jam-jar
+Link: https://devsneon.com/fb/jam-jar
+
+## 51. Burger Catch
+File: `51-burger-catch.mp4`
+
+> One hungry bear. One order. And somebody keeps throwing socks. 🍔🧦
+> How many burgers can you serve?
+> Free in your browser, no download: devsneon.com
+>
+> #browsergames #freegames #indiegames #burger #cookinggame
+
+Link: https://devsneon.com/fb/burger-catch
+
+## 52. Bunny Up
+File: `52-bunny-up.mp4`
+
+> The bunny jumps by itself. You just have to be there. 🐰☁️
+> How high did you get? Comment your score.
+> Free in your browser, no download: devsneon.com
+>
+> #browsergames #freegames #indiegames #bunny #jumpgame
+
+Link: https://devsneon.com/fb/bunny-up
+
+## 53. Splash Roller
+File: `53-splash-roller.mp4`
+
+> Swipe once, paint a whole row. So satisfying. 🎨
+> Which level made you stop and think?
+> Free in your browser, no download: devsneon.com
+>
+> #browsergames #freegames #indiegames #satisfying #puzzlegame
+
+Link: https://devsneon.com/fb/splash-roller
+
+## 54. Slice Party
+File: `54-slice-party.mp4`
+
+> Slice the fruit. Do NOT slice the cactus. 🍉🌵
+> What is your best combo?
+> Free in your browser, no download: devsneon.com
+>
+> #browsergames #freegames #indiegames #fruitgame #satisfying
+
+Link: https://devsneon.com/fb/slice-party
+
+## 55. Candy Bricks
+File: `55-candy-bricks.mp4`
+
+> One ball against a wall of candy. 🍬
+> Can you get past level 5?
+> Free in your browser, no download: devsneon.com
+>
+> #browsergames #freegames #indiegames #arcadegame #candy
+
+Link: https://devsneon.com/fb/candy-bricks
+
+## 56. Wiggle Worm
+File: `56-wiggle-worm.mp4`
+
+> Tiny worm. Very big appetite. 🐛🍎
+> How long can yours get?
+> Free in your browser, no download: devsneon.com
+>
+> #browsergames #freegames #indiegames #snakegame #arcadegame
+
+Link: https://devsneon.com/fb/wiggle-worm
+
+## 57. Honey Slide
+File: `57-honey-slide.mp4`
+
+> 2 + 2 is easy. Getting to 2048 is not. 🍯
+> What is your biggest pot?
+> Free in your browser, no download: devsneon.com
+>
+> #browsergames #freegames #indiegames #2048 #numbergame
+
+Link: https://devsneon.com/fb/honey-slide
+
+## 58. Cake Candles
+File: `58-cake-candles.mp4`
+
+> One tap, one candle. Two must never touch. 🎂
+> Which cake stopped you?
+> Free in your browser, no download: devsneon.com
+>
+> #browsergames #freegames #indiegames #cake #onetapgame
+
+Link: https://devsneon.com/fb/cake-candles
+
+## 59. Busy Bee
+File: `59-busy-bee.mp4`
+
+> Tap, flap, repeat. Just one more try. 🐝🌼
+> Did you get past 20?
+> Free in your browser, no download: devsneon.com
+>
+> #browsergames #freegames #indiegames #bee #onetapgame
+
+Link: https://devsneon.com/fb/busy-bee
+
+## 60. Four Frogs
+File: `60-four-frogs.mp4`
+
+> Four frogs in a row wins. Simple, until your friend blocks you. 🐸
+> Tag the friend you would beat.
+> Free in your browser, no download: devsneon.com
+>
+> #browsergames #freegames #indiegames #boardgame #twoplayer
+
+Link: https://devsneon.com/fb/four-frogs

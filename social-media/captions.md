@@ -1,6 +1,6 @@
 # Captions to copy and paste
 
-On Instagram and TikTok, links in captions can't be clicked. Put https://devsneon.com in your profile bio.
+On Instagram and TikTok, links in captions can't be clicked. Put https://devsneon.com/ig in your Instagram bio and https://devsneon.com/tt in your TikTok bio.
 
 ## Video (9)
 Instagram Reels, TikTok, YouTube Shorts, Facebook Reels
