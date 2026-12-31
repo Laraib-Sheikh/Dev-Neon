@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useState } from "react";
 import GameCard from "@/components/GameCard";
 import { useGames } from "@/components/GamesContext";
 import { randomGame, type Game } from "@/lib/games";
@@ -10,11 +10,8 @@ import { GAMES_PATH } from "@/lib/site";
 
 const grid = "grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4";
 
-const BEFORE_BOARD = 6; // fills whole rows with two or three games side by side
-
-// Every game, with the first one large. On a computer the high score board is at the top. On smaller
-// screens it would hide the games, so there it comes after the first few.
-function GameWall({ board }: { board: ReactNode }) {
+// Every game, with the first one large.
+function GameWall() {
   const router = useRouter();
   const games = useGames();
   const [first, ...rest] = games;
@@ -26,11 +23,7 @@ function GameWall({ board }: { board: ReactNode }) {
         <div className="col-span-2 sm:col-span-3 lg:col-span-2 lg:row-span-2">
           <GameCard game={first} featured sizes="(max-width: 1024px) 100vw, 50vw" />
         </div>
-        {rest.slice(0, BEFORE_BOARD).map((g) => (
-          <GameCard key={g.slug} game={g} />
-        ))}
-        {board && <div className="col-span-full min-w-0 lg:order-first">{board}</div>}
-        {rest.slice(BEFORE_BOARD).map((g) => (
+        {rest.map((g) => (
           <GameCard key={g.slug} game={g} />
         ))}
         <button
@@ -46,7 +39,7 @@ function GameWall({ board }: { board: ReactNode }) {
   );
 }
 
-export default function GameBrowser({ board }: { board?: ReactNode }) {
+export default function GameBrowser() {
   const games = useGames();
   const [mine, setMine] = useState<{ title: string; list: Game[] }[]>([]);
 
@@ -60,7 +53,7 @@ export default function GameBrowser({ board }: { board?: ReactNode }) {
 
   return (
     <>
-      <GameWall board={board} />
+      <GameWall />
       {mine.filter((row) => row.list.length > 0).map((row) => (
         <section key={row.title} className="mt-10">
           <h2 className="mb-3 font-display text-xl font-semibold">{row.title}</h2>

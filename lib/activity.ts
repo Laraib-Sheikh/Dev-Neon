@@ -1,6 +1,14 @@
 // Shapes shared by the activity store (server) and the admin dashboard (browser).
 export const KEEP_DAYS = 90;
 export const DIRECT = "Direct or unknown";
+// What the dashboard says instead, worked out from how the visit began. See readReport().
+export const UNCLEAR = {
+  home: "Opened the home page directly",
+  link: "Opened a shared link, app hidden",
+  back: "Came back on their own",
+  reopened: "Reopened an old tab",
+};
+export const isUnclear = (source: string) => source === DIRECT || Object.values(UNCLEAR).includes(source);
 
 // One page opened, or one game started.
 export type ActivityEvent = {

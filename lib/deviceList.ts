@@ -59,29 +59,3 @@ function keptId(key: string) {
 
 // A random number that stops one visitor's vote from counting twice. Made on the first vote.
 export const visitorId = () => keptId("devneon-games:visitor");
-// Marks this browser's places on the high score board. It is a different number, so a name on the
-// board can never be matched with votes or activity.
-export const playerId = () => keptId("devneon-games:player");
-
-// The last score the visitor was asked about, so only a better one asks again.
-const askedKey = (slug: string) => `devneon-games:asked:${slug}`;
-export function askedScore(slug: string) {
-  try {
-    return Number(localStorage.getItem(askedKey(slug))) || 0;
-  } catch {
-    return 0;
-  }
-}
-export const keepAskedScore = (slug: string, score: number) => write(askedKey(slug), String(score));
-
-// The name and country for the board, to fill in the form next time. The email is not kept.
-const PLAYER = "devneon-games:player-name";
-export function playerDetails(): { name: string; country: string | null } {
-  try {
-    const p = JSON.parse(localStorage.getItem(PLAYER) ?? "{}");
-    return { name: typeof p?.name === "string" ? p.name : "", country: typeof p?.country === "string" ? p.country : null };
-  } catch {
-    return { name: "", country: null };
-  }
-}
-export const keepPlayerDetails = (name: string, country: string) => write(PLAYER, JSON.stringify({ name, country }));

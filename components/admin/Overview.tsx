@@ -7,7 +7,7 @@ import {
   Bars, compare, link, many, Panel, percent, spent, Tiles, whole, within,
   type AdminGame, type Names, type Save,
 } from "@/components/admin/parts";
-import { DIRECT, type ActivityReport } from "@/lib/activity";
+import { isUnclear, type ActivityReport } from "@/lib/activity";
 
 type Props = { report: ActivityReport; games: AdminGame[]; names: Names; save: Save; open: (section: "games" | "traffic" | "visitors") => void };
 
@@ -23,7 +23,7 @@ export default function Overview({ report, games, names, save, open }: Props) {
   const top = report.games[0];
   // One place can have several campaigns. A visitor belongs to only one of them, so they can be added up.
   const places = new Map<string, number>();
-  report.sources.forEach((s) => s.name !== DIRECT && places.set(s.name, (places.get(s.name) ?? 0) + s.visitors));
+  report.sources.forEach((s) => !isUnclear(s.name) && places.set(s.name, (places.get(s.name) ?? 0) + s.visitors));
   const [from] = Array.from(places).sort((x, y) => y[1] - x[1]);
   const best = bestHours(report.hours);
   const left = t.visitors - t.players;

@@ -52,7 +52,7 @@ export async function POST(req: Request) {
       begun: i.begun,
       ms: Math.round(Math.min(i.ms, MAX_MS)),
       ...(isView && i.landing && {
-        source: sourceOf(plain(i.landing.tag, 40), plain(i.landing.referrer, 80), agent),
+        source: sourceOf(plain(i.landing.tag, 40), plain(i.landing.referrer, 80), agent, plain(i.landing.click, 20)),
         campaign: plain(i.landing.campaign, 60) || undefined,
       }),
     });

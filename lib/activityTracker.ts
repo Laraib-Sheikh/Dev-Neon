@@ -11,7 +11,9 @@ const BEAT = 60_000;
 const VISITOR = "devneon:visitor";
 const OFF = "devneon:no-activity";
 
-type Landing = { tag: string; campaign: string; referrer: string };
+type Landing = { tag: string; campaign: string; referrer: string; click: string };
+// Apps and ads add one of these to a link. Only its name is sent, never the number in it.
+const CLICKS = ["igsh", "igshid", "fbclid", "ttclid", "gclid", "gbraid", "wbraid", "msclkid", "twclid", "li_fat_id", "rdt_cid", "epik", "ScCid"];
 type Item = { id: string; kind: "view" | "play"; name: string; begun: number; ms: number; sent: boolean; landing?: Landing };
 
 let view: Item | null = null;
@@ -80,7 +82,7 @@ function landing(): Landing | undefined {
   }
   if (referrer === location.hostname) return;
   const q = new URLSearchParams(location.search);
-  return { tag: q.get("utm_source") ?? "", campaign: q.get("utm_campaign") ?? "", referrer };
+  return { tag: q.get("utm_source") ?? "", campaign: q.get("utm_campaign") ?? "", referrer, click: CLICKS.find((k) => q.has(k)) ?? "" };
 }
 
 // Adds the time since the last call to the open page and game.

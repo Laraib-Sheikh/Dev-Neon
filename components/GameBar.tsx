@@ -112,7 +112,7 @@ export default function GameBar({ slug, name, genre, controls, feedback, counts,
   };
 
   const share = async () => {
-    const url = window.location.origin + window.location.pathname;
+    const url = `${window.location.origin}${window.location.pathname}?utm_source=share`; // counted as "Shared by a player"
     // Phones get their own share menu; computers copy the link.
     if (navigator.share && window.matchMedia("(pointer: coarse)").matches) {
       try {

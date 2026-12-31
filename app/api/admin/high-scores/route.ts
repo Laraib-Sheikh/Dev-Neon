@@ -1,7 +1,6 @@
-import { revalidateTag } from "next/cache";
 import { cookies } from "next/headers";
 import { isAdmin } from "@/lib/adminAuth";
-import { readPrivateScores, removeScore, SCORES_TAG } from "@/lib/highScoreStore";
+import { readPrivateScores, removeScore } from "@/lib/highScoreStore";
 import { sameSite } from "@/lib/rateLimit";
 import { statsReady } from "@/lib/statsStore";
 
@@ -28,7 +27,6 @@ export async function POST(req: Request) {
   if (typeof body?.remove !== "string" || !body.remove) return fail(400, "Bad request.");
   try {
     const scores = await removeScore(body.remove);
-    revalidateTag(SCORES_TAG);
     return answer({ scores });
   } catch {
     return fail(502, "The database did not answer. Nothing was removed.");

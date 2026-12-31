@@ -3,7 +3,8 @@
 import { BusyHours } from "@/components/admin/charts";
 import { minutes } from "@/components/admin/dates";
 import { Bars, many, pageName, Panel, percent, whole, within, type Names, type Save } from "@/components/admin/parts";
-import { DIRECT, type ActivityReport } from "@/lib/activity";
+import ShareLinks from "@/components/admin/ShareLinks";
+import { UNCLEAR, type ActivityReport } from "@/lib/activity";
 
 export default function TrafficView({ report, names, save }: { report: ActivityReport; names: Names; save: Save }) {
   const { totals: t, sources, pages } = report;
@@ -26,11 +27,15 @@ export default function TrafficView({ report, names, save }: { report: ActivityR
             }))}
           />
           <details className="mt-5 text-sm text-paper/65">
-            <summary className="cursor-pointer hover:text-paper focus-visible:outline-neon">Why does it say &ldquo;{DIRECT}&rdquo;?</summary>
-            <p className="mt-2 max-w-[70ch]">
-              Apps often hide where a visitor came from. To be sure, put a tag on the links you share, for example{" "}
-              <code className="break-all text-paper/85">/?utm_source=youtube&amp;utm_campaign=video-name</code>.
-            </p>
+            <summary className="cursor-pointer hover:text-paper focus-visible:outline-neon">What if there is no app or website name?</summary>
+            <p className="mt-2 max-w-[70ch]">Then the browser did not say where the visitor came from. This is what we can still tell:</p>
+            <ul className="mt-2 max-w-[70ch] list-disc space-y-1.5 pl-5 marker:text-neon">
+              <li><b className="text-paper/85">{UNCLEAR.home}</b>: typed the address, used a bookmark, or an app hid itself.</li>
+              <li><b className="text-paper/85">{UNCLEAR.link}</b>: began on a game or another page. Nobody types those, so somebody probably sent the link, often on WhatsApp.</li>
+              <li><b className="text-paper/85">{UNCLEAR.back}</b>: was here in the 30 days before these dates.</li>
+              <li><b className="text-paper/85">{UNCLEAR.reopened}</b>: the page was still open, or was loaded again.</li>
+            </ul>
+            <p className="mt-2 max-w-[70ch]">Share the links from &ldquo;Links for your posts&rdquo; and the name of the app is always recorded.</p>
           </details>
         </Panel>
         <Panel
@@ -49,6 +54,7 @@ export default function TrafficView({ report, names, save }: { report: ActivityR
           />
         </Panel>
       </div>
+      <ShareLinks names={names} />
       {report.buckets.length > 1 && !report.buckets[0].key.includes(" ") && <BusyHours hours={report.hours} />}
     </div>
   );

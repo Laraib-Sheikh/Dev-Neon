@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { card, country, Cover, moment, quiet, whole, type AdminGame, type Call } from "@/components/admin/parts";
 import type { PrivateScore } from "@/lib/highScores";
 
-// Everybody on the high score board, with the private emails and a button to remove an entry.
+// Everybody who was on the old high score board, with the private emails and a button to remove an entry.
 export default function ScoresView({ call, games }: { call: Call; games: AdminGame[] }) {
   const [rows, setRows] = useState<PrivateScore[] | null>(null);
   const [sure, setSure] = useState(""); // the entry waiting for a second press
@@ -42,7 +42,7 @@ export default function ScoresView({ call, games }: { call: Call; games: AdminGa
       {error && <p role="alert" className={`${card} mb-4 p-4 text-[#ffb4a2]`}>{error}</p>}
       <p role="status" className={done ? `${card} mb-4 p-4 text-sm` : "sr-only"}>{done}</p>
       {!rows && !error && <p className="text-paper/65">Loading...</p>}
-      {rows && !boards.length && <p className={`${card} p-5`}>Nobody is on the board yet.</p>}
+      {rows && !boards.length && <p className={`${card} p-5`}>No scores are kept.</p>}
       <div className="grid gap-4">
         {boards.map(({ game, top }) => (
           <section key={game.slug} className={`${card} p-4 sm:p-5`}>
@@ -67,8 +67,8 @@ export default function ScoresView({ call, games }: { call: Call; games: AdminGa
         ))}
       </div>
       <p className="mt-4 max-w-[80ch] text-sm text-paper/65">
-        Visitors see the name, country and score, never the email. Scores are sent by the player&rsquo;s browser, so somebody with technical
-        skill can fake one. If a score or name looks wrong, remove it. Removing cannot be undone. An entry is also deleted when three better scores push it off the board.
+        The board is no longer on the site, so no new scores come in and visitors cannot see these. They stay here until you remove them.
+        Removing cannot be undone.
       </p>
     </div>
   );

@@ -1,4 +1,7 @@
 const hiddenPages = ["services", "work", "templates", "blog", "contact"];
+// Short links for profiles and posts, so the admin page can tell where a visitor came from.
+// The admin page lists them in components/admin/ShareLinks.tsx.
+const shortLinks = { ig: "instagram", tt: "tiktok", yt: "youtube", fb: "facebook", wa: "whatsapp" };
 const oldGenres = [
   "puzzle", "strategy", "arcade", "aiming", "adventure", "word", "sport", "runner", "reflex", "racing",
   "platform", "number", "music", "memory", "flying", "balance", "crossing", "cooking", "board",
@@ -33,6 +36,11 @@ const nextConfig = {
     return [
       { source: "/games", destination: "/devsneongames", permanent: true },
       { source: "/games/:slug", destination: "/devsneongames/:slug", permanent: true },
+
+      ...Object.entries(shortLinks).flatMap(([short, name]) => [
+        { source: `/${short}`, destination: `/?utm_source=${name}`, permanent: false },
+        { source: `/${short}/:slug`, destination: `/devsneongames/:slug?utm_source=${name}`, permanent: false },
+      ]),
 
       // Categories were first shown at /?genre=puzzle.
       ...["/", "/devsneongames"].map((source) => ({

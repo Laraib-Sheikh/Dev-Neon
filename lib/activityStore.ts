@@ -4,6 +4,7 @@ import {
   KEEP_DAYS,
   LIVE_MS,
   MAX_VISITORS,
+  UNCLEAR,
   type ActivityEvent,
   type ActivityReport,
   type CountRow,
@@ -178,7 +179,10 @@ export async function readReport(from: number, to: number, timeZone: string): Pr
     const seen = daysHere.get(e.visitor) ?? new Set();
     daysHere.set(e.visitor, seen.add(when.at(e.start).day));
   }
-  const visitors = new Map<string, VisitorRow & { campaign: string; visits: number }>();
+  const visitors = new Map<string, VisitorRow & { campaign: string; visits: number; landing?: string }>();
+  // Visitors from before these dates, with the first place we knew for them, if any.
+  const known = new Map<string, string>();
+  for (const e of read.events) if (e.start < from && !known.get(e.visitor)) known.set(e.visitor, e.source && e.source !== DIRECT ? e.source : "");
 
   for (const e of events) {
     let v = visitors.get(e.visitor);
@@ -213,6 +217,7 @@ export async function readReport(from: number, to: number, timeZone: string): Pr
       v.ms += e.ms;
       if (e.source) {
         v.visits++;
+        v.landing ??= e.name;
         // The first known place wins: a later direct visit does not hide "Instagram".
         if (!v.source || v.source === DIRECT) {
           v.source = e.source;
@@ -230,7 +235,15 @@ export async function readReport(from: number, to: number, timeZone: string): Pr
     return g.list().map(({ key, visitors }) => ({ name: key, visitors })).sort((a, b) => b.visitors - a.visitors);
   };
   for (const v of people) {
-    v.source ||= DIRECT;
+    if (!v.source || v.source === DIRECT) {
+      const before = known.get(v.id);
+      if (before) {
+        v.source = before;
+        v.campaign = "came back";
+      } else if (before === "") v.source = UNCLEAR.back;
+      else if (!v.landing) v.source = UNCLEAR.reopened;
+      else v.source = v.landing === "/" || v.landing === "/devsneongames" ? UNCLEAR.home : UNCLEAR.link;
+    }
     const s = sources.at(`${v.source}|${v.campaign}`, v.id);
     s.name = v.source;
     s.campaign = v.campaign;
@@ -272,7 +285,7 @@ export async function readReport(from: number, to: number, timeZone: string): Pr
     countries: count((v) => v.country),
     devices: count((v) => v.device),
     browsers: count((v) => v.browser),
-    visitors: people.sort((a, b) => b.last - a.last).slice(0, MAX_VISITORS).map(({ campaign: _, visits: __, ...v }) => v),
+    visitors: people.sort((a, b) => b.last - a.last).slice(0, MAX_VISITORS).map(({ campaign: _, visits: __, landing: ___, ...v }) => v),
     dayFull,
   };
 }
