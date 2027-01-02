@@ -7,7 +7,8 @@ export const SITE_DESCRIPTION =
 
 export const socials = [
   { name: "LinkedIn", href: "https://www.linkedin.com/in/dev-neon-a03703426" },
-  { name: "Instagram", href: "https://www.instagram.com/devneon.ai" },
+  { name: "Instagram", href: "https://www.instagram.com/devsneongames" },
+  { name: "TikTok", href: "https://www.tiktok.com/@devsneongames" },
   { name: "Facebook", href: "https://www.facebook.com/profile.php?id=61592324324373" },
 ] as const;
 
