@@ -5,7 +5,7 @@
 (() => {
   "use strict";
 
-  const CLIENT = "ca-pub-6409571054352762";
+  const CLIENT = "ca-pub-2954387846548643";
   const MIN_GAP = 60_000; // no ad in the first minute, then at most one a minute
   const local = ["localhost", "127.0.0.1"].includes(location.hostname);
 

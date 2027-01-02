@@ -44,7 +44,7 @@ export const websiteJsonLd = {
 };
 
 // Google AdSense account. Also set in public/ads.txt and public/play/shared/ads.js.
-export const ADSENSE_CLIENT = "ca-pub-6409571054352762";
+export const ADSENSE_CLIENT = "ca-pub-2954387846548643";
 
 // Address of the games section. If you change it, also rename app/devsneongames
 // and update the redirects in next.config.mjs.
