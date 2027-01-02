@@ -74,6 +74,7 @@ export type ActivityReport = {
   devices: CountRow[];
   browsers: CountRow[];
   visitors: VisitorRow[]; // newest first, at most MAX_VISITORS
+  bots: number; // left out of everything above, see findBots()
   dayFull: boolean; // a day reached its limit, so later activity that day was not saved
 };
 export const MAX_VISITORS = 1000;

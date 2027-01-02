@@ -1,9 +1,39 @@
-import { DIRECT } from "@/lib/activity";
+import { DIRECT, type ActivityEvent } from "@/lib/activity";
 
 // "(?<!cu)" keeps CUBOT phones, which are not bots.
 const BOTS =
   /(?<!cu)bot\b|crawl|spider|slurp|headless|lighthouse|pagespeed|externalhit|preview|scrap|curl|wget|python|axios|node-fetch|go-http|java\/|monitor|uptime|pingdom|phantom|puppeteer|playwright|selenium/i;
 export const isBot = (agent: string) => !agent || BOTS.test(agent);
+
+// Some programs look like a normal browser, so isBot() lets them in. What they do gives them away:
+//   - they leave within half a second, or
+//   - they check a link for Facebook: one page, on a computer, from a country with Facebook's servers.
+// Whoever started a game is never a bot, and neither is somebody who only just arrived.
+const LEFT_AT_ONCE = 500;
+const JUST_ARRIVED = 20_000; // longer than the first report of time spent takes
+const LINK_CHECK = 30_000;
+const CHECKER_COUNTRIES = ["US", "IE", "SE"];
+
+export function findBots(events: ActivityEvent[], now: number) {
+  const all = new Map<string, { played: boolean; ms: number; views: number; last: number; checker: boolean }>();
+  for (const e of events) {
+    let v = all.get(e.visitor);
+    if (!v) all.set(e.visitor, (v = { played: false, ms: 0, views: 0, last: 0, checker: false }));
+    v.last = Math.max(v.last, e.last);
+    if (e.kind === "play") v.played = true;
+    else {
+      v.views++;
+      v.ms += e.ms;
+      if (e.source === "Facebook" && e.device === "Computer" && CHECKER_COUNTRIES.includes(e.country ?? "")) v.checker = true;
+    }
+  }
+  const bots = new Set<string>();
+  all.forEach((v, id) => {
+    if (v.played || now - v.last < JUST_ARRIVED) return;
+    if (v.ms < LEFT_AT_ONCE || (v.checker && v.views === 1 && v.ms < LINK_CHECK)) bots.add(id);
+  });
+  return bots;
+}
 
 const first = (agent: string, list: [RegExp, string][]) => list.find(([test]) => test.test(agent))?.[1] ?? "Other";
 

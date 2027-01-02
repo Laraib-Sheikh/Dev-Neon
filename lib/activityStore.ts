@@ -16,6 +16,7 @@ import {
   type VisitorRow,
 } from "@/lib/activity";
 import { exec, type Command } from "@/lib/statsStore";
+import { findBots } from "@/lib/visitorInfo";
 
 // Each day is one Redis hash that deletes itself after KEEP_DAYS. An event uses up to four fields:
 //   <visitor>|<id>    what it was (written once)
@@ -106,8 +107,10 @@ async function readEvents(from: number, to: number) {
 export async function readLive(): Promise<LiveRow[]> {
   const now = Date.now();
   const newest = new Map<string, ActivityEvent>();
-  for (const e of (await readEvents(now - DAY, now + DAY)).events) {
-    if (now - e.last >= LIVE_MS) continue;
+  const { events } = await readEvents(now - DAY, now + DAY);
+  const bots = findBots(events, now);
+  for (const e of events) {
+    if (now - e.last >= LIVE_MS || bots.has(e.visitor)) continue;
     const other = newest.get(e.visitor);
     // A game and its page report together, and then the game is the interesting one.
     if (!other || e.last > other.last || (e.last === other.last && e.kind === "play")) newest.set(e.visitor, e);
@@ -170,6 +173,9 @@ export async function readReport(from: number, to: number, timeZone: string): Pr
   const past = { from: from - (to - from), to: from - Math.max(0, to - Math.max(now, from)) };
   // Reads at least 30 days back, to know who has been here before.
   const read = await readEvents(Math.min(from, Math.max(oldest, Math.min(past.from, from - 30 * DAY))), to);
+  const bots = findBots(read.events, now);
+  const botsHere = new Set(read.events.filter((e) => e.start >= from && bots.has(e.visitor)).map((e) => e.visitor)).size;
+  read.events = read.events.filter((e) => !bots.has(e.visitor));
   const events = read.events.filter((e) => e.start >= from);
   const dayFull = read.fullDays.some((key) => key >= keyOf(dayOf(from)) && key <= keyOf(dayOf(to - 1)));
   const when = bucketNamer(from, to, timeZone);
@@ -309,6 +315,7 @@ export async function readReport(from: number, to: number, timeZone: string): Pr
     devices: count((v) => v.device),
     browsers: count((v) => v.browser),
     visitors: people.sort((a, b) => b.last - a.last).slice(0, MAX_VISITORS).map(({ campaign: _, visits: __, landing: ___, ...v }) => v),
+    bots: botsHere,
     dayFull,
   };
 }

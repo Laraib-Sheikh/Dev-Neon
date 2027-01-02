@@ -140,7 +140,7 @@ export default function AdminDashboard({ games, connected }: { games: AdminGame[
   const t = report?.totals;
   const words = presets.find((p) => p.name === preset)?.words ?? "in the dates you chose";
   const summary: Record<Section, string> = {
-    overview: !t ? "" : !t.visitors ? `No visitors ${words}.` : `${many(t.visitors, "visitor")} came ${words}${t.plays ? ` and started ${many(t.plays, "game")}` : ", but nobody started a game"}.`,
+    overview: `${!t ? "" : !t.visitors ? `No visitors ${words}.` : `${many(t.visitors, "visitor")} came ${words}${t.plays ? ` and started ${many(t.plays, "game")}` : ", but nobody started a game"}.`}${report?.bots ? ` ${many(report.bots, "bot")} left out.` : ""}`,
     games: report ? `${whole(report.games.length)} of ${many(games.length, "game")} played ${words}.` : "",
     traffic: t ? `${many(t.views, "page")} opened by ${many(t.visitors, "visitor")} ${words}.` : "",
     visitors: !t ? "" : !t.visitors ? `No visitors ${words}.` : `${whole(t.visitors - t.returning)} new and ${whole(t.returning)} returning ${words}.`,
