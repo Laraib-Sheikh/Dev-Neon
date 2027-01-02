@@ -19,6 +19,8 @@ export type Game = {
   name: string;
   genre: string;
   tagline: string;
+  searchTitle: string; // what people type into Google to find a game like this, shown after the name
+  searchText: string; // the text under the title in Google, at most about 155 letters
   description: string;
   cover: string;
   shareImage: string; // 1200x630 PNG for link previews; social sites do not accept SVG
@@ -35,6 +37,8 @@ export const games: Game[] = [
     name: "Burger Catch",
     genre: "Cooking",
     tagline: "Catch what the customer ordered, stack the burger and leave the smelly socks.",
+    searchTitle: "Free Burger Stacking Game Online",
+    searchText: "Play a free burger stacking game online. Catch the patty, cheese and salad the customer ordered, and let the wrong food fall past. No download.",
     description:
       "A hungry animal shows you an order. Move your plate and catch only that food: patty, cheese, tomato, lettuce, onion or egg. When the order is full, the bun drops on top and the next customer comes. Wrong food costs a heart, and you have three. Food you do not need can simply fall past, so you only have to watch the order and move.",
     cover: "/play/burger-catch/cover.jpg",
@@ -59,6 +63,8 @@ export const games: Game[] = [
     name: "Bunny Up",
     genre: "Platform",
     tagline: "The bunny jumps by itself. You steer it from cloud to cloud, as high as you can.",
+    searchTitle: "Free Bunny Jumping Game Online",
+    searchText: "Play a free bunny jumping game online. Bounce from cloud to cloud, collect stars and land on a carrot for a super jump. No download.",
     description:
       "There is no jump button. The bunny bounces off every cloud, and you only slide left or right. Collect stars for extra points and land on a carrot for a super jump. Higher up the clouds get smaller, start to move, and some of them break. Miss a cloud and the climb is over, but the next one starts in a second.",
     cover: "/play/bunny-up/cover.jpg",
@@ -83,6 +89,8 @@ export const games: Game[] = [
     name: "Splash Roller",
     genre: "Puzzle",
     tagline: "Swipe to roll the ball and paint every tile. It stops only at a wall.",
+    searchTitle: "Free Paint the Maze Game Online",
+    searchText: "Play a free ball painting puzzle online. Swipe to roll the ball and paint every tile of the maze. No timer, no download, and you never get stuck.",
     description:
       "Swipe and the ball rolls until it hits a wall, painting the floor on its way. Paint every white tile to finish the level. The first levels take a few swipes, and later ones make you think. You can never get stuck, there is no timer, and every level can be finished. Your level is saved in this browser.",
     cover: "/play/splash-roller/cover.jpg",
@@ -108,6 +116,8 @@ export const games: Game[] = [
     name: "Slice Party",
     genre: "Reflex",
     tagline: "Swipe through the flying fruit, but do not touch the cactus.",
+    searchTitle: "Free Fruit Slicing Game Online",
+    searchText: "Play a free fruit slicing game online. Swipe to cut the flying fruit, slice three at once for extra points and avoid the cactus. No download.",
     description:
       "Fruit flies up from below and you slice it before it falls. Cut three or more in one swipe for extra points. The party gets faster, and soon a cactus joins in. Slicing it costs a heart, and so does every fruit you miss. Three hearts, one finger, and it is hard to stop after one go.",
     cover: "/play/slice-party/cover.jpg",
@@ -131,6 +141,8 @@ export const games: Game[] = [
     name: "Candy Bricks",
     genre: "Arcade",
     tagline: "Bounce the ball off the paddle and break every candy on the wall.",
+    searchTitle: "Free Brick Breaker Game Online",
+    searchText: "Play a free brick breaker online, made of candy. Bounce the ball off the paddle, catch gifts for more balls and clear every wall. No download.",
     description:
       "Move the paddle, keep the ball in the air and break all the candies. Catch the gifts that fall: a wide paddle, more balls or an extra life. Toffees need two hits. Each new wall is a bit faster, and when only a few candies are left, the ball helps you find them.",
     cover: "/play/candy-bricks/cover.jpg",
@@ -155,6 +167,8 @@ export const games: Game[] = [
     name: "Wiggle Worm",
     genre: "Arcade",
     tagline: "Steer the worm, eat the fruit and grow as long as you can.",
+    searchTitle: "Free Snake Game Online",
+    searchText: "Play a free snake game online with a hungry worm. Swipe to turn, eat fruit, grow longer and do not bump into yourself. No download.",
     description:
       "Swipe to turn the worm towards the fruit. Every fruit makes it longer and a little faster. After every fifth fruit a star appears for a few seconds and gives five points. The game ends when the worm bumps into the fence or into itself, and a short moment of grace lets you turn away at the last second.",
     cover: "/play/wiggle-worm/cover.jpg",
@@ -179,6 +193,8 @@ export const games: Game[] = [
     name: "Honey Slide",
     genre: "Number",
     tagline: "Slide the honey pots, join equal numbers and double your way to 2048.",
+    searchTitle: "Free 2048 Number Game Online",
+    searchText: "Play a free 2048 game online with honey pots. Slide, join equal numbers and take back up to three moves. No timer, no download.",
     description:
       "Swipe and all the pots slide together. Two pots with the same number become one with double the number. Start with twos and fours and try to reach 2048, then keep going. You can take back three moves in each game. There is no timer, and your game is saved in this browser, so you can go on later.",
     cover: "/play/honey-slide/cover.jpg",
@@ -204,6 +220,8 @@ export const games: Game[] = [
     name: "Cake Candles",
     genre: "Aiming",
     tagline: "Tap to throw candles into a turning cake without hitting another one.",
+    searchTitle: "Free Candle Throwing Game Online",
+    searchText: "Play a free one-tap aiming game online. Throw candles into the turning cake without hitting another one. Each cake is a new test. No download.",
     description:
       "One tap throws one candle into the turning cake. Find a free spot, because two candles must never bump. Hit a berry for three extra points. When all candles are in, the next cake comes, and it may turn faster, slow down or change direction.",
     cover: "/play/cake-candles/cover.jpg",
@@ -227,6 +245,8 @@ export const games: Game[] = [
     name: "Busy Bee",
     genre: "Flying",
     tagline: "Tap to flap, fly between the flowers and collect the honey.",
+    searchTitle: "Free Tap to Fly Bee Game Online",
+    searchText: "Play a free tap to fly game online. Flap between the flowers, collect honey and beat your best score in a minute. No download.",
     description:
       "Every tap makes the bee flap its wings once. Fly through the gaps between the flowers and pick up honey on the way for two extra points. The gaps start wide and slowly get smaller. A game takes a minute, and you will want one more try.",
     cover: "/play/busy-bee/cover.jpg",
@@ -250,6 +270,8 @@ export const games: Game[] = [
     name: "Four Frogs",
     genre: "Board",
     tagline: "Drop frogs into the pond and get four in a row before the other side does.",
+    searchTitle: "Free 4 in a Row Game Online",
+    searchText: "Play 4 in a row online for free. Beat the computer on Easy, Medium or Hard, or play with a friend on the same phone. No download.",
     description:
       "Tap a column and your frog drops to the lowest free place. Four in a row wins: across, up or diagonal. Play against the computer on Easy, Medium or Hard, or choose 2 players and pass the phone to a friend. The games you win are counted in this browser.",
     cover: "/play/four-frogs/cover.jpg",
@@ -275,6 +297,8 @@ export const games: Game[] = [
     name: "Planet Parade",
     genre: "Puzzle",
     tagline: "Swap little planets, line up three and travel the stars through endless levels.",
+    searchTitle: "Free Match 3 Space Game Online",
+    searchText: "Play a free match 3 game online in space. Swap planets, set off comets and black holes, and play endless levels with no lives to wait for.",
     description:
       "Fire planets, ice crystals and sleepy moons are waiting to line up. Swap two neighbours to match three, or make bigger groups for comets, novas, rocket ships and black holes, then swap two of those together. Break rocks, free frozen planets, sweep up stardust and bring lost probes home. Charge the gravity pull to drag the whole sky to one side. The star map never ends, every level is tested by a bot, and there are no lives to wait for. Your progress is saved in this browser.",
     cover: "/play/planet-parade/cover.jpg",
@@ -300,6 +324,8 @@ export const games: Game[] = [
     name: "Jam Jar",
     genre: "Arcade",
     tagline: "Drop fruit into the jar, join matching ones and grow a giant watermelon.",
+    searchTitle: "Free Fruit Merge Game Online",
+    searchText: "Play a free fruit merge game online. Drop fruit into the jar, join matching ones and grow a giant watermelon. No download.",
     description:
       "Two blueberries make a cherry, two cherries make a lime, and so on up to a giant watermelon. The fruit rolls, stacks and squeezes, so every drop matters. Plan ahead to set off chains for extra points, and give the jar a shake when things get stuck. If fruit stays above the rim, the game is over. Your best score is saved in our database, not in your browser.",
     cover: "/play/jam-jar/cover.jpg",
@@ -326,6 +352,8 @@ export const games: Game[] = [
     name: "Baagh Boss",
     genre: "Adventure",
     tagline: "Be the tiger who runs the whole island in a 3D open world. Drive, fly and make it rain cash.",
+    searchTitle: "Free 3D Open World Game Online",
+    searchText: "Play a free 3D open world game in your browser. Be a tiger boss: drive cars, fly helicopters, buy businesses and outrun the police. No download.",
     description:
       "Live like a boss on your own 3D island. Walk through your golden haveli, pick a new suit in the wardrobe, then open your phone and call a car, a superbike, a helicopter or a jet. Drive VIPs around, race the ring road and fly through rings in the sky to earn money, and buy businesses that pay you while you play. Throw cash to your fans, take selfies at famous places, and outrun the police if you drive badly. Day turns to night, the rain comes and goes, and your progress is saved in this browser.",
     cover: "/play/baagh-boss/cover.jpg",
@@ -355,6 +383,8 @@ export const games: Game[] = [
     name: "Sneaky Pages",
     genre: "Puzzle",
     tagline: "Twenty tricky brain teasers in a notebook, and the obvious answer is usually wrong.",
+    searchTitle: "Free Tricky Brain Teaser Game",
+    searchText: "Play free tricky brain teasers online. Twenty puzzles where the obvious answer is usually wrong, with a hint on every page. No download.",
     description:
       "Light up six stubborn buttons, wake an owl, score a goal without touching the ball and make an elephant fly. Every page asks for something simple, but there is always a catch. Tap, drag, rub, turn things over and read the question twice. There is no timer, every page has a hint, and your progress is saved in this browser.",
     cover: "/play/sneaky-pages/cover.jpg",
@@ -379,6 +409,8 @@ export const games: Game[] = [
     name: "Afterworld",
     genre: "Strategy",
     tagline: "Build a realistic 3D city by the sea, one tap at a time.",
+    searchTitle: "Free 3D City Building Game Online",
+    searchText: "Play a free 3D city building game in your browser. Build homes, shops and glass towers by the sea, and earn coins while you are away. No download.",
     description:
       "Choose a building, tap an empty lot and watch it rise. Every building earns coins, and coins buy more buildings. Homes bring people, and more people unlock shops, wind power, factories, parks and a city hall. Upgrade houses to glass towers, buy more land, and build the World Spire to win. Your city earns coins while you are away.",
     cover: "/play/afterworld/cover.jpg",
@@ -406,6 +438,8 @@ export const games: Game[] = [
     name: "First Rain",
     genre: "Strategy",
     tagline: "Build a 3D colony on Mars and warm the planet until it rains.",
+    searchTitle: "Free Mars Colony Game Online",
+    searchText: "Play a free Mars colony building game online. Build your base in 3D, warm the red planet and watch the first rain fall. No download.",
     description:
       "Choose a building, tap a square and watch your Mars colony grow. Buildings make supplies, and supplies buy more buildings. Then raise climate towers and watch the planet change: clouds form, a lake fills the crater, grass covers the red ground, and one day it rains. Nothing can go wrong, and your colony carries on while you are away.",
     cover: "/play/first-rain/cover.jpg",
@@ -433,6 +467,8 @@ export const games: Game[] = [
     name: "Highline",
     genre: "Strategy",
     tagline: "Tap stations to build a 3D mountain railway, and ride your own trains.",
+    searchTitle: "Free 3D Train Building Game Online",
+    searchText: "Play a free 3D train game online. Build a mountain railway, upgrade from steam to electric and ride your own trains. No download.",
     description:
       "Tap a station and the track builds itself, over stone bridges and through tunnels. A train starts running and earns coins, and coins join more stations. Upgrade from steam to diesel to electric trains, watch the towns grow, and climb aboard any train for the ride. Join all ten stations to connect the whole valley. The trains keep running while you are away.",
     cover: "/play/highline/cover.jpg",
@@ -459,6 +495,8 @@ export const games: Game[] = [
     name: "Saltwind",
     genre: "Strategy",
     tagline: "Open 3D islands to trade and build a fleet of sailing ships.",
+    searchTitle: "Free Ship Trading Game Online",
+    searchText: "Play a free ship trading game online. Send sailing ships between 3D islands, earn coins and grow your fleet and villages. No download.",
     description:
       "Tap an island and a ship starts trading there by itself. Ships earn coins, and coins open more islands. Upgrade small sloops to brigs and fast clippers, and watch the villages grow with new houses, warehouses and lighthouses. Tap floating crates for extra coins, and sail along with any ship. Your fleet keeps trading while you are away.",
     cover: "/play/saltwind/cover.jpg",
@@ -485,6 +523,8 @@ export const games: Game[] = [
     name: "Arrow Unwind",
     genre: "Puzzle",
     tagline: "Send every arrow off the board, on endless levels or on a shape you draw yourself.",
+    searchTitle: "Free Arrow Puzzle Game Online",
+    searchText: "Play a free arrow puzzle game online. Tap the arrows in the right order to clear the picture, or draw your own puzzle for a friend. No download.",
     description:
       "Hearts, cats, rockets and whales, all made of arrows. Tap an arrow and it slides away in the direction it points, but only if nothing is in its way. Clear the whole picture before you lose three hearts. The levels never run out. You can also draw your own shape, or type a letter or an emoji, and the game turns it into a new arrow puzzle to play or send to a friend.",
     cover: "/play/arrow-unwind/cover.jpg",
@@ -509,6 +549,8 @@ export const games: Game[] = [
     name: "Bear Bakery",
     genre: "Cooking",
     tagline: "Run a 3D bakery for one busy day and keep every hungry animal happy.",
+    searchTitle: "Free 3D Bakery Game Online",
+    searchText: "Play a free 3D bakery game online. Bake bread and cakes, serve hungry animals before they lose patience and buy new ovens. No download.",
     description:
       "You are the bear in the baker's hat. Take warm bread from the oven and carry it to the animals waiting at the counter before they lose patience. Spend your coins on a bigger tray, faster shoes and new ovens for cupcakes and cakes. The shop is open for one day, so make it count.",
     cover: "/play/bear-bakery/cover.jpg",
@@ -533,6 +575,8 @@ export const games: Game[] = [
     name: "Dragon Nap",
     genre: "Adventure",
     tagline: "Tiptoe past a sleeping 3D dragon and carry its gems home.",
+    searchTitle: "Free Dragon Stealth Game Online",
+    searchText: "Play a free 3D stealth game online. Sneak past the sleeping dragon, take its gems and stand still when it opens its eyes. No download.",
     description:
       "The dragon is asleep on its gold and the gems are lying around it. Creep up, pick them up and bring them to your burrow. When the dragon opens its eyes, stand completely still or hide behind a rock. Every night it sleeps more lightly.",
     cover: "/play/dragon-nap/cover.jpg",
@@ -557,6 +601,8 @@ export const games: Game[] = [
     name: "Curve Kick",
     genre: "Sport",
     tagline: "Bend 3D free kicks around the wall and past the keeper.",
+    searchTitle: "Free 3D Free Kick Game Online",
+    searchText: "Play a 3D football free kick game online for free. Draw a curve to bend the ball around the wall and past the keeper. No download.",
     description:
       "Swipe from the ball to a spot in the goal. Draw a curved line and the ball bends the same way, around the wall and away from the keeper. The kicks get longer, the wall gets wider and the keeper gets quicker. Three misses and the match is over.",
     cover: "/play/curve-kick/cover.jpg",
@@ -581,6 +627,8 @@ export const games: Game[] = [
     name: "Cabbage Patrol",
     genre: "Strategy",
     tagline: "Plant a garden that fights back and save your cabbages from the pests.",
+    searchTitle: "Free Garden Tower Defense Game",
+    searchText: "Play a free garden tower defense game online. Plant pea pods, mushrooms and sunflowers to stop the pests before they eat your cabbages.",
     description:
       "Slugs, ants and beetles are marching to your cabbages. Plant pea pods, mushrooms, frost ferns and sunflowers beside the path to stop them. Every pest you stop gives coins for new plants or bigger ones. The snail king comes every fifth wave.",
     cover: "/play/cabbage-patrol/cover.jpg",
@@ -605,6 +653,8 @@ export const games: Game[] = [
     name: "Fence Farm",
     genre: "Board",
     tagline: "A farm board game for one or two players. Close a field and it is yours.",
+    searchTitle: "Free Dots and Boxes Game Online",
+    searchText: "Play dots and boxes online for free, on a farm. Close a field to win it. Play against a clever goat or a friend on the same screen.",
     description:
       "Take turns to build one fence. Whoever closes a field on all four sides wins it and goes again, and the most fields wins. Play against a clever goat on bigger and bigger farms, or switch to two players and play a friend on the same screen.",
     cover: "/play/fence-farm/cover.jpg",
@@ -629,6 +679,8 @@ export const games: Game[] = [
     name: "Bubble Bay",
     genre: "Aiming",
     tagline: "Shoot bubbles, match three colours and drop the rest into the sea.",
+    searchTitle: "Free Bubble Shooter Game Online",
+    searchText: "Play a free bubble shooter online. Match three colours to pop them, drop the rest into the sea and help the otter clear the bay. No download.",
     description:
       "Help the otter keep the bay clear. Shoot a bubble so that three or more of a colour touch and they pop. Everything that hangs below them falls too. Miss too often and a new row comes down.",
     cover: "/play/bubble-bay/cover.jpg",
@@ -653,6 +705,8 @@ export const games: Game[] = [
     name: "Snack Reef",
     genre: "Arcade",
     tagline: "Eat smaller fish, dodge bigger ones and grow into a sea legend.",
+    searchTitle: "Free Fish Eating Game Online",
+    searchText: "Play a free fish eating game online. Eat smaller fish, stay away from the big ones with teeth and grow into a sea legend. No download.",
     description:
       "You start as a tiny fish in a hungry reef. Eat the bright fish that are smaller than you and stay away from the dark ones with teeth. The more you eat, the bigger you get. You have three lives.",
     cover: "/play/snack-reef/cover.jpg",
@@ -677,6 +731,8 @@ export const games: Game[] = [
     name: "Pumpkin Haul",
     genre: "Balance",
     tagline: "Drive a wobbly truck full of pumpkins over the hills to the market.",
+    searchTitle: "Free Truck Driving Game Online",
+    searchText: "Play a free hill truck driving game online. Carry a load of loose pumpkins over the bumps to the market without losing them. No download.",
     description:
       "Six loose pumpkins, one old truck and a very bumpy road. Drive too fast and they bounce out, drive too slowly and the market closes. The hills get steeper and the market wants more pumpkins with every trip.",
     cover: "/play/pumpkin-haul/cover.jpg",
@@ -701,6 +757,8 @@ export const games: Game[] = [
     name: "Ribbit Swing",
     genre: "Arcade",
     tagline: "A frog, a long tongue and a row of lanterns over the water.",
+    searchTitle: "Free Frog Swinging Game Online",
+    searchText: "Play a free frog swinging game online. Grab lanterns with your long tongue, swing over the water and catch fireflies. No download.",
     description:
       "Hold to grab a lantern with your tongue, swing forward and let go to fly to the next one. Catch fireflies on the way for extra points. A lantern only holds you for a moment, and the water is waiting below.",
     cover: "/play/ribbit-swing/cover.jpg",
@@ -724,6 +782,8 @@ export const games: Game[] = [
     name: "Quilt Day",
     genre: "Puzzle",
     tagline: "Fit cloth patches on the quilt and fill whole rows and columns.",
+    searchTitle: "Free Block Puzzle Game Online",
+    searchText: "Play a free block puzzle game online with cloth patches. Fit the pieces and fill whole rows and columns. No timer, no download.",
     description:
       "Drag three patches at a time onto the quilt. Fill a whole row or column and it is sewn away to make room again. There is no timer, only your plan. The game ends when none of your patches fit.",
     cover: "/play/quilt-day/cover.jpg",
@@ -748,6 +808,8 @@ export const games: Game[] = [
     name: "Hedgehog Hearts",
     genre: "Puzzle",
     tagline: "Pull the pins in the right order and bring two hedgehogs together.",
+    searchTitle: "Free Pull the Pin Game Online",
+    searchText: "Play a free pull the pin puzzle online. Pull the pins in the right order and bring two hedgehogs together. 30 puzzles, no download.",
     description:
       "Two hedgehogs are stuck in different parts of the burrow. Pull out the golden pins to let things fall and roll, and open a safe way between them. Water cools hot embers into stones, but embers and falling boulders end the try. There are 30 puzzles, and each one can be solved.",
     cover: "/play/hedgehog-hearts/cover.jpg",
@@ -772,6 +834,8 @@ export const games: Game[] = [
     name: "Thirsty Sprout",
     genre: "Puzzle",
     tagline: "Draw one line to lead the water into the pot and make the flower bloom.",
+    searchTitle: "Free Draw a Line Water Puzzle",
+    searchText: "Play a free water puzzle online. Draw one line to lead the water into the pot and make the flower bloom. 20 levels, no download.",
     description:
       "The tap is about to run and the sprout needs a drink. Draw one line to catch the water and lead it into the pot, around wooden beams and away from hot stones that turn it to steam. You only have a little ink, so every bit of the line counts. There are 20 levels, and each one can be solved.",
     cover: "/play/thirsty-sprout/cover.jpg",
@@ -796,6 +860,8 @@ export const games: Game[] = [
     name: "Perch Pals",
     genre: "Puzzle",
     tagline: "Sort the birds by colour and send every flock flying home.",
+    searchTitle: "Free Bird Sort Puzzle Online",
+    searchText: "Play a free bird sort puzzle online. Move the birds until four of one colour sit together, then watch them fly home. No download.",
     description:
       "The birds landed on the wrong branches. Move them until four matching birds sit together, then watch them fly home. A bird can only land on an empty branch or next to a bird of its own kind. New levels keep coming, with more kinds of birds, and every one is checked so it can be solved.",
     cover: "/play/perch-pals/cover.jpg",
@@ -820,6 +886,8 @@ export const games: Game[] = [
     name: "Duck Parade",
     genre: "Crossing",
     tagline: "Lead a line of lost ducklings across busy 3D roads to the pond.",
+    searchTitle: "Free Duck Crossing Game Online",
+    searchText: "Play a free duck crossing game online. Lead your ducklings across busy 3D roads, between cars, buses and trucks, to the pond. No download.",
     description:
       "Hop between cars, buses and trucks and pick up the ducklings waiting on the grass. They follow you in a line, so the whole line has to get across. Bring them to a pond to score. A longer line is worth much more, but it is harder to keep safe. You have three lives.",
     cover: "/play/duck-parade/cover.jpg",
@@ -845,6 +913,8 @@ export const games: Game[] = [
     name: "Marble Tilt",
     genre: "Balance",
     tagline: "Tip a wooden 3D maze and roll the marble to the flag without losing it.",
+    searchTitle: "Free 3D Marble Maze Game Online",
+    searchText: "Play a free 3D marble maze game online. Tilt the board, roll the marble past the holes and reach the flag in time. No download.",
     description:
       "Tilt the board and the marble starts to roll. Steer it through the maze, past the holes and over the stars to the flag before the time runs out. Every board is new and can always be solved, and they get larger with more holes. You have three lives.",
     cover: "/play/marble-tilt/cover.jpg",
@@ -868,6 +938,8 @@ export const games: Game[] = [
     name: "Penguin Slide",
     genre: "Sport",
     tagline: "Curling with penguins: slide them down the ice and stop on the target.",
+    searchTitle: "Free Penguin Curling Game Online",
+    searchText: "Play a free penguin curling game online. Slide four penguins down the ice, push others out of the way and stop on the target. No download.",
     description:
       "You have four penguins and a target far down the ice. Choose the direction, hold for power and let go at the right moment. Penguins can push each other into the middle or out of it, and snowmen get in the way. Score enough points to reach the next stage. You have three lives.",
     cover: "/play/penguin-slide/cover.jpg",
@@ -893,6 +965,8 @@ export const games: Game[] = [
     name: "Canyon Post",
     genre: "Flying",
     tagline: "Fly a mail plane through a 3D canyon and drop a parcel on every dock.",
+    searchTitle: "Free 3D Plane Flying Game Online",
+    searchText: "Play a free 3D plane flying game online. Fly down a river canyon, pass through rings, dodge rocks and drop parcels on the docks. No download.",
     description:
       "Steer your mail plane down a river canyon that is different on every flight. Fly through the rings, dodge rocks, rope bridges and hot-air balloons, and drop parcels on the docks below. A white circle on the water shows where a parcel will land. The plane gets faster as you go, and the light changes from morning to night. You have three lives.",
     cover: "/play/canyon-post/cover.jpg",
@@ -919,6 +993,8 @@ export const games: Game[] = [
     name: "Snow Rally",
     genre: "Racing",
     tagline: "Overtake seven rivals on an icy 3D mountain road and finish in the top three.",
+    searchTitle: "Play Free Online Racing Game",
+    searchText: "Play Snow Rally online for free. Overtake seven rivals on an icy 3D mountain road and finish in the top three of this snow racing game.",
     description:
       "You start every race in last place. Slide through the bends, pass the other cars and cross the line in the top three to reach the next race, where the rivals are faster. The road is new each time.",
     cover: "/play/snow-rally/cover.jpg",
@@ -942,6 +1018,8 @@ export const games: Game[] = [
     name: "Fox Dash",
     genre: "Runner",
     tagline: "Run through a 3D autumn forest, jump over logs and duck under branches.",
+    searchTitle: "Free 3D Endless Runner Game Online",
+    searchText: "Play a free 3D endless runner online. Run through an autumn forest as a fox, jump over logs and duck under branches. No download.",
     description:
       "The fox never stops running. Change path, jump and duck to get past logs, branches and rocks, and pick up berries on the way. The forest never ends and the pace keeps rising. You have three lives.",
     cover: "/play/fox-dash/cover.jpg",
@@ -967,6 +1045,8 @@ export const games: Game[] = [
     name: "Torch Maze",
     genre: "Adventure",
     tagline: "Find three gems in a dark 3D maze before your torch burns out.",
+    searchTitle: "Free 3D Dark Maze Game Online",
+    searchText: "Play a free 3D maze game online. Find three gems in the dark, keep your torch burning and hide from the ghosts. No download.",
     description:
       "Explore a dark maze with only a torch for light. Find three gems to open the door, pick up fire bowls to keep your torch alive, and stay out of sight of the ghosts. Every level is a new and larger maze.",
     cover: "/play/torch-maze/cover.jpg",
@@ -990,6 +1070,8 @@ export const games: Game[] = [
     name: "Double Drop",
     genre: "Number",
     tagline: "Drop number blocks so equal ones join and double. How high can you go?",
+    searchTitle: "Free Drop and Merge Number Game",
+    searchText: "Play a free drop and merge number game online. Drop blocks into five columns, join equal numbers and start long chains. No download.",
     description:
       "Choose one of five columns for each block. When blocks with the same number touch, they join into one of double the value, and one good drop can start a whole chain. The game ends when no column has room.",
     cover: "/play/double-drop/cover.jpg",
@@ -1015,6 +1097,8 @@ export const games: Game[] = [
     name: "Cloud Steps",
     genre: "Platform",
     tagline: "Jump across 3D islands in the sky, collect stars and reach the flags.",
+    searchTitle: "Free 3D Platform Game Online",
+    searchText: "Play a free 3D platform jumping game online. Jump between islands in the sky, collect stars and reach the flags. No download.",
     description:
       "Run and jump from island to island high above the clouds. Some islands move, some fall away and some bounce you higher. Every tenth island has a flag worth 5 points, and it gives back a lost life.",
     cover: "/play/cloud-steps/cover.jpg",
@@ -1040,6 +1124,8 @@ export const games: Game[] = [
     name: "Spell Train",
     genre: "Word",
     tagline: "Steer a 3D train to the missing letters and finish every word.",
+    searchTitle: "Free Spelling Game Online",
+    searchText: "Play a free spelling game online. Steer a 3D train to the missing letters and finish each word before the train gets too fast. No download.",
     description:
       "Each word has gaps, and the letters stand on the tracks ahead. Switch tracks to pick up the right one before you reach it. Words get longer, more letters go missing and the train speeds up. You have three lives.",
     cover: "/play/spell-train/cover.jpg",
@@ -1064,6 +1150,8 @@ export const games: Game[] = [
     name: "Drum Road",
     genre: "Music",
     tagline: "Hit three 3D drums in time as the notes roll in.",
+    searchTitle: "Free Drum Rhythm Game Online",
+    searchText: "Play a free drum rhythm game online. Hit three 3D drums in time as the notes roll in and play the tune yourself. No download.",
     description:
       "Notes roll down the road towards three drums. Hit each drum when its note arrives and you play the tune yourself. The song gets faster and busier as you go, and six missed notes end it.",
     cover: "/play/drum-road/cover.jpg",
@@ -1088,6 +1176,8 @@ export const games: Game[] = [
     name: "Tumble Block",
     genre: "Puzzle",
     tagline: "Roll a tall block over the tiles and drop it upright into the hole.",
+    searchTitle: "Free Rolling Block Puzzle Online",
+    searchText: "Play a free rolling block puzzle online. Roll the tall block over the tiles and drop it upright into the hole. No timer, no download.",
     description:
       "The block is twice as tall as it is wide, so every roll changes how it lies. Find a way across the tiles and stand it up on the hole. Levels are made fresh, can always be solved and have no timer. Your level is saved in this browser.",
     cover: "/play/tumble-block/cover.jpg",
@@ -1112,6 +1202,8 @@ export const games: Game[] = [
     name: "Mole Patch",
     genre: "Reflex",
     tagline: "Bonk the moles in this 3D garden, but leave the rabbits alone.",
+    searchTitle: "Free Whack a Mole Game Online",
+    searchText: "Play a free whack a mole game online. Bonk the moles before they hide, look for golden ones and leave the rabbits alone. No download.",
     description:
       "Moles pop up from nine holes and hide again fast. Hit them before they get away, look out for golden moles worth 3 points, and never hit a white rabbit. You have five lives.",
     cover: "/play/mole-patch/cover.jpg",
@@ -1136,6 +1228,8 @@ export const games: Game[] = [
     name: "Toy Pairs",
     genre: "Memory",
     tagline: "Open 3D gift boxes and find the matching toys from memory.",
+    searchTitle: "Free Memory Matching Game Online",
+    searchText: "Play a free memory matching game online. Open the gift boxes two at a time and find all the matching toys. No download.",
     description:
       "All the boxes open for a moment, then close. Remember where the toys are and open two at a time to find the pairs. Levels grow from 6 boxes to 24, and you only have a few misses.",
     cover: "/play/toy-pairs/cover.jpg",
@@ -1160,6 +1254,8 @@ export const games: Game[] = [
     name: "Slab Tower",
     genre: "Arcade",
     tagline: "Stop the sliding slabs and stack a 3D tower as high as you can.",
+    searchTitle: "Free Tower Stacking Game Online",
+    searchText: "Play a free tower stacking game online. Stop each sliding slab right on top and build as high as you can with one button. No download.",
     description:
       "A slab slides over the tower. Stop it right on top, because whatever hangs over the edge is cut off and the next slab gets smaller. One button, and a colourful tower that grows with every hit.",
     cover: "/play/slab-tower/cover.jpg",
@@ -1183,6 +1279,8 @@ export const games: Game[] = [
     name: "Windy Arrow",
     genre: "Aiming",
     tagline: "3D archery where the wind and the distance both matter.",
+    searchTitle: "Free 3D Archery Game Online",
+    searchText: "Play a free 3D archery game online. Aim your bow, judge the wind and the distance, and hit targets that move. No download.",
     description:
       "Aim your bow, think about how far the arrow drops and how much the wind pushes it, and let go. Targets move further away, hang from balloons and start to slide. You have four misses.",
     cover: "/play/windy-arrow/cover.jpg",
@@ -1207,6 +1305,8 @@ export const games: Game[] = [
     name: "Drift Balloon",
     genre: "Flying",
     tagline: "Fly a 3D hot-air balloon where only the wind can steer.",
+    searchTitle: "Free Hot Air Balloon Game Online",
+    searchText: "Play a free 3D hot air balloon game online. Go up or down to find the right wind, collect stars and avoid the storm clouds. No download.",
     description:
       "You can go up and down, nothing else. The wind blows left or right at different heights, so pick the right height to drift where you want. Collect stars to refill your gas and keep away from storm clouds.",
     cover: "/play/drift-balloon/cover.jpg",
@@ -1231,6 +1331,8 @@ export const games: Game[] = [
     name: "Lantern Isle",
     genre: "Adventure",
     tagline: "Explore a 3D island, gather and build, and light the old lighthouse again.",
+    searchTitle: "Free 3D Island Adventure Game",
+    searchText: "Play a free 3D island adventure game online. Chop trees, mine stone, build bridges and light the old lighthouse again. No download.",
     description:
       "The lighthouse has gone dark and it is up to you to light it. Chop trees, mine stone and collect crystals, then use them to build a campfire, a workshop and bridges to two new islands. Day turns to night while you explore, and ten shells are hidden along the beaches. The game is saved in this browser, so you can continue later.",
     cover: "/play/lantern-isle/cover.jpg",
@@ -1258,6 +1360,8 @@ export const games: Game[] = [
     name: "Bank Shot",
     genre: "Aiming",
     tagline: "Bounce one shot off the walls and hit every target.",
+    searchTitle: "Free Bouncing Shot Puzzle Game",
+    searchText: "Play a free bouncing shot game online. Aim one shot, bounce it off the walls and hit every target on the level. No download.",
     description:
       "Aim, let go and watch the shot bounce around the room. You have three shots to hit every target on a level, and you score more when you need fewer. Later levels add walls and more targets, but every level can be cleared with a single shot.",
     cover: "/play/bank-shot/cover.svg",
@@ -1281,6 +1385,8 @@ export const games: Game[] = [
     name: "Beat Circle",
     genre: "Music",
     tagline: "Tap the notes in time. Every ring you finish keeps playing, so you build a song.",
+    searchTitle: "Free Music Rhythm Game Online",
+    searchText: "Play Beat Circle online for free. Tap the notes in time, and every ring you finish keeps playing until you have built a whole song.",
     description:
       "Listen to a ring of notes once, then tap each note as the turning line reaches it. A finished ring keeps playing while you add the next one, from drums and bass to keys and bells. The music speeds up and the timing gets stricter. You have five lives.",
     cover: "/play/beat-circle/cover.svg",
@@ -1303,6 +1409,8 @@ export const games: Game[] = [
     name: "Sum Path",
     genre: "Number",
     tagline: "Link neighbouring numbers that add up to the target before time runs out.",
+    searchTitle: "Free Number Sum Puzzle Online",
+    searchText: "Play a free number sum puzzle online. Link neighbouring numbers that add up to the target before the time runs out. No download.",
     description:
       "You get a target number and a grid of digits. Drag across neighbouring tiles, diagonals included, until they add up to exactly the target. Each sum wins back time, and the time you win gets smaller as you go. The target can always be made.",
     cover: "/play/sum-path/cover.svg",
@@ -1326,6 +1434,8 @@ export const games: Game[] = [
     name: "Apex Loop",
     genre: "Racing",
     tagline: "Drift around a new track every race. Every gate you reach wins back time.",
+    searchTitle: "Free Drift Racing Game Online",
+    searchText: "Play a free drift racing game online. Every race has a brand new track, and every gate you reach wins back time. No download.",
     description:
       "The car accelerates by itself and you do the steering. Drive through each gate to add seconds to the clock. The gates give less time as you go, and every lap makes the car faster. Each race builds a brand new track.",
     cover: "/play/apex-loop/cover.svg",
@@ -1349,6 +1459,8 @@ export const games: Game[] = [
     name: "Word Unlock",
     genre: "Word",
     tagline: "Unscramble the letters before the clock runs out. Every word fits the topic.",
+    searchTitle: "Free Word Scramble Game Online",
+    searchText: "Play a free word scramble game online. Put the letters in order before the clock runs out. Every word fits the topic. No download.",
     description:
       "You get a topic and a set of scrambled letters. Put them in order to unlock the word and win more time. Words start at four letters and grow to eight, with topics from animals and food to space and music.",
     cover: "/play/word-unlock/cover.svg",
@@ -1372,6 +1484,8 @@ export const games: Game[] = [
     name: "Trace Back",
     genre: "Memory",
     tagline: "Watch the signal cross the grid, then walk the same path from memory.",
+    searchTitle: "Free Pattern Memory Game Online",
+    searchText: "Play a free pattern memory game online. Watch the signal cross the grid, then repeat the same path from memory. No download.",
     description:
       "A signal moves across the grid one tile at a time and then disappears. Repeat its path from the start. Paths get longer and faster, and the grid grows from 4 by 4 to 6 by 6. You have three lives.",
     cover: "/play/trace-back/cover.svg",
@@ -1395,6 +1509,8 @@ export const games: Game[] = [
     name: "Exit Node",
     genre: "Platform",
     tagline: "The robot walks by itself. You choose when it jumps. Collect every bit and reach the exit.",
+    searchTitle: "Free Robot Platform Game Online",
+    searchText: "Play Exit Node online for free. The robot walks by itself and you time each jump. Collect every bit and reach the exit in 12 levels.",
     description:
       "Your robot never stops walking and turns around at every wall. Time each jump to climb the ledges, avoid the spikes and collect all the green bits. That opens the exit. There are 12 levels, and your level is saved in this browser.",
     cover: "/play/exit-node/cover.svg",
@@ -1417,6 +1533,8 @@ export const games: Game[] = [
     name: "Pulse Relay",
     genre: "Arcade",
     tagline: "Slingshot a signal from node to node before the power runs out. One button, endless run.",
+    searchTitle: "Free One Button Arcade Game",
+    searchText: "Play a free one button arcade game online. Launch your signal from node to node before the power runs out. No download.",
     description:
       "Your signal orbits a network node. Launch it at the right moment to reach the next one before the current node loses power. Rings shrink, orbits speed up and nodes start to move as your score climbs.",
     cover: "/play/pulse-relay/cover.svg",
@@ -1439,6 +1557,8 @@ export const games: Game[] = [
     name: "Circuit Weave",
     genre: "Puzzle",
     tagline: "Turn the tiles until power reaches every one. New circuits on every level, no timer.",
+    searchTitle: "Free Wire Connecting Puzzle",
+    searchText: "Play a free wire connecting puzzle online. Turn the tiles until power reaches the whole board. New circuits every time, and no timer.",
     description:
       "Power starts at the orange source. Turn tiles to join the wires until the whole board is lit. Each circuit is generated fresh and can always be solved, and the boards grow as you go. Your level is saved in this browser.",
     cover: "/play/circuit-weave/cover.svg",
@@ -1462,6 +1582,8 @@ export const games: Game[] = [
     name: "Core Guard",
     genre: "Reflex",
     tagline: "Spin the shield to stop threats, then swing it clear so good data gets through.",
+    searchTitle: "Free Shield Reflex Game Online",
+    searchText: "Play a free reflex game online. Spin the shield to block the threats, then move it away to let the good data in. No download.",
     description:
       "Orange threats and green data fly at your core from every side. Block the threats, but let the data in. Three hits and the core goes down. The pace keeps building for the first 90 seconds.",
     cover: "/play/core-guard/cover.svg",
@@ -1485,6 +1607,8 @@ export const games: Game[] = [
     name: "Split Signal",
     genre: "Runner",
     tagline: "Two sparks, one button. Hold to split them apart, let go to bring them together.",
+    searchTitle: "Free Two Sparks Runner Game",
+    searchText: "Play a free one button runner game online. Hold to split two sparks apart and let go to bring them together. No download.",
     description:
       "You steer two mirrored sparks at once. Spread them to pass a block in the middle, and close them to slip between blocks at the sides. The track speeds up as your score grows.",
     cover: "/play/split-signal/cover.svg",

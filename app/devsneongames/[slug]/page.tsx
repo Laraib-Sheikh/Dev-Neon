@@ -22,8 +22,8 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
   const g = (await visibleGames()).find((x) => x.slug === params.slug);
   if (!g) return {};
-  const title = `${g.name}: Play Free Online ${g.genre} Game | Dev Neon`;
-  const description = `${g.tagline} Play ${g.name} free in your browser, with no download.`;
+  const title = `${g.name}: ${g.searchTitle} | Dev Neon`;
+  const description = g.searchText;
   const url = `${GAMES_PATH}/${g.slug}`;
   return {
     title,
