@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { minutes, stamp, type Range } from "@/components/admin/dates";
 import {
-  Bars, clock, country, day, label, link, many, moment, pageName, Panel, percent, quiet, spent, Table, Tiles, time, whole,
+  Bars, clock, country, day, label, link, many, moment, pageName, Panel, percent, quiet, spent, Table, Tiles, time, whole, within,
   type Load, type Names, type Save,
 } from "@/components/admin/parts";
 import { MAX_VISITORS, type ActivityEvent, type ActivityReport, type VisitorRow } from "@/lib/activity";
@@ -134,6 +134,7 @@ function Timeline({ visitor, range, names, onBack, load }: { visitor: VisitorRow
                       {e.kind === "play" ? `Played ${names[e.name] ?? e.name}` : pageName(e.name, names)}
                     </span>
                     {e.kind === "view" && <span className="block break-words text-paper/55">{e.name}</span>}
+                    {e.ready !== undefined && <span className="block text-paper/70">Game loaded after {within(e.ready)}</span>}
                     {e.source && <span className="block text-paper/70">Visit began here, from {e.source}{e.campaign && ` (${e.campaign})`}</span>}
                   </span>
                   <span className="tabular-nums">{spent(e.ms)}</span>

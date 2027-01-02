@@ -6,23 +6,27 @@ import GameBar from "@/components/GameBar";
 import GameFrame from "@/components/GameFrame";
 import type { Game } from "@/lib/games";
 import { rememberGame } from "@/lib/deviceList";
-import { cameFromSite } from "@/lib/firstPage";
 
 type Props = Pick<Game, "slug" | "name" | "genre" | "src" | "cover" | "controls"> & { feedback: boolean; counts: boolean };
 
-// Somebody who picks a game on the site gets it at once. Somebody who arrives on this page from
-// outside sees the cover first, and the game downloads when they press Play, so the page opens fast.
+const MAX_WAIT = 10_000; // a slow game is shown as it is after this long, never hidden for good
+
+// The game loads by itself behind its cover. Its own start screen then needs only one tap, and
+// because that tap is a real one inside the game, sound works too.
 export default function GamePlayer({ slug, name, genre, src, cover, controls, feedback, counts }: Props) {
-  const [playing, setPlaying] = useState(false); // the game is open
+  const [open, setOpen] = useState(false); // the game is loading or loaded
+  const [ready, setReady] = useState(false); // the cover is gone
   const [played, setPlayed] = useState(false); // the visitor did something in it
   const frame = useRef<HTMLIFrameElement>(null);
   const stage = useRef<HTMLDivElement>(null);
 
   const focusGame = () => frame.current?.contentWindow?.focus();
 
-  const start = () => setPlaying(true);
+  // After the first paint, so the page itself never waits for the game.
   useEffect(() => {
-    if (cameFromSite()) start();
+    setOpen(true);
+    const t = setTimeout(() => setReady(true), MAX_WAIT);
+    return () => clearTimeout(t);
   }, []);
 
   const onPlay = () => {
@@ -31,7 +35,6 @@ export default function GamePlayer({ slug, name, genre, src, cover, controls, fe
   };
 
   const goFullscreen = async () => {
-    if (!playing) start();
     try {
       await stage.current?.requestFullscreen();
     } catch {
@@ -43,15 +46,9 @@ export default function GamePlayer({ slug, name, genre, src, cover, controls, fe
   return (
     <div className="overflow-hidden rounded-xl bg-[#10201a] ring-1 ring-white/10">
       <div ref={stage} className="relative w-full aspect-[5/8] sm:aspect-[16/10] max-h-[calc(100svh-11rem)] min-h-[380px] bg-night">
-        {playing ? (
-          <GameFrame ref={frame} slug={slug} name={name} src={src} counted={counts} onPlay={onPlay} />
-        ) : (
-          <button
-            type="button"
-            onClick={start}
-            aria-label={`Play ${name}`}
-            className="group absolute inset-0 h-full w-full overflow-hidden focus-visible:outline-neon"
-          >
+        {open && <GameFrame ref={frame} slug={slug} name={name} src={src} counted={counts} onReady={() => setReady(true)} onPlay={onPlay} />}
+        {!ready && (
+          <div className="absolute inset-0 overflow-hidden bg-night">
             <Image
               src={cover}
               alt=""
@@ -66,11 +63,9 @@ export default function GamePlayer({ slug, name, genre, src, cover, controls, fe
                 <Image src={cover} alt="" fill unoptimized={cover.endsWith(".svg")} className="object-cover" sizes="224px" />
               </span>
               <span className="font-display text-2xl font-semibold text-paper">{name}</span>
-              <span className="bg-neon text-night px-10 py-3.5 rounded-md font-semibold transition-colors group-hover:bg-paper">
-                Play now
-              </span>
+              <span role="status" className="text-paper/80">Loading game...</span>
             </span>
-          </button>
+          </div>
         )}
       </div>
 

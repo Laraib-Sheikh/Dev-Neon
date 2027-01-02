@@ -31,7 +31,7 @@ Open http://localhost:3000
 `app/api/activity`. They are stored in the same Redis database as the play counts and deleted
 after 90 days. The owner reads them on the private page in `app/admin`.
 
-That page has six sections: Overview (the main numbers), Games (how much each one is played, and
+That page has six sections: Overview (the main numbers, and the steps where visitors stop before they play), Games (how much each one is played, and
 buttons to hide it or feature it on the home page), Traffic (where visitors come from, links for your
 posts, pages and busy hours), Visitors (countries, devices and what each visitor did), Scores (entries of the old high score
 board, with a button to remove them) and Live now. The hide and feature

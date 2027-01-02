@@ -1,14 +1,14 @@
 "use client";
 
 import { forwardRef, useImperativeHandle, useRef } from "react";
-import { trackPlay, watchInput } from "@/lib/activityTracker";
+import { trackPlay, trackReady, watchInput } from "@/lib/activityTracker";
 import type { Game } from "@/lib/games";
 
-type Props = Pick<Game, "slug" | "name" | "src"> & { counted: boolean; onPlay?: () => void };
+type Props = Pick<Game, "slug" | "name" | "src"> & { counted: boolean; onReady?: () => void; onPlay?: () => void };
 
 // The running game. The first tap, click or key inside it is what counts as a play,
 // because a game can open without the visitor asking for it to start.
-const GameFrame = forwardRef<HTMLIFrameElement, Props>(function GameFrame({ slug, name, src, counted, onPlay }, ref) {
+const GameFrame = forwardRef<HTMLIFrameElement, Props>(function GameFrame({ slug, name, src, counted, onReady, onPlay }, ref) {
   const frame = useRef<HTMLIFrameElement>(null);
   useImperativeHandle(ref, () => frame.current!);
   const played = useRef(false);
@@ -33,6 +33,8 @@ const GameFrame = forwardRef<HTMLIFrameElement, Props>(function GameFrame({ slug
         } catch {
           // A frame from another site cannot be watched.
         }
+        if (counted) trackReady(slug);
+        onReady?.();
         game?.focus();
       }}
       className="absolute inset-0 h-full w-full border-0"

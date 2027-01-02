@@ -17,13 +17,14 @@ import {
 } from "@/lib/activity";
 import { exec, type Command } from "@/lib/statsStore";
 
-// Each day is one Redis hash that deletes itself after KEEP_DAYS. An event uses three fields:
+// Each day is one Redis hash that deletes itself after KEEP_DAYS. An event uses up to four fields:
 //   <visitor>|<id>    what it was (written once)
 //   <visitor>|<id>|t  time spent, in milliseconds
 //   <visitor>|<id>|l  when it was last seen
+//   <visitor>|<id>|r  how long the game on this page took to load (written once)
 const DAY = 24 * 60 * 60 * 1000;
 const MAX_EVENTS_PER_DAY = 5000; // stops spam from filling the free database
-const FIELDS = 3;
+const FIELDS = 4;
 
 const dayOf = (t: number) => new Date(t).toISOString().slice(0, 10);
 const keyOf = (day: string) => `activity:${day}`;
@@ -33,6 +34,7 @@ export type Hit = Pick<ActivityEvent, "id" | "kind" | "name"> & {
   ms: number; // time spent since the last message
   source?: string;
   campaign?: string;
+  ready?: number;
 };
 export type About = Pick<ActivityEvent, "visitor" | "country" | "device" | "browser">;
 
@@ -49,7 +51,7 @@ export async function saveHits({ visitor, ...about }: About, hits: Hit[]) {
   const now = Date.now();
   const commands: Command[] = [];
   const keys = new Set<string>();
-  for (const { id, begun, ms, ...what } of hits) {
+  for (const { id, begun, ms, ready, ...what } of hits) {
     const key = keyOf(dayOf(Math.abs(now - begun) < DAY ? begun : now));
     if (await isFull(key)) continue;
     keys.add(key);
@@ -59,6 +61,7 @@ export async function saveHits({ visitor, ...about }: About, hits: Hit[]) {
       ["HINCRBY", key, `${field}|t`, ms],
       ["HSET", key, `${field}|l`, now],
     );
+    if (ready !== undefined) commands.push(["HSETNX", key, `${field}|r`, ready]);
   }
   keys.forEach((key) => commands.push(["EXPIRE", key, (KEEP_DAYS + 1) * 24 * 60 * 60]));
   if (commands.length) await exec(commands);
@@ -89,7 +92,8 @@ async function readEvents(from: number, to: number) {
         const lastSeen = Number(fields.get(`${field}|l`) ?? what.start);
         // Nobody can spend longer on something than the time since it began.
         const ms = Math.min(Number(fields.get(`${field}|t`) ?? 0), Math.max(0, lastSeen - what.start));
-        events.push({ ...what, id, visitor, last: lastSeen, ms });
+        const ready = fields.get(`${field}|r`);
+        events.push({ ...what, id, visitor, last: lastSeen, ms, ...(ready !== undefined && { ready: Number(ready) }) });
       } catch {
         // One damaged row must not hide the rest.
       }
@@ -227,6 +231,18 @@ export async function readReport(from: number, to: number, timeZone: string): Pr
     }
   }
 
+  // Whoever reached a later step also passed the earlier ones, even when those were not recorded.
+  const opened = new Set<string>();
+  const loaded = new Set<string>();
+  const loadTimes: number[] = [];
+  for (const e of events) {
+    const isReady = e.ready !== undefined;
+    if (isReady) loadTimes.push(e.ready!);
+    if (isReady || e.kind === "play") loaded.add(e.visitor);
+    if (isReady || e.kind === "play" || /^\/(devsneongames|fullscreen)\/./.test(e.name)) opened.add(e.visitor);
+  }
+  loadTimes.sort((a, b) => a - b);
+
   const people = Array.from(visitors.values());
   const sources = group(() => ({ name: "", campaign: "", visits: 0, plays: 0, playMs: 0 }));
   const count = (pick: (v: VisitorRow) => string | undefined): CountRow[] => {
@@ -275,6 +291,13 @@ export async function readReport(from: number, to: number, timeZone: string): Pr
       playMs: sum((v) => v.playMs),
       activeNow: people.filter((v) => now - v.last < LIVE_MS).length,
       returning: people.filter((v) => v.returning).length,
+    },
+    from,
+    steps: {
+      opened: opened.size,
+      loaded: loaded.size,
+      loadMs: loadTimes[Math.floor(loadTimes.length / 2)] ?? null,
+      loadedSince: read.events.find((e) => e.ready !== undefined)?.start ?? null,
     },
     before: earlier.length ? { ...before, ...past } : null,
     hours: hours.map((h) => h.size),

@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import { bestHours, DailyChart, hoursText } from "@/components/admin/charts";
 import { minutes } from "@/components/admin/dates";
 import {
-  Bars, compare, link, many, Panel, percent, spent, Tiles, whole, within,
+  Bars, compare, link, many, moment, Panel, percent, spent, Tiles, whole, within,
   type AdminGame, type Names, type Save,
 } from "@/components/admin/parts";
 import { isUnclear, type ActivityReport } from "@/lib/activity";
@@ -32,6 +32,15 @@ export default function Overview({ report, games, names, save, open }: Props) {
   if (from) facts.push({ title: `${from[0]} brings the most visitors`, text: `${whole(from[1])} of ${whole(t.visitors)}, not counting visits from an unknown place.` });
   if (left > 0) facts.push({ title: `${many(left, "visitor")} did not play`, text: `That is ${percent(left, t.visitors)} of everyone who came.` });
   if (t.visitors >= 10 && best.length) facts.push({ title: `Busiest time: ${hoursText(best)}`, text: "Share a new game just before." });
+
+  const s = report.steps;
+  const steps = [
+    { name: "Came to the site", visitors: t.visitors },
+    { name: "Opened a game", visitors: s.opened },
+    // Left out until there is something to show, because it would look as if nothing ever loaded.
+    ...(s.loadedSince ? [{ name: "The game finished loading", visitors: s.loaded, extra: s.loadMs === null ? "" : `Usually ready after ${within(s.loadMs)}.` }] : []),
+    { name: "Started playing", visitors: t.players },
+  ];
 
   return (
     <div className="grid gap-4">
@@ -82,6 +91,32 @@ export default function Overview({ report, games, names, save, open }: Props) {
           </Panel>
         )}
       </div>
+
+      {t.visitors > 0 && (
+        <Panel
+          title="Steps to playing"
+          note={
+            s.loadedSince && s.loadedSince > report.from
+              ? `Where visitors stop. Loading is recorded since ${moment(s.loadedSince)}. Before that, only visitors who played count as loaded.`
+              : "Where visitors stop before they play."
+          }
+        >
+          <Bars
+            empty=""
+            rows={steps.map(({ name, visitors, extra }, n) => {
+              const lost = n ? steps[n - 1].visitors - visitors : 0;
+              return {
+                id: name,
+                name,
+                value: visitors,
+                shown: whole(visitors),
+                share: percent(visitors, t.visitors),
+                more: [lost > 0 && `${many(lost, "visitor")} stopped before this.`, extra].filter(Boolean).join(" ") || undefined,
+              };
+            })}
+          />
+        </Panel>
+      )}
 
       <div className="grid gap-4 lg:grid-cols-2">
         <Panel title="Most played games" more={report.games.length > 0 && more("games", "All games")}>

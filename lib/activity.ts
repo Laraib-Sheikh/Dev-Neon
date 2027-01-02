@@ -24,6 +24,7 @@ export type ActivityEvent = {
   browser?: string;
   source?: string; // only on the page where a visit began
   campaign?: string;
+  ready?: number; // only on a game's page: milliseconds until the game had loaded
 };
 
 export type Bucket = { key: string; visitors: number; plays: number; playMs: number };
@@ -50,7 +51,17 @@ export type VisitorRow = {
 // "players" are the visitors who started a game.
 export type Totals = { visitors: number; players: number; views: number; plays: number; ms: number; playMs: number };
 
+// How many visitors got as far as each step on the way to playing.
+export type Steps = {
+  opened: number; // a game's page
+  loaded: number; // the game was ready to start
+  loadMs: number | null; // the usual (median) loading time
+  loadedSince: number | null; // loading was not recorded before this moment. Null: never recorded
+};
+
 export type ActivityReport = {
+  from: number; // when these dates begin
+  steps: Steps;
   totals: Totals & { activeNow: number; returning: number };
   // The same length of time just before. Empty when it is too old, or when nothing was recorded then.
   before: (Totals & { from: number; to: number }) | null;

@@ -19,7 +19,7 @@ export default function PrivacyPage() {
     <GamesLayout>
       <article className="max-w-[68ch] leading-relaxed text-paper/80">
         <h1 className="font-display text-3xl font-semibold text-paper">Privacy policy</h1>
-        <p className="mt-2 text-sm text-paper/60">Last updated 31 December 2026</p>
+        <p className="mt-2 text-sm text-paper/60">Last updated 2 January 2027</p>
 
         <p className="mt-6">
           Dev Neon runs this website and its games. You can play without an account, and we never ask for your
@@ -77,6 +77,7 @@ export default function PrivacyPage() {
         </p>
         <ul className="mt-3 list-disc space-y-2 pl-5 marker:text-neon">
           <li>the pages you open, the games you play, when, and how long you spend on each</li>
+          <li>how long a game takes to load</li>
           <li>the website, app or link tag that brought you here</li>
           <li>your country, your type of device and your browser</li>
         </ul>

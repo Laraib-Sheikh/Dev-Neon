@@ -14,7 +14,7 @@ const OFF = "devneon:no-activity";
 type Landing = { tag: string; campaign: string; referrer: string; click: string };
 // Apps and ads add one of these to a link. Only its name is sent, never the number in it.
 const CLICKS = ["igsh", "igshid", "fbclid", "ttclid", "gclid", "gbraid", "wbraid", "msclkid", "twclid", "li_fat_id", "rdt_cid", "epik", "ScCid"];
-type Item = { id: string; kind: "view" | "play"; name: string; begun: number; ms: number; sent: boolean; landing?: Landing };
+type Item = { id: string; kind: "view" | "play"; name: string; begun: number; ms: number; sent: boolean; landing?: Landing; ready?: number };
 
 let view: Item | null = null;
 let play: Item | null = null;
@@ -105,7 +105,7 @@ function send(leaving = false) {
   const amounts = items.map((i) => Math.round(i.ms));
   const body = JSON.stringify({
     visitor: visitor(),
-    items: items.map(({ id, kind, name, begun, landing }, n) => ({ id, kind, name, begun, landing, ms: amounts[n] })),
+    items: items.map(({ id, kind, name, begun, landing, ready }, n) => ({ id, kind, name, begun, landing, ready, ms: amounts[n] })),
   });
   const restore = () => items.forEach((i, n) => (i.ms += amounts[n]));
   items.forEach((i) => {
@@ -138,7 +138,7 @@ function show() {
   if (since !== null || document.visibilityState !== "visible") return;
   since = lastInput = performance.now();
   if (hiddenAt && Date.now() - hiddenAt > NEW_VISIT) {
-    if (view) view = newItem("view", view.name);
+    if (view) view = { ...newItem("view", view.name), ready: view.ready };
     if (play) play = newItem("play", play.name);
   }
   if ((view && !view.sent) || (play && !play.sent)) send();
@@ -203,6 +203,17 @@ function countPlay(slug: string) {
   if (since !== null) send();
 }
 
+// Notes how long the game took to load. Without this, a visitor who left during loading
+// looks the same as one who saw the game and did not want to play.
+function countReady(slug: string) {
+  countPage();
+  if (!view?.name.endsWith(`/${slug}`) || view.ready !== undefined) return;
+  view.ready = Math.max(0, Date.now() - view.begun);
+  view.sent = false; // so it is sent even when little time has passed
+  if (since !== null) send();
+}
+
 // Call when the address changes. Leaving a page also ends the game on it.
 export const trackPage = () => safely(countPage);
+export const trackReady = (slug: string) => safely(() => countReady(slug));
 export const trackPlay = (slug: string) => safely(() => countPlay(slug));

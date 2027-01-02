@@ -11,6 +11,7 @@ import { browserOf, deviceOf, isBot, sourceOf } from "@/lib/visitorInfo";
 export const dynamic = "force-dynamic";
 
 const tooMany = limiter(120, 60_000);
+const MAX_READY = 10 * 60_000; // a game cannot take longer than this to load
 const MAX_MS = 5 * 60_000; // messages arrive about once a minute, so more than this is false
 
 const reply = (status: number) => new Response(null, { status });
@@ -45,12 +46,14 @@ export async function POST(req: Request) {
     const isPlay = i.kind === "play" && games.some((g) => g.slug === i.name);
     const isView = i.kind === "view" && /^\/[\w\-./%]{0,150}(\?genre=[a-z]{1,20})?$/i.test(i.name) && !/^\/(admin|api)(\/|\?|$)/i.test(i.name);
     if (!isPlay && !isView) return reply(400);
+    if (i.ready !== undefined && (!Number.isFinite(i.ready) || i.ready < 0)) return reply(400);
     hits.push({
       id: i.id,
       kind: i.kind,
       name: i.name,
       begun: i.begun,
       ms: Math.round(Math.min(i.ms, MAX_MS)),
+      ...(isView && i.ready !== undefined && { ready: Math.round(Math.min(i.ready, MAX_READY)) }),
       ...(isView && i.landing && {
         source: sourceOf(plain(i.landing.tag, 40), plain(i.landing.referrer, 80), agent, plain(i.landing.click, 20)),
         campaign: plain(i.landing.campaign, 60) || undefined,
