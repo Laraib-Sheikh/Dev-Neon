@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import GameCard from "@/components/GameCard";
 import GamePlayer from "@/components/GamePlayer";
 import { games } from "@/lib/games";
+import { gameQuestions } from "@/lib/gameQuestions";
 import { visibleGames } from "@/lib/gameSettings";
 import { categoryOf } from "@/lib/categories";
 import { GAMES_PATH, SITE_URL, categoryPath } from "@/lib/site";
@@ -43,6 +44,7 @@ export default async function GamePage({ params }: { params: { slug: string } })
   const at = shown.indexOf(g);
   const others = [...shown.slice(at + 1), ...shown.slice(0, at)];
   const next = Array.from(new Set([...others.filter((x) => x.genre === g.genre).slice(0, 3), ...others])).slice(0, 6);
+  const questions = gameQuestions[g.slug] ?? [];
   const category = `${categoryOf(g.genre).label} games`;
   const url = `${SITE_URL}${GAMES_PATH}/${g.slug}`;
 
@@ -115,6 +117,19 @@ export default async function GamePage({ params }: { params: { slug: string } })
                 ))}
               </ul>
             </section>
+            {questions.length > 0 && (
+              <section className="md:col-span-2">
+                <h2 className="font-display text-lg font-semibold mb-4">Questions about {g.name}</h2>
+                <dl className="grid gap-x-10 gap-y-6 md:grid-cols-2 text-[0.95rem]">
+                  {questions.map((x) => (
+                    <div key={x.question}>
+                      <dt className="font-medium">{x.question}</dt>
+                      <dd className="mt-1.5 text-paper/75 leading-relaxed">{x.answer}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </section>
+            )}
             <p className="md:col-span-2 text-sm text-paper/60">Built with {g.builtWith.join(", ")}</p>
           </div>
         </div>
