@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import FeedbackDialog from "@/components/FeedbackDialog";
 import { keepVote, myVote, saveGame, savedGames, visitorId } from "@/lib/deviceList";
 import type { Game } from "@/lib/games";
+import { shareLink } from "@/lib/shareLink";
 import { MIN_PLAYS, ratingOf, shortNumber, type GameStats, type Vote } from "@/lib/gameStats";
 
 type Props = Pick<Game, "slug" | "name" | "genre" | "controls"> & {
@@ -113,21 +114,9 @@ export default function GameBar({ slug, name, genre, controls, feedback, counts,
 
   const share = async () => {
     const url = `${window.location.origin}${window.location.pathname}?utm_source=share`; // counted as "Shared by a player"
-    // Phones get their own share menu; computers copy the link.
-    if (navigator.share && window.matchMedia("(pointer: coarse)").matches) {
-      try {
-        await navigator.share({ title: name, text: `Play ${name} free in your browser`, url });
-      } catch {
-        // The visitor closed the share menu.
-      }
-      return;
-    }
-    try {
-      await navigator.clipboard.writeText(url);
-      setNote("Link copied");
-    } catch {
-      setNote("Copy the link from the address bar to share.");
-    }
+    const result = await shareLink({ title: name, text: `Play ${name} free in your browser`, url });
+    if (result === "copied") setNote("Link copied");
+    if (result === "blocked") setNote("Copy the link from the address bar to share.");
   };
 
   const rating = stats && ratingOf(stats);

@@ -2,10 +2,12 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
+import ChallengeBar from "@/components/ChallengeBar";
 import GameBar from "@/components/GameBar";
 import GameFrame from "@/components/GameFrame";
 import type { Game } from "@/lib/games";
 import { rememberGame } from "@/lib/deviceList";
+import { validScore } from "@/lib/highScores";
 
 type Props = Pick<Game, "slug" | "name" | "genre" | "src" | "cover" | "controls"> & { feedback: boolean; counts: boolean };
 
@@ -17,6 +19,7 @@ export default function GamePlayer({ slug, name, genre, src, cover, controls, fe
   const [open, setOpen] = useState(false); // the game is loading or loaded
   const [ready, setReady] = useState(false); // the cover is gone
   const [played, setPlayed] = useState(false); // the visitor did something in it
+  const [score, setScore] = useState<number | null>(null); // of the last finished game
   const frame = useRef<HTMLIFrameElement>(null);
   const stage = useRef<HTMLDivElement>(null);
 
@@ -27,6 +30,16 @@ export default function GamePlayer({ slug, name, genre, src, cover, controls, fe
     setOpen(true);
     const t = setTimeout(() => setReady(true), MAX_WAIT);
     return () => clearTimeout(t);
+  }, []);
+
+  // Games with a score report it when a game ends.
+  useEffect(() => {
+    const onMessage = (e: MessageEvent) => {
+      if (e.origin !== window.location.origin || e.source !== frame.current?.contentWindow) return;
+      if (e.data?.type === "devneon:score" && validScore(e.data.score)) setScore(e.data.score);
+    };
+    window.addEventListener("message", onMessage);
+    return () => window.removeEventListener("message", onMessage);
   }, []);
 
   const onPlay = () => {
@@ -69,6 +82,7 @@ export default function GamePlayer({ slug, name, genre, src, cover, controls, fe
         )}
       </div>
 
+      <ChallengeBar slug={slug} name={name} score={score} onDone={focusGame} />
       <GameBar
         slug={slug}
         name={name}
