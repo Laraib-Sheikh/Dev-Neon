@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import GameBrowser from "@/components/GameBrowser";
+import SocialLinks from "@/components/SocialLinks";
 import { visibleGames } from "@/lib/gameSettings";
 import type { Game } from "@/lib/games";
 import { GAMES_PATH, SITE_URL } from "@/lib/site";
@@ -55,6 +56,8 @@ export default async function GamesPage() {
           </Link>
           .
         </p>
+        <h2 className="font-display text-lg font-semibold text-paper mt-8">Follow us for new games</h2>
+        <SocialLinks tone="dark" className="mt-3 text-paper/80" />
       </section>
     </>
   );
